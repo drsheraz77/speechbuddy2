@@ -1,0 +1,33 @@
+# SpeechBuddy – Streak & Motivation Enhancement TODO
+
+## Database Schema
+- [x] Add `streakMilestones` table (userId, milestone, awardedAt)
+- [x] Add `rewardItems` table (id, name, type, cost, emoji/theme data)
+- [x] Add `userRewardPurchases` table (userId, itemId, purchasedAt)
+- [x] Add `unlockedRewards` JSON column to profile or join via purchases
+
+## Backend (tRPC)
+- [x] `streak.getMilestones` – return all milestone badges earned by user
+- [x] `streak.checkAndAwardMilestone` – called after exercise complete; awards milestone badge if streak hits 3/7/14/30/60/100
+- [x] `rewards.list` – return all shop items with unlocked status for current user
+- [x] `rewards.purchase` – atomically deduct stars and unlock item (protected, transactional)
+- [x] Extend `profile.get` to include `unlockedRewardIds` and `streakMilestoneBadges`
+
+## Frontend – Home Page
+- [x] Animated streak counter with pulsing flame (framer-motion)
+- [x] Progress bar showing distance to next milestone (3,7,14,30,60,100)
+- [x] Streak milestone celebration modal (auto-triggers on milestone hit)
+- [x] Confetti component in celebration modal
+- [x] Milestone badge displayed in celebration modal
+
+## Frontend – Progress Page
+- [x] Reward Shop section (star cost, unlock button, themed items)
+- [x] Merged badge collection showing both achievement badges AND streak milestone badges
+- [x] Visual distinction for streak milestone badges vs achievement badges
+- [x] Locked/unlocked state for reward shop items
+- [x] Star balance display near reward shop
+
+## Testing
+- [x] Vitest: streak.checkAndAwardMilestone awards badge at correct milestones
+- [x] Vitest: rewards.purchase deducts stars and unlocks item atomically
+- [x] Vitest: rewards.purchase fails if insufficient stars

@@ -1,31 +1,197 @@
 import { useAuth } from "@/_core/hooks/useAuth";
+import MilestoneCelebrationModal from "@/components/MilestoneCelebrationModal";
+import StreakCounter from "@/components/StreakCounter";
 import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
 import { getLoginUrl } from "@/const";
-import { Streamdown } from 'streamdown';
+import { trpc } from "@/lib/trpc";
+import { motion } from "framer-motion";
+import { useState } from "react";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
 export default function Home() {
-  // The userAuth hooks provides authentication state
-  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
-  let { user, loading, error, isAuthenticated, logout } = useAuth();
+  const { isAuthenticated, loading } = useAuth();
+  const [pendingMilestone, setPendingMilestone] = useState<number | null>(null);
 
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+  const profileQuery = trpc.profile.get.useQuery(undefined, {
+    enabled: isAuthenticated,
+  });
+
+  const completeExercise = trpc.profile.completeExercise.useMutation({
+    onSuccess: (data) => {
+      profileQuery.refetch();
+      if (data.newMilestone !== null) {
+        setPendingMilestone(data.newMilestone);
+      }
+    },
+  });
+
+  const profile = profileQuery.data;
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-purple-100 to-white">
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+          className="w-10 h-10 border-4 border-purple-400 border-t-transparent rounded-full"
+        />
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-purple-100 to-white p-6 text-center">
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 260, damping: 20 }}
+          className="text-8xl mb-6"
+        >
+          🦉
+        </motion.div>
+        <h1 className="text-4xl font-black text-gray-800 mb-3">SpeechBuddy</h1>
+        <p className="text-gray-500 mb-8 text-lg max-w-xs">
+          Fun daily speech practice for kids — track streaks, earn badges, and unlock rewards!
+        </p>
+        <a
+          href={getLoginUrl()}
+          className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-black text-xl px-10 py-4 rounded-2xl shadow-lg active:scale-95 transition-transform"
+        >
+          Get Started 🚀
+        </a>
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
-      </main>
-    </div>
+    <>
+      <MilestoneCelebrationModal
+        milestone={pendingMilestone}
+        onClose={() => setPendingMilestone(null)}
+      />
+
+      <div className="min-h-screen bg-gradient-to-b from-purple-50 to-white">
+        {/* Header */}
+        <div className="bg-gradient-to-r from-purple-600 to-pink-500 px-4 pt-8 pb-6">
+          <div className="max-w-md mx-auto">
+            <div className="flex items-center justify-between mb-5">
+              <div>
+                <p className="text-purple-200 text-sm font-semibold">Hello there!</p>
+                <h1 className="text-white text-2xl font-black">
+                  {profile?.childName ?? "My Child"} 👋
+                </h1>
+              </div>
+              <motion.div
+                animate={{ rotate: [0, -10, 10, 0] }}
+                transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                className="text-5xl"
+              >
+                🦉
+              </motion.div>
+            </div>
+
+            {/* Stats row */}
+            <div className="grid grid-cols-3 gap-3 mb-5">
+              <div className="bg-white/20 rounded-2xl p-3 text-center">
+                <p className="text-2xl font-black text-white">⭐ {profile?.availableStars ?? 0}</p>
+                <p className="text-xs text-purple-200 font-semibold">Stars</p>
+              </div>
+              <div className="bg-white/20 rounded-2xl p-3 text-center">
+                <p className="text-2xl font-black text-white">📚 {profile?.exercisesCompleted ?? 0}</p>
+                <p className="text-xs text-purple-200 font-semibold">Exercises</p>
+              </div>
+              <div className="bg-white/20 rounded-2xl p-3 text-center">
+                <p className="text-2xl font-black text-white">🏅 {profile?.earnedMilestones?.length ?? 0}</p>
+                <p className="text-xs text-purple-200 font-semibold">Badges</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="max-w-md mx-auto px-4 py-5 space-y-5">
+          {/* ── Streak Counter ── */}
+          <StreakCounter streak={profile?.currentStreak ?? 0} />
+
+          {/* ── Demo: Complete Exercise ── */}
+          <div className="bg-white rounded-3xl p-5 shadow-md border border-purple-100">
+            <h2 className="text-lg font-black text-gray-800 mb-1">Daily Practice</h2>
+            <p className="text-sm text-gray-500 mb-4">
+              Complete an exercise to build your streak and earn stars!
+            </p>
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { stars: 1, label: "Good try! 👍", color: "from-blue-400 to-blue-500" },
+                { stars: 2, label: "Great job! 🎉", color: "from-green-400 to-green-500" },
+                { stars: 3, label: "Perfect! 🏆", color: "from-yellow-400 to-orange-500" },
+              ].map(({ stars, label, color }) => (
+                <motion.button
+                  key={stars}
+                  whileTap={{ scale: 0.94 }}
+                  disabled={completeExercise.isPending}
+                  onClick={() => completeExercise.mutate({ starsEarned: stars })}
+                  className={`bg-gradient-to-br ${color} text-white font-black rounded-2xl py-3 px-2 text-center shadow-md disabled:opacity-60 text-xs`}
+                >
+                  <div className="text-2xl mb-1">{"⭐".repeat(stars)}</div>
+                  {label}
+                </motion.button>
+              ))}
+            </div>
+            {completeExercise.isPending && (
+              <p className="text-center text-purple-500 text-sm mt-3 font-semibold animate-pulse">
+                Saving…
+              </p>
+            )}
+          </div>
+
+          {/* ── Milestone badges earned ── */}
+          {(profile?.earnedMilestones?.length ?? 0) > 0 && (
+            <div className="bg-white rounded-3xl p-5 shadow-md border border-yellow-100">
+              <h2 className="text-lg font-black text-gray-800 mb-3">🏅 Streak Badges</h2>
+              <div className="flex flex-wrap gap-3">
+                {profile!.earnedMilestones.map((m) => (
+                  <motion.div
+                    key={m}
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                    className="flex flex-col items-center bg-yellow-50 rounded-2xl p-3 min-w-[64px]"
+                  >
+                    <span className="text-3xl">{getBadgeEmoji(m)}</span>
+                    <span className="text-xs font-bold text-gray-600 mt-1 text-center leading-tight">
+                      {m} days
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* ── Navigation links ── */}
+          <div className="grid grid-cols-2 gap-3 pb-6">
+            <a
+              href="/progress"
+              className="bg-gradient-to-br from-green-400 to-teal-500 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
+            >
+              <div className="text-3xl mb-1">📊</div>
+              Progress & Shop
+            </a>
+            <a
+              href="/exercises"
+              className="bg-gradient-to-br from-purple-400 to-purple-600 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
+            >
+              <div className="text-3xl mb-1">🎯</div>
+              Exercises
+            </a>
+          </div>
+        </div>
+      </div>
+    </>
   );
+}
+
+function getBadgeEmoji(milestone: number): string {
+  const map: Record<number, string> = {
+    3: "🌱", 7: "⭐", 14: "🌟", 30: "🏅", 60: "🥇", 100: "🏆",
+  };
+  return map[milestone] ?? "🎖️";
 }
