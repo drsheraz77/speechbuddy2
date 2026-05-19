@@ -1,8 +1,8 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import MilestoneCelebrationModal from "@/components/MilestoneCelebrationModal";
 import StreakCounter from "@/components/StreakCounter";
-import { Button } from "@/components/ui/button";
 import { getLoginUrl } from "@/const";
+import { trackExerciseComplete, trackMilestoneReached } from "@/lib/analytics";
 import { trpc } from "@/lib/trpc";
 import { motion } from "framer-motion";
 import { useState } from "react";
@@ -10,6 +10,7 @@ import { useState } from "react";
 export default function Home() {
   const { isAuthenticated, loading } = useAuth();
   const [pendingMilestone, setPendingMilestone] = useState<number | null>(null);
+  const lastStarsEarned = { current: 0 };
 
   const profileQuery = trpc.profile.get.useQuery(undefined, {
     enabled: isAuthenticated,
@@ -18,8 +19,16 @@ export default function Home() {
   const completeExercise = trpc.profile.completeExercise.useMutation({
     onSuccess: (data) => {
       profileQuery.refetch();
+      // GA4: track exercise completion with the stars value captured at call time
+      trackExerciseComplete({
+        starsEarned: lastStarsEarned.current,
+        currentStreak: data.profile.currentStreak,
+        newMilestone: data.newMilestone,
+      });
       if (data.newMilestone !== null) {
         setPendingMilestone(data.newMilestone);
+        // GA4: track milestone badge award
+        trackMilestoneReached(data.newMilestone);
       }
     },
   });
@@ -128,7 +137,10 @@ export default function Home() {
                   key={stars}
                   whileTap={{ scale: 0.94 }}
                   disabled={completeExercise.isPending}
-                  onClick={() => completeExercise.mutate({ starsEarned: stars })}
+                  onClick={() => {
+                    lastStarsEarned.current = stars;
+                    completeExercise.mutate({ starsEarned: stars });
+                  }}
                   className={`bg-gradient-to-br ${color} text-white font-black rounded-2xl py-3 px-2 text-center shadow-md disabled:opacity-60 text-xs`}
                 >
                   <div className="text-2xl mb-1">{"⭐".repeat(stars)}</div>

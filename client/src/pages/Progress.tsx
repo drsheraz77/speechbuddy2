@@ -1,5 +1,6 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getMilestoneBadgeEmoji, getMilestoneBadgeName } from "@/components/StreakCounter";
+import { trackRewardPurchase } from "@/lib/analytics";
 import { trpc } from "@/lib/trpc";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
@@ -20,10 +21,21 @@ function RewardShop() {
 
   const purchaseMutation = trpc.rewards.purchase.useMutation({
     onMutate: (vars) => setPurchasing(vars.itemId),
-    onSuccess: () => {
+    onSuccess: (updatedProfile, vars) => {
       utils.rewards.list.invalidate();
       utils.profile.get.invalidate();
       toast.success("🎉 Item unlocked! Enjoy your reward!");
+      // GA4: track reward purchase
+      const purchasedItem = items.find((i) => i.id === vars.itemId);
+      if (purchasedItem) {
+        trackRewardPurchase({
+          itemId: purchasedItem.id,
+          itemName: purchasedItem.name,
+          itemType: purchasedItem.type,
+          starsCost: purchasedItem.cost,
+          newStarBalance: updatedProfile.availableStars,
+        });
+      }
     },
     onError: (err) => {
       toast.error(err.message ?? "Could not purchase item");
