@@ -1,0 +1,43 @@
+{
+  "build_command": "pnpm run build",
+  "capabilities": [
+    "server",
+    "db",
+    "user"
+  ],
+  "dev_command": "pnpm run dev",
+  "env_vars": {
+    "DATABASE_URL": "mysql://35cyTF7og7oU9rN.19e438b0b6bb:AK7vhzXM50t6nsfu7J0N@gateway02.us-east-1.prod.aws.tidbcloud.com:4000/MZdFn79QRTvpmHq6jUmFb6?ssl={\"rejectUnauthorized\":true}"
+  },
+  "experiments": [
+    "no_db_push"
+  ],
+  "git_remote": {
+    "repo_url": "s3://vida-prod-gitrepo/webdev-git/112821719/MZdFn79QRTvpmHq6jUmFb6",
+    "access_key_id": "ASIAZV3A2ECZH2IMEQ6V",
+    "secret_access_key": "fX3X17kjL5aUTt8mblfuO8uqubgSWI75gCf1r0JU",
+    "session_token": "IQoJb3JpZ2luX2VjEAcaCXVzLWVhc3QtMSJHMEUCIE92fzW7S/CVBr+uWpwA9RmLMQfxUnf6UWe5/ufZE6wYAiEA8KOEehg/ia1aeCaIsajnbuKf8IGKheWi5myn98a92S8q7QMI0P//////////ARAEGgw2NjUzODYwOTg4NjYiDLqlQ99/DGAcUuDjKirBAwocgUg2rPRQsZCMfwWcTfmvFV3SNytc49kv9mW5DRYM7OvqjXxGLYqw1In494nRzyrAXtWKUGu/epYdi+27NcYkzfVzrLHaqIN5sfOeLA/QDTT9Sot8nxcHGqrq9foGb17HmwG8Ly1zELuI29BjJtHiYQzLSaqUgRji6X8y4mfTBJDmGa6mN6W8mHkKuH7P5CiSfNI4VmfYTQhL52QKWv08IA4Z8GY99Vct41KrhWRQKLN8iaybp0SjWrjk6v6a6kAEa0l0tNA9lvHVNb1ZiMkjBnjgUjvR/qSkPGTn/gC29LktPrZMmwpXJJYhQ896eje6NFqpIyNBUPEsEzdgsUwBYpzW2hz9/BmAkVB7urqtCS0jOU5GPQAgtqmif8cCpZK3NArMwkYld9R5F2pvRCDtE/S13nhBh79wsIa48oWl2C10PqbZFDKUQczZ8Zqk7J+mNB6/hEZbVpx9KT/zKvunqOAaM5A1GW0pBVuvvd21LlUZzh3or8zPzVFhkTDIvEUpH3bAzQyQZGEcbrHiA0OVIY5XTKBdFfLGVr/0AOHoxYSujk+4f30Z0fZXlUPlaRMRi7vMnCzsVJagP7j8YyMJMKuEsNAGOp0B4V9tlIdqivLCl6IXsQ7hIbmmEZWEtztdDLCpCL1If42g+bLs5NH8VqeGNfs6eDZ3iAbBHFyB98F0W+ZF3ybfmcopKnx8mHa8zgPquiv8Z2r4Qy587NWvzhHTLW5nbNJGi6VQuEqDDuVGw7YETN7j5j4hL2OK6VvFIKc+CGbSnDhwaiTaHJ+cBT6llPiGJxYTSuW/K4/FftCc+qb08w==",
+    "expiration": "2026-05-19T18:24:43.000Z"
+  },
+  "name": "speechbuddy",
+  "path": "/home/ubuntu/speechbuddy",
+  "port": 3000,
+  "secrets": {
+    "BUILT_IN_FORGE_API_KEY": "ThjvKzpssSJFmPpeejgrh2",
+    "BUILT_IN_FORGE_API_URL": "https://forge.manus.ai",
+    "JWT_SECRET": "EtBHpwvTL4GL2QGM47LuC7",
+    "OAUTH_SERVER_URL": "https://api.manus.im",
+    "OWNER_NAME": "Sheraz Ahmed",
+    "OWNER_OPEN_ID": "67JsgLoY3VEPKW7QmPc4GN",
+    "VITE_ANALYTICS_ENDPOINT": "https://manus-analytics.com",
+    "VITE_ANALYTICS_WEBSITE_ID": "2e49f98e-69d2-4784-9d12-7f705c2cf18b",
+    "VITE_APP_ID": "MZdFn79QRTvpmHq6jUmFb6",
+    "VITE_APP_LOGO": "",
+    "VITE_APP_TITLE": "SpeechBuddy – Fun Speech Therapy for Kids",
+    "VITE_FRONTEND_FORGE_API_KEY": "j6uRFiu9CWTszjyU2FsP6V",
+    "VITE_FRONTEND_FORGE_API_URL": "https://forge.manus.ai",
+    "VITE_OAUTH_PORTAL_URL": "https://manus.im"
+  },
+  "template_id": "web-db-user",
+  "test_command": "pnpm test"
+}
