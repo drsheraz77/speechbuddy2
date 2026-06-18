@@ -68,6 +68,14 @@ export default function Home() {
         >
           Get Started 🚀
         </a>
+        <a
+          href="https://speechbuddy.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 text-purple-500 font-semibold text-sm underline underline-offset-2 hover:text-pink-500 transition-colors"
+        >
+          speechbuddy.org
+        </a>
       </div>
     );
   }
@@ -179,7 +187,7 @@ export default function Home() {
           )}
 
           {/* ── Navigation links ── */}
-          <div className="grid grid-cols-2 gap-3 pb-6">
+          <div className="grid grid-cols-2 gap-3 pb-3">
             <a
               href="/progress"
               className="bg-gradient-to-br from-green-400 to-teal-500 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
@@ -193,6 +201,18 @@ export default function Home() {
             >
               <div className="text-3xl mb-1">🎯</div>
               Exercises
+            </a>
+          </div>
+
+          {/* ── Domain footer ── */}
+          <div className="pb-6 text-center">
+            <a
+              href="https://speechbuddy.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-purple-400 font-semibold text-xs underline underline-offset-2 hover:text-pink-400 transition-colors"
+            >
+              speechbuddy.org
             </a>
           </div>
         </div>

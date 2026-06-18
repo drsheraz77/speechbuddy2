@@ -327,6 +327,18 @@ export default function Progress() {
 
         {/* Reward Shop */}
         <RewardShop />
+
+        {/* ── Domain footer ── */}
+        <div className="pb-8 text-center">
+          <a
+            href="https://speechbuddy.org"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-purple-400 font-semibold text-xs underline underline-offset-2 hover:text-pink-400 transition-colors"
+          >
+            speechbuddy.org
+          </a>
+        </div>
       </div>
     </div>
   );
