@@ -2,6 +2,7 @@ import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
+import { generateImage } from "./_core/imageGeneration";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
 import {
@@ -116,6 +117,66 @@ export const appRouter = router({
         profile.currentStreak
       );
       return { newMilestone };
+    }),
+  }),
+
+  // ─── Share ─────────────────────────────────────────────────────────────────
+  share: router({
+    /**
+     * Generates a personalised achievement card image for sharing on Instagram.
+     * Uses AI image generation to create a child-friendly card showing the
+     * child's name, streak, stars, exercises, and earned milestone badges.
+     * Returns a public URL to the generated image stored in S3.
+     */
+    generateCard: protectedProcedure.mutation(async ({ ctx }) => {
+      const profile = await getFullProfile(ctx.user.id);
+
+      const childName = profile.childName ?? "Speech Star";
+      const streak = profile.currentStreak;
+      const longestStreak = profile.longestStreak;
+      const totalStars = profile.totalStars;
+      const exercises = profile.exercisesCompleted;
+      const milestones = profile.earnedMilestones;
+
+      // Build milestone badge text
+      const milestoneEmojis: Record<number, string> = {
+        3: "🌱", 7: "⭐", 14: "🌟", 30: "🏅", 60: "🥇", 100: "🏆",
+      };
+      const badgeText = milestones.length > 0
+        ? milestones.map((m) => `${milestoneEmojis[m] ?? "🎖️"} ${m}-day`).join("  ")
+        : "Keep going to earn badges!";
+
+      const prompt = `Create a vibrant, child-friendly Instagram achievement card (square 1:1 ratio) for a speech therapy app called SpeechBuddy.
+
+Subject: A celebratory achievement card for a child named "${childName}" showing their speech practice stats.
+
+Composition: Square card with rounded corners. Bright purple-to-pink gradient background (#7C3AED to #EC4899). A cheerful cartoon owl mascot (small, top-right corner). Colourful confetti and sparkles scattered lightly in the background. All stats displayed in clear, bold, rounded white text on semi-transparent white pill/badge shapes.
+
+Style: Bright, playful, child-friendly illustration. Celebratory and joyful mood. Soft glowing effects. Rounded bubbly typography throughout.
+
+Text/content to render (render ALL of this exactly):
+- Top centre: Large bold white text: "${childName}'s Achievement!"
+- Below name: Subtitle in smaller white text: "SpeechBuddy Progress Card"
+- Stat row 1: "🔥 ${streak}-Day Streak"
+- Stat row 2: "⭐ ${totalStars} Stars Earned"
+- Stat row 3: "📚 ${exercises} Exercises Done"
+- Stat row 4: "🏆 Best Streak: ${longestStreak} days"
+- Milestone badges section label: "Badges Earned:"
+- Milestone badges: "${badgeText}"
+- Bottom: Small text "speechbuddy.org"
+
+Constraints: Square 1:1 aspect ratio. All text clearly legible on gradient background. Rounded bubbly font. No adult imagery. No dark themes.
+
+Avoid: Cluttered layout, illegible text, dark colours, realistic photography.`;
+
+      try {
+        const { url } = await generateImage({ prompt });
+        if (!url) throw new Error("Image generation returned no URL");
+        return { url };
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : "Image generation failed";
+        throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: msg });
+      }
     }),
   }),
 

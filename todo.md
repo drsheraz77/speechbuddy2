@@ -31,3 +31,11 @@
 - [x] Vitest: streak.checkAndAwardMilestone awards badge at correct milestones
 - [x] Vitest: rewards.purchase deducts stars and unlocks item atomically
 - [x] Vitest: rewards.purchase fails if insufficient stars
+
+## Share to Instagram Feature
+- [x] Backend: `share.generateCard` tRPC procedure — generates personalised achievement card via AI image generation
+- [x] Backend: Store generated card in S3 and return a public URL
+- [x] Frontend: Share button on Progress page (below stats, above badge collection)
+- [x] Frontend: Share modal with card preview, download button, and Web Share API
+- [x] Frontend: Loading state while card is being generated
+- [x] Frontend: Fallback copy-link button when Web Share API unavailable
