@@ -56,3 +56,9 @@
 - [x] Frontend: Add "How to Say It" section to `VoiceFeedbackCard` showing step-by-step articulation tips
 - [x] Frontend: Highlight only the phonemes the child got wrong/close in the pronunciation guide
 - [x] Vitest: Update mock LLM response to include `pronunciationSteps`
+
+## Voice Practice Difficulty Selector
+- [x] Frontend: Add Easy / Medium / Hard difficulty tabs to VoiceExercise page
+- [x] Frontend: Expand word bank to 10 words per difficulty level (30 total)
+- [x] Frontend: Persist selected difficulty in localStorage so it survives page refresh
+- [x] Frontend: Show difficulty badge on each word card

@@ -1,47 +1,103 @@
 /**
  * VoiceExercise page (/voice)
- * A dedicated page for AI-powered speech recognition exercises.
- * - Shows a target word with phoneme hint
- * - Lets the child record their voice
- * - Sends to backend (Whisper + LLM) for feedback
- * - Displays VoiceFeedbackCard with score, phoneme breakdown, encouragement
- * - Shows recent attempt history
+ * AI-powered speech recognition exercises with Easy / Medium / Hard difficulty selector.
+ * - Difficulty tabs filter the word bank (10 words per level)
+ * - Selected difficulty persists in localStorage
+ * - Each word card shows a difficulty badge
+ * - Sends recording to backend (Whisper + LLM) for feedback
+ * - Displays VoiceFeedbackCard with score, phoneme breakdown, pronunciation guide
  */
 import { useAuth } from "@/_core/hooks/useAuth";
 import { VoiceFeedbackCard, type VoiceFeedback } from "@/components/VoiceFeedbackCard";
 import { VoiceRecorder, type RecordingResult } from "@/components/VoiceRecorder";
 import { trpc } from "@/lib/trpc";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
-import { Link } from "wouter";
 import { trackEvent } from "@/lib/analytics";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
+import { Link } from "wouter";
 
-// ── Word bank ──────────────────────────────────────────────────────────────────
-// Each entry: word, phoneme hint (IPA-ish), difficulty emoji
-const WORD_BANK = [
-  { word: "rabbit",   phonemes: "r-æ-b-ɪ-t",   emoji: "🐰", level: "Easy" },
-  { word: "apple",    phonemes: "æ-p-ə-l",       emoji: "🍎", level: "Easy" },
-  { word: "ball",     phonemes: "b-ɔ-l",         emoji: "⚽", level: "Easy" },
-  { word: "cat",      phonemes: "k-æ-t",         emoji: "🐱", level: "Easy" },
-  { word: "dog",      phonemes: "d-ɒ-g",         emoji: "🐶", level: "Easy" },
-  { word: "elephant", phonemes: "ɛ-l-ə-f-ə-n-t", emoji: "🐘", level: "Medium" },
-  { word: "flower",   phonemes: "f-l-aʊ-ə-r",   emoji: "🌸", level: "Medium" },
-  { word: "rainbow",  phonemes: "r-eɪ-n-b-oʊ",  emoji: "🌈", level: "Medium" },
-  { word: "butterfly",phonemes: "b-ʌ-t-ə-r-f-l-aɪ", emoji: "🦋", level: "Hard" },
-  { word: "strawberry",phonemes: "s-t-r-ɔ-b-ɛ-r-i", emoji: "🍓", level: "Hard" },
+// ── Word bank: 10 words per difficulty level ──────────────────────────────────
+type Difficulty = "Easy" | "Medium" | "Hard";
+
+const WORD_BANK: { word: string; phonemes: string; emoji: string; level: Difficulty }[] = [
+  // Easy — short CVC/CVCC words, common vocabulary
+  { word: "cat",      phonemes: "k-æ-t",           emoji: "🐱", level: "Easy" },
+  { word: "dog",      phonemes: "d-ɒ-g",           emoji: "🐶", level: "Easy" },
+  { word: "ball",     phonemes: "b-ɔ-l",           emoji: "⚽", level: "Easy" },
+  { word: "apple",    phonemes: "æ-p-ə-l",         emoji: "🍎", level: "Easy" },
+  { word: "sun",      phonemes: "s-ʌ-n",           emoji: "☀️", level: "Easy" },
+  { word: "hat",      phonemes: "h-æ-t",           emoji: "🎩", level: "Easy" },
+  { word: "fish",     phonemes: "f-ɪ-ʃ",           emoji: "🐟", level: "Easy" },
+  { word: "cup",      phonemes: "k-ʌ-p",           emoji: "☕", level: "Easy" },
+  { word: "bed",      phonemes: "b-ɛ-d",           emoji: "🛏️", level: "Easy" },
+  { word: "bus",      phonemes: "b-ʌ-s",           emoji: "🚌", level: "Easy" },
+
+  // Medium — 2-syllable words, blends, digraphs
+  { word: "rabbit",   phonemes: "r-æ-b-ɪ-t",       emoji: "🐰", level: "Medium" },
+  { word: "flower",   phonemes: "f-l-aʊ-ə-r",      emoji: "🌸", level: "Medium" },
+  { word: "rainbow",  phonemes: "r-eɪ-n-b-oʊ",     emoji: "🌈", level: "Medium" },
+  { word: "elephant", phonemes: "ɛ-l-ə-f-ə-n-t",   emoji: "🐘", level: "Medium" },
+  { word: "monkey",   phonemes: "m-ʌ-ŋ-k-i",       emoji: "🐒", level: "Medium" },
+  { word: "pencil",   phonemes: "p-ɛ-n-s-ɪ-l",     emoji: "✏️", level: "Medium" },
+  { word: "turtle",   phonemes: "t-ɜ-r-t-ə-l",     emoji: "🐢", level: "Medium" },
+  { word: "spider",   phonemes: "s-p-aɪ-d-ə-r",    emoji: "🕷️", level: "Medium" },
+  { word: "basket",   phonemes: "b-æ-s-k-ɪ-t",     emoji: "🧺", level: "Medium" },
+  { word: "garden",   phonemes: "g-ɑ-r-d-ə-n",     emoji: "🌻", level: "Medium" },
+
+  // Hard — 3+ syllable words, consonant clusters, tricky blends
+  { word: "butterfly",  phonemes: "b-ʌ-t-ə-r-f-l-aɪ",   emoji: "🦋", level: "Hard" },
+  { word: "strawberry", phonemes: "s-t-r-ɔ-b-ɛ-r-i",     emoji: "🍓", level: "Hard" },
+  { word: "umbrella",   phonemes: "ʌ-m-b-r-ɛ-l-ə",       emoji: "☂️", level: "Hard" },
+  { word: "crocodile",  phonemes: "k-r-ɒ-k-ə-d-aɪ-l",    emoji: "🐊", level: "Hard" },
+  { word: "chocolate",  phonemes: "tʃ-ɒ-k-l-ɪ-t",        emoji: "🍫", level: "Hard" },
+  { word: "helicopter", phonemes: "h-ɛ-l-ɪ-k-ɒ-p-t-ə-r", emoji: "🚁", level: "Hard" },
+  { word: "caterpillar",phonemes: "k-æ-t-ə-r-p-ɪ-l-ə-r", emoji: "🐛", level: "Hard" },
+  { word: "watermelon", phonemes: "w-ɔ-t-ə-r-m-ɛ-l-ə-n", emoji: "🍉", level: "Hard" },
+  { word: "spaghetti",  phonemes: "s-p-ə-g-ɛ-t-i",       emoji: "🍝", level: "Hard" },
+  { word: "trampoline", phonemes: "t-r-æ-m-p-ə-l-iː-n",  emoji: "🤸", level: "Hard" },
 ];
+
+const DIFFICULTY_CONFIG: Record<Difficulty, { label: string; color: string; bg: string; activeBg: string; activeText: string; emoji: string }> = {
+  Easy:   { label: "Easy",   color: "text-green-700",  bg: "bg-green-50 border-green-200",   activeBg: "bg-green-500",  activeText: "text-white", emoji: "🌱" },
+  Medium: { label: "Medium", color: "text-yellow-700", bg: "bg-yellow-50 border-yellow-200", activeBg: "bg-yellow-500", activeText: "text-white", emoji: "⭐" },
+  Hard:   { label: "Hard",   color: "text-orange-700", bg: "bg-orange-50 border-orange-200", activeBg: "bg-orange-500", activeText: "text-white", emoji: "🔥" },
+};
+
+const STORAGE_KEY = "speechbuddy_voice_difficulty";
 
 type PageState = "pick" | "record" | "analysing" | "result";
 
 export default function VoiceExercise() {
   const { isAuthenticated } = useAuth();
+
+  // Persist difficulty selection in localStorage
+  const [difficulty, setDifficulty] = useState<Difficulty>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === "Easy" || saved === "Medium" || saved === "Hard") return saved;
+    } catch {}
+    return "Easy";
+  });
+
+  const filteredWords = WORD_BANK.filter((w) => w.level === difficulty);
+
   const [wordIndex, setWordIndex] = useState(0);
   const [pageState, setPageState] = useState<PageState>("pick");
   const [feedback, setFeedback] = useState<VoiceFeedback | null>(null);
   const [transcription, setTranscription] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const currentWord = WORD_BANK[wordIndex]!;
+  // Reset word index when difficulty changes
+  useEffect(() => {
+    try { localStorage.setItem(STORAGE_KEY, difficulty); } catch {}
+    setWordIndex(0);
+    setFeedback(null);
+    setTranscription("");
+    setPageState("pick");
+  }, [difficulty]);
+
+  const currentWord = filteredWords[wordIndex] ?? filteredWords[0]!;
+  const cfg = DIFFICULTY_CONFIG[difficulty];
 
   const submitMutation = trpc.voice.submitAttempt.useMutation({
     onSuccess: (data) => {
@@ -51,6 +107,7 @@ export default function VoiceExercise() {
       trackEvent("voice_exercise_complete", {
         target_word: currentWord.word,
         score: data.score,
+        difficulty,
       });
     },
     onError: (err) => {
@@ -79,7 +136,7 @@ export default function VoiceExercise() {
   const handleNextWord = () => {
     setFeedback(null);
     setTranscription("");
-    setWordIndex((i) => (i + 1) % WORD_BANK.length);
+    setWordIndex((i) => (i + 1) % filteredWords.length);
     setPageState("pick");
   };
 
@@ -110,14 +167,36 @@ export default function VoiceExercise() {
             <p className="text-xs text-gray-500">AI-powered speech feedback</p>
           </div>
           <span className="text-sm font-bold text-purple-600 bg-purple-100 rounded-full px-3 py-1">
-            {wordIndex + 1}/{WORD_BANK.length}
+            {wordIndex + 1}/{filteredWords.length}
           </span>
         </div>
       </div>
 
-      <div className="max-w-lg mx-auto px-4 pt-6 space-y-5">
+      <div className="max-w-lg mx-auto px-4 pt-5 space-y-4">
 
-        {/* Word card */}
+        {/* ── Difficulty selector tabs ─────────────────────────────────────── */}
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-1.5 flex gap-1">
+          {(["Easy", "Medium", "Hard"] as Difficulty[]).map((level) => {
+            const lcfg = DIFFICULTY_CONFIG[level];
+            const isActive = difficulty === level;
+            return (
+              <button
+                key={level}
+                onClick={() => setDifficulty(level)}
+                className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-black transition-all duration-200 active:scale-95 ${
+                  isActive
+                    ? `${lcfg.activeBg} ${lcfg.activeText} shadow-sm`
+                    : "text-gray-500 hover:bg-gray-50"
+                }`}
+              >
+                <span>{lcfg.emoji}</span>
+                <span>{lcfg.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* ── Current word card ────────────────────────────────────────────── */}
         <motion.div
           key={currentWord.word}
           initial={{ opacity: 0, y: 12 }}
@@ -127,12 +206,8 @@ export default function VoiceExercise() {
           <p className="text-6xl mb-2">{currentWord.emoji}</p>
           <p className="text-4xl font-black text-gray-800 mb-1">{currentWord.word}</p>
           <p className="text-sm text-gray-400 font-mono">{currentWord.phonemes}</p>
-          <span className={`inline-block mt-2 text-xs font-bold px-3 py-1 rounded-full ${
-            currentWord.level === "Easy"   ? "bg-green-100 text-green-700" :
-            currentWord.level === "Medium" ? "bg-yellow-100 text-yellow-700" :
-                                             "bg-orange-100 text-orange-700"
-          }`}>
-            {currentWord.level}
+          <span className={`inline-block mt-2 text-xs font-bold px-3 py-1 rounded-full border ${cfg.bg} ${cfg.color}`}>
+            {cfg.emoji} {cfg.label}
           </span>
         </motion.div>
 
@@ -143,9 +218,9 @@ export default function VoiceExercise() {
           </div>
         )}
 
-        {/* State machine */}
+        {/* ── State machine ─────────────────────────────────────────────────── */}
         <AnimatePresence mode="wait">
-          {/* Word picker */}
+          {/* Word picker grid */}
           {pageState === "pick" && (
             <motion.div
               key="pick"
@@ -154,9 +229,11 @@ export default function VoiceExercise() {
               exit={{ opacity: 0 }}
               className="space-y-3"
             >
-              <p className="text-center text-gray-500 text-sm font-semibold">Tap a word to practise it:</p>
+              <p className="text-center text-gray-500 text-sm font-semibold">
+                Tap a word to practise it:
+              </p>
               <div className="grid grid-cols-2 gap-2">
-                {WORD_BANK.map((w, i) => (
+                {filteredWords.map((w, i) => (
                   <button
                     key={w.word}
                     onClick={() => handlePickWord(i)}
@@ -167,9 +244,11 @@ export default function VoiceExercise() {
                     }`}
                   >
                     <span className="text-2xl">{w.emoji}</span>
-                    <div>
+                    <div className="min-w-0">
                       <p className="font-black text-gray-800 text-sm">{w.word}</p>
-                      <p className="text-[10px] text-gray-400">{w.level}</p>
+                      <span className={`inline-block mt-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full border ${DIFFICULTY_CONFIG[w.level].bg} ${DIFFICULTY_CONFIG[w.level].color}`}>
+                        {DIFFICULTY_CONFIG[w.level].emoji} {w.level}
+                      </span>
                     </div>
                   </button>
                 ))}
