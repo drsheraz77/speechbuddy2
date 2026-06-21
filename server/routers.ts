@@ -189,6 +189,11 @@ Please analyse how well the child pronounced the target word and respond with a 
 - "phonemes": array of objects, each with { "phoneme": string, "status": "correct" | "close" | "needs_work", "tip": string (one short child-friendly tip, max 8 words) }
 - "encouragement": string (one warm, child-friendly sentence, max 15 words, always positive)
 - "tips": array of 1-2 short actionable tips for the parent (max 12 words each)
+- "pronunciationSteps": array of step-by-step instructions on how to correctly say the full word "${input.targetWord}". Each step is an object with:
+  - "step": integer (1, 2, 3...)
+  - "instruction": string (one clear, child-friendly sentence describing mouth/tongue/lip/airflow position, max 15 words)
+  - "emoji": string (one relevant emoji that visually represents the action, e.g. 👄 👅 💨 😮)
+  Focus the steps on the sounds the child struggled with most. Provide 3-5 steps total.
 
 If the transcription is empty or unclear, give a score of 20 and gentle encouragement to try again.
 Respond ONLY with valid JSON. No markdown, no extra text.`;
@@ -199,11 +204,13 @@ Respond ONLY with valid JSON. No markdown, no extra text.`;
           phonemes: { phoneme: string; status: string; tip: string }[];
           encouragement: string;
           tips: string[];
+          pronunciationSteps: { step: number; instruction: string; emoji: string }[];
         } = {
           score: 50,
           phonemes: [],
           encouragement: "Great effort! Keep practising!",
           tips: ["Practise saying the word slowly."],
+          pronunciationSteps: [],
         };
 
         try {
@@ -236,8 +243,21 @@ Respond ONLY with valid JSON. No markdown, no extra text.`;
                     },
                     encouragement: { type: "string" },
                     tips: { type: "array", items: { type: "string" } },
+                    pronunciationSteps: {
+                      type: "array",
+                      items: {
+                        type: "object",
+                        properties: {
+                          step: { type: "integer" },
+                          instruction: { type: "string" },
+                          emoji: { type: "string" },
+                        },
+                        required: ["step", "instruction", "emoji"],
+                        additionalProperties: false,
+                      },
+                    },
                   },
-                  required: ["score", "phonemes", "encouragement", "tips"],
+                  required: ["score", "phonemes", "encouragement", "tips", "pronunciationSteps"],
                   additionalProperties: false,
                 },
               },

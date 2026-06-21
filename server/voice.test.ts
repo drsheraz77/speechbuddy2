@@ -25,6 +25,11 @@ vi.mock("./_core/llm", () => ({
           ],
           encouragement: "Amazing effort, keep going!",
           tips: ["Practise the 'r' sound slowly."],
+          pronunciationSteps: [
+            { step: 1, instruction: "Put the tip of your tongue behind your top teeth.", emoji: "👅" },
+            { step: 2, instruction: "Curl your tongue back slightly and say 'r'.", emoji: "👄" },
+            { step: 3, instruction: "Let air flow smoothly — don't stop it!", emoji: "💨" },
+          ],
         }),
       },
     }],
@@ -119,6 +124,25 @@ describe("voice.submitAttempt", () => {
     expect(result.score).toBe(85);
     expect(result.feedback).toBeDefined();
     expect(result.transcription).toBe(""); // empty when Whisper fails
+  });
+
+  it("returns pronunciationSteps with mouth/tongue/airflow guidance", async () => {
+    const { appRouter } = await import("./routers");
+    const caller = appRouter.createCaller(makeCtx());
+
+    const result = await caller.voice.submitAttempt({
+      targetWord: "rabbit",
+      audioBase64: Buffer.from("fake-audio").toString("base64"),
+      mimeType: "audio/webm",
+    });
+
+    expect(result.feedback.pronunciationSteps).toBeDefined();
+    expect(result.feedback.pronunciationSteps).toHaveLength(3);
+    expect(result.feedback.pronunciationSteps![0]).toMatchObject({
+      step: 1,
+      emoji: "👅",
+    });
+    expect(typeof result.feedback.pronunciationSteps![0]!.instruction).toBe("string");
   });
 
   it("saves the attempt to the database", async () => {

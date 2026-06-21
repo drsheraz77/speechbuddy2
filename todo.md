@@ -49,3 +49,10 @@
 - [x] Frontend: Voice Exercise page (`/voice`) — target word display, recorder, feedback card, try-again and next-word buttons
 - [x] Frontend: Link to Voice Exercise from Home page
 - [x] Vitest: voice.submitAttempt returns structured feedback with score and phoneme breakdown
+
+## Pronunciation Guidance in AI Feedback
+- [x] Backend: Extend LLM prompt to return `pronunciationSteps` array (mouth/tongue/airflow tips per sound)
+- [x] Backend: Add `pronunciationSteps` to `VoiceFeedback` type in `shared/types.ts`
+- [x] Frontend: Add "How to Say It" section to `VoiceFeedbackCard` showing step-by-step articulation tips
+- [x] Frontend: Highlight only the phonemes the child got wrong/close in the pronunciation guide
+- [x] Vitest: Update mock LLM response to include `pronunciationSteps`

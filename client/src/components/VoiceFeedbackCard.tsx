@@ -1,22 +1,14 @@
 /**
  * VoiceFeedbackCard
  * Displays the AI speech recognition feedback after a voice exercise attempt.
- * Shows: score ring, encouragement message, transcription, phoneme breakdown, parent tips.
+ * Shows: score ring, encouragement, transcription, phoneme breakdown,
+ *        "How to Say It" pronunciation guide, and parent tips.
  */
 import { motion } from "framer-motion";
+import type { PhonemeResult, PronunciationStep, VoiceFeedback } from "@shared/types";
 
-export type PhonemeResult = {
-  phoneme: string;
-  status: "correct" | "close" | "needs_work";
-  tip: string;
-};
-
-export type VoiceFeedback = {
-  score: number;
-  phonemes: PhonemeResult[];
-  encouragement: string;
-  tips: string[];
-};
+// Re-export for consumers that import from this component directly
+export type { PhonemeResult, PronunciationStep, VoiceFeedback };
 
 type Props = {
   targetWord: string;
@@ -72,6 +64,13 @@ function ScoreRing({ score }: { score: number }) {
 }
 
 export function VoiceFeedbackCard({ targetWord, transcription, feedback, onTryAgain, onNextWord }: Props) {
+  const steps = feedback.pronunciationSteps ?? [];
+  // Collect the phonemes that need improvement for cross-referencing in the guide
+  const improvementPhonemes = feedback.phonemes
+    .filter((p) => p.status === "needs_work" || p.status === "close")
+    .map((p) => p.phoneme.toLowerCase());
+  const hasImprovements = improvementPhonemes.length > 0;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
@@ -94,7 +93,10 @@ export function VoiceFeedbackCard({ targetWord, transcription, feedback, onTryAg
         <div className="bg-gray-50 rounded-2xl px-4 py-3">
           <p className="text-xs text-gray-400 font-semibold uppercase tracking-wide mb-1">What I heard</p>
           <p className="text-gray-800 font-semibold text-base">
-            {transcription ? `"${transcription}"` : <span className="text-gray-400 italic">Nothing detected — try again!</span>}
+            {transcription
+              ? `"${transcription}"`
+              : <span className="text-gray-400 italic">Nothing detected — try again!</span>
+            }
           </p>
         </div>
 
@@ -126,10 +128,75 @@ export function VoiceFeedbackCard({ targetWord, transcription, feedback, onTryAg
           </div>
         )}
 
+        {/* ── How to Say It ──────────────────────────────────────────── */}
+        {steps.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.25, duration: 0.3 }}
+            className="bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-100 rounded-2xl px-4 py-4"
+          >
+            <p className="text-xs text-purple-500 font-semibold uppercase tracking-wide mb-3">
+              👄 How to say "{targetWord}" correctly
+              {hasImprovements && (
+                <span className="ml-2 text-[10px] bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full font-bold">
+                  Focus on these sounds!
+                </span>
+              )}
+            </p>
+            <ol className="space-y-2">
+              {steps.map((s, i) => {
+                // Check if this step's instruction mentions any impacted phoneme
+                const instrLower = s.instruction.toLowerCase();
+                const isImpacted = improvementPhonemes.some((ph) => instrLower.includes(ph));
+                return (
+                  <motion.li
+                    key={s.step}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.3 + i * 0.07, duration: 0.22 }}
+                    className={`flex items-start gap-3 rounded-xl px-2 py-1.5 ${
+                      isImpacted ? "bg-orange-50 border border-orange-200" : ""
+                    }`}
+                  >
+                    {/* Step number badge */}
+                    <span className={`flex-shrink-0 w-6 h-6 rounded-full text-white text-xs font-black flex items-center justify-center mt-0.5 ${
+                      isImpacted ? "bg-orange-400" : "bg-purple-500"
+                    }`}>
+                      {s.step}
+                    </span>
+                    {/* Emoji */}
+                    <span className="text-xl flex-shrink-0 leading-none mt-0.5">{s.emoji}</span>
+                    {/* Instruction + impacted badge */}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm text-gray-700 leading-snug">{s.instruction}</p>
+                      {isImpacted && (
+                        <span className="inline-block mt-0.5 text-[10px] bg-orange-100 text-orange-600 px-1.5 py-0.5 rounded-full font-bold">
+                          ⚠️ Practise this sound!
+                        </span>
+                      )}
+                    </div>
+                  </motion.li>
+                );
+              })}
+            </ol>
+
+            {/* Practise prompt */}
+            <div className="mt-3 pt-3 border-t border-purple-100 flex items-center gap-2">
+              <span className="text-lg">🔁</span>
+              <p className="text-xs text-purple-600 font-semibold">
+                Read these steps, then tap <span className="bg-purple-100 px-1.5 py-0.5 rounded-lg">Try Again</span> to practise!
+              </p>
+            </div>
+          </motion.div>
+        )}
+
         {/* Parent tips */}
         {feedback.tips.length > 0 && (
           <div className="bg-blue-50 border border-blue-100 rounded-2xl px-4 py-3">
-            <p className="text-xs text-blue-500 font-semibold uppercase tracking-wide mb-1">💡 Parent tip{feedback.tips.length > 1 ? "s" : ""}</p>
+            <p className="text-xs text-blue-500 font-semibold uppercase tracking-wide mb-1">
+              💡 Parent tip{feedback.tips.length > 1 ? "s" : ""}
+            </p>
             {feedback.tips.map((tip, i) => (
               <p key={i} className="text-blue-700 text-sm">{tip}</p>
             ))}
