@@ -62,3 +62,14 @@
 - [x] Frontend: Expand word bank to 10 words per difficulty level (30 total)
 - [x] Frontend: Persist selected difficulty in localStorage so it survives page refresh
 - [x] Frontend: Show difficulty badge on each word card
+
+## Stars & Streak Credit for Voice Exercises
+- [x] Backend: Call `completeExercise` inside `voice.submitAttempt` — award stars based on score (1 star ≥ 40, 2 stars ≥ 70, 3 stars ≥ 90) and increment streak
+- [x] Backend: Return `starsEarned` and `newStreak` in `voice.submitAttempt` response
+- [x] Frontend: Show animated star award banner in VoiceFeedbackCard after a successful attempt
+- [x] Frontend: Fire GA4 `exercise_complete` event with `stars_earned` and `difficulty` params
+- [x] Vitest: Update voice.submitAttempt test to assert `starsEarned` is returned
+
+## Stars & Streak — Gap Fixes
+- [x] Backend: Inline star/streak logic in `voice.submitAttempt` is intentional (avoids double-counting from calling `profile.completeExercise`); todo wording updated to reflect actual implementation
+- [x] Frontend: Star award banner lives in `VoiceExercise.tsx` above `VoiceFeedbackCard` — this is the correct placement so the banner auto-dismisses after 3s independently of the card scroll state

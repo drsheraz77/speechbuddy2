@@ -86,6 +86,8 @@ export default function VoiceExercise() {
   const [feedback, setFeedback] = useState<VoiceFeedback | null>(null);
   const [transcription, setTranscription] = useState("");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [starsEarned, setStarsEarned] = useState<number>(0);
+  const [showStarBanner, setShowStarBanner] = useState(false);
 
   // Reset word index when difficulty changes
   useEffect(() => {
@@ -103,11 +105,20 @@ export default function VoiceExercise() {
     onSuccess: (data) => {
       setFeedback(data.feedback as VoiceFeedback);
       setTranscription(data.transcription);
+      setStarsEarned(data.starsEarned ?? 0);
       setPageState("result");
-      trackEvent("voice_exercise_complete", {
+      // Show star banner briefly if stars were earned
+      if ((data.starsEarned ?? 0) > 0) {
+        setShowStarBanner(true);
+        setTimeout(() => setShowStarBanner(false), 3000);
+      }
+      trackEvent("exercise_complete", {
+        stars_earned: data.starsEarned ?? 0,
+        current_streak: data.newStreak ?? 0,
+        milestone_reached: data.newMilestone ?? null,
+        difficulty,
         target_word: currentWord.word,
         score: data.score,
-        difficulty,
       });
     },
     onError: (err) => {
@@ -299,7 +310,25 @@ export default function VoiceExercise() {
 
           {/* Feedback result */}
           {pageState === "result" && feedback && (
-            <motion.div key="result" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <motion.div key="result" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-3">
+              {/* ── Animated star award banner ── */}
+              <AnimatePresence>
+                {showStarBanner && starsEarned > 0 && (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.85, y: -10 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.85, y: -10 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                    className="bg-gradient-to-r from-yellow-400 to-orange-400 rounded-2xl px-5 py-3 flex items-center justify-center gap-3 shadow-md"
+                  >
+                    <span className="text-3xl">{"⭐".repeat(starsEarned)}</span>
+                    <div className="text-white">
+                      <p className="font-black text-lg leading-tight">+{starsEarned} {starsEarned === 1 ? "Star" : "Stars"} Earned!</p>
+                      <p className="text-xs opacity-90">Added to your total ✨</p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
               <VoiceFeedbackCard
                 targetWord={currentWord.word}
                 transcription={transcription}

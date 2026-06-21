@@ -102,6 +102,36 @@ describe("voice.submitAttempt", () => {
     expect(result.feedback.encouragement).toBe("Amazing effort, keep going!");
     expect(result.feedback.phonemes).toHaveLength(2);
     expect(result.feedback.phonemes[0]?.status).toBe("correct");
+    // Stars: score 85 ≥ 70 → 2 stars
+    expect(result.starsEarned).toBe(2);
+    expect(result.newStreak).toBeGreaterThanOrEqual(1);
+  });
+
+  it("awards correct stars based on score thresholds", async () => {
+    const { invokeLLM } = await import("./_core/llm");
+    const { appRouter } = await import("./routers");
+    const caller = appRouter.createCaller(makeCtx());
+
+    // Score 92 → 3 stars
+    vi.mocked(invokeLLM).mockResolvedValueOnce({
+      choices: [{ message: { content: JSON.stringify({ score: 92, phonemes: [], encouragement: "Perfect!", tips: [], pronunciationSteps: [] }) } }],
+    });
+    const r3 = await caller.voice.submitAttempt({ targetWord: "cat", audioBase64: Buffer.from("x").toString("base64"), mimeType: "audio/webm" });
+    expect(r3.starsEarned).toBe(3);
+
+    // Score 55 → 1 star
+    vi.mocked(invokeLLM).mockResolvedValueOnce({
+      choices: [{ message: { content: JSON.stringify({ score: 55, phonemes: [], encouragement: "Good try!", tips: [], pronunciationSteps: [] }) } }],
+    });
+    const r1 = await caller.voice.submitAttempt({ targetWord: "dog", audioBase64: Buffer.from("x").toString("base64"), mimeType: "audio/webm" });
+    expect(r1.starsEarned).toBe(1);
+
+    // Score 20 → 0 stars
+    vi.mocked(invokeLLM).mockResolvedValueOnce({
+      choices: [{ message: { content: JSON.stringify({ score: 20, phonemes: [], encouragement: "Try again!", tips: [], pronunciationSteps: [] }) } }],
+    });
+    const r0 = await caller.voice.submitAttempt({ targetWord: "bus", audioBase64: Buffer.from("x").toString("base64"), mimeType: "audio/webm" });
+    expect(r0.starsEarned).toBe(0);
   });
 
   it("still returns feedback when Whisper returns an error (graceful degradation)", async () => {

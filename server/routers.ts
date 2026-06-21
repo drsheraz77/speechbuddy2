@@ -285,12 +285,44 @@ Respond ONLY with valid JSON. No markdown, no extra text.`;
           audioKey,
         });
 
-        // 5. Return structured feedback
+        // 5. Award stars and streak credit based on score
+        // 1 star ≥ 40 | 2 stars ≥ 70 | 3 stars ≥ 90
+        const starsEarned = score >= 90 ? 3 : score >= 70 ? 2 : score >= 40 ? 1 : 0;
+
+        const profile = await getOrCreateProfile(ctx.user.id);
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const lastDate = profile.lastActivityDate;
+
+        let newStreak = profile.currentStreak;
+        if (lastDate === todayStr) {
+          // Already practiced today – streak unchanged
+        } else if (lastDate === getPreviousDateStr(todayStr)) {
+          newStreak += 1;
+        } else {
+          newStreak = 1;
+        }
+
+        const newLongest = Math.max(profile.longestStreak, newStreak);
+        await updateProfile(ctx.user.id, {
+          totalStars: profile.totalStars + starsEarned,
+          currentStreak: newStreak,
+          longestStreak: newLongest,
+          lastActivityDate: todayStr,
+          exercisesCompleted: profile.exercisesCompleted + 1,
+        });
+
+        // Check for a new streak milestone
+        const newMilestone = await checkAndAwardMilestone(ctx.user.id, newStreak);
+
+        // 6. Return structured feedback + reward info
         return {
           transcription,
           score,
           feedback: feedbackObj,
           audioKey,
+          starsEarned,
+          newStreak,
+          newMilestone,
         };
       }),
 
