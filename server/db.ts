@@ -265,3 +265,46 @@ export async function getVoiceHistory(userId: number, limit = 10) {
     .orderBy(desc(voiceExerciseAttempts.createdAt))
     .limit(limit);
 }
+
+/**
+ * Returns aggregated voice exercise statistics for a user:
+ * - totalAttempts: total number of voice attempts
+ * - averageScore: mean score across all attempts (null if none)
+ * - bestWord: the word with the highest single-attempt score
+ * - bestScore: the score of the best word attempt
+ */
+export async function getVoiceStats(userId: number) {
+  const db = await getDb();
+  if (!db) return { totalAttempts: 0, averageScore: null, bestWord: null, bestScore: null };
+
+  const rows = await db
+    .select()
+    .from(voiceExerciseAttempts)
+    .where(eq(voiceExerciseAttempts.userId, userId));
+
+  if (rows.length === 0) {
+    return { totalAttempts: 0, averageScore: null, bestWord: null, bestScore: null };
+  }
+
+  const totalAttempts = rows.length;
+  const scoresWithValue = rows.filter((r) => r.score !== null);
+  const averageScore =
+    scoresWithValue.length > 0
+      ? Math.round(
+          scoresWithValue.reduce((sum, r) => sum + (r.score ?? 0), 0) /
+            scoresWithValue.length
+        )
+      : null;
+
+  const best = rows.reduce(
+    (top, r) => ((r.score ?? 0) > (top.score ?? 0) ? r : top),
+    rows[0]!
+  );
+
+  return {
+    totalAttempts,
+    averageScore,
+    bestWord: best.targetWord,
+    bestScore: best.score,
+  };
+}

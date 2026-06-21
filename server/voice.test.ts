@@ -45,6 +45,12 @@ vi.mock("./db", async (importOriginal) => {
   return {
     ...actual,
     saveVoiceAttempt: vi.fn().mockResolvedValue(undefined),
+    getVoiceStats: vi.fn().mockResolvedValue({
+      totalAttempts: 5,
+      averageScore: 78,
+      bestWord: "rabbit",
+      bestScore: 95,
+    }),
     getVoiceHistory: vi.fn().mockResolvedValue([
       {
         id: 1,
@@ -205,5 +211,19 @@ describe("voice.getHistory", () => {
     expect(history).toHaveLength(1);
     expect(history[0]?.targetWord).toBe("rabbit");
     expect(history[0]?.feedback).toMatchObject({ score: 85 });
+  });
+});
+
+describe("voice.stats", () => {
+  it("returns totalAttempts, averageScore, bestWord, and bestScore", async () => {
+    const { appRouter } = await import("./routers");
+    const caller = appRouter.createCaller(makeCtx());
+
+    const stats = await caller.voice.stats();
+
+    expect(stats.totalAttempts).toBe(5);
+    expect(stats.averageScore).toBe(78);
+    expect(stats.bestWord).toBe("rabbit");
+    expect(stats.bestScore).toBe(95);
   });
 });

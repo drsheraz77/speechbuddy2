@@ -404,6 +404,126 @@ function BadgeCollection({
   );
 }
 
+// ─── Voice Practice Tab ───────────────────────────────────────────────────────
+
+function VoicePracticeTab() {
+  const statsQuery = trpc.voice.stats.useQuery();
+  const historyQuery = trpc.voice.getHistory.useQuery();
+  const stats = statsQuery.data;
+  const history = historyQuery.data ?? [];
+
+  if (statsQuery.isLoading) {
+    return (
+      <div className="flex items-center justify-center py-12">
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+          className="w-8 h-8 border-4 border-teal-400 border-t-transparent rounded-full"
+        />
+      </div>
+    );
+  }
+
+  const hasData = (stats?.totalAttempts ?? 0) > 0;
+
+  return (
+    <div className="space-y-4">
+      {/* ── Voice stats summary ── */}
+      <div className="grid grid-cols-3 gap-3">
+        <div className="bg-teal-50 rounded-2xl p-4 text-center">
+          <p className="text-3xl mb-1">🎤</p>
+          <p className="text-2xl font-black text-gray-800">{stats?.totalAttempts ?? 0}</p>
+          <p className="text-xs text-gray-500 font-semibold">Total Attempts</p>
+        </div>
+        <div className="bg-blue-50 rounded-2xl p-4 text-center">
+          <p className="text-3xl mb-1">📊</p>
+          <p className="text-2xl font-black text-gray-800">
+            {stats?.averageScore != null ? `${stats.averageScore}%` : "—"}
+          </p>
+          <p className="text-xs text-gray-500 font-semibold">Avg Score</p>
+        </div>
+        <div className="bg-yellow-50 rounded-2xl p-4 text-center">
+          <p className="text-3xl mb-1">🏆</p>
+          <p className="text-xl font-black text-gray-800 truncate">
+            {stats?.bestWord ?? "—"}
+          </p>
+          <p className="text-xs text-gray-500 font-semibold">Best Word</p>
+        </div>
+      </div>
+
+      {/* ── Best score callout ── */}
+      {stats?.bestScore != null && (
+        <div className="bg-gradient-to-r from-teal-500 to-green-500 rounded-2xl px-5 py-3 flex items-center gap-3">
+          <span className="text-3xl">🌟</span>
+          <div className="text-white">
+            <p className="font-black text-base leading-tight">Best Score: {stats.bestScore}%</p>
+            <p className="text-xs opacity-90">on "{stats.bestWord}"</p>
+          </div>
+        </div>
+      )}
+
+      {/* ── Recent attempts ── */}
+      <div className="bg-white rounded-3xl p-5 shadow-md border border-teal-100">
+        <h3 className="text-lg font-black text-gray-800 mb-3">📋 Recent Attempts</h3>
+        {!hasData ? (
+          <div className="text-center py-8">
+            <p className="text-5xl mb-3">🎤</p>
+            <p className="text-gray-500 font-semibold">No voice exercises yet!</p>
+            <p className="text-gray-400 text-sm mt-1">Head to Voice Practice to get started.</p>
+            <a
+              href="/voice"
+              className="inline-block mt-4 bg-teal-500 text-white font-black px-6 py-2.5 rounded-xl shadow-sm text-sm"
+            >
+              🎤 Start Voice Practice
+            </a>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {history.map((attempt, i) => {
+              const score = attempt.score ?? 0;
+              const scoreColor =
+                score >= 90 ? "text-green-600" :
+                score >= 70 ? "text-blue-600" :
+                score >= 40 ? "text-yellow-600" : "text-red-500";
+              const scoreBg =
+                score >= 90 ? "bg-green-50 border-green-200" :
+                score >= 70 ? "bg-blue-50 border-blue-200" :
+                score >= 40 ? "bg-yellow-50 border-yellow-200" : "bg-red-50 border-red-200";
+              return (
+                <motion.div
+                  key={attempt.id ?? i}
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.05 }}
+                  className={`flex items-center gap-3 rounded-2xl border px-4 py-3 ${scoreBg}`}
+                >
+                  {/* Score ring */}
+                  <div className={`w-12 h-12 rounded-full border-4 flex items-center justify-center font-black text-sm shrink-0 ${scoreColor} border-current`}>
+                    {score}%
+                  </div>
+                  {/* Word + transcription */}
+                  <div className="flex-1 min-w-0">
+                    <p className="font-black text-gray-800 truncate">{attempt.targetWord}</p>
+                    {attempt.transcription && (
+                      <p className="text-xs text-gray-500 truncate">Heard: "{attempt.transcription}"</p>
+                    )}
+                  </div>
+                  {/* Date */}
+                  <p className="text-xs text-gray-400 shrink-0">
+                    {attempt.createdAt
+                      ? new Date(attempt.createdAt).toLocaleDateString(undefined, { month: "short", day: "numeric" })
+                      : ""}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // ─── Progress Stats ────────────────────────────────────────────────────────────
 
 function StatCard({ emoji, value, label, color }: { emoji: string; value: number | string; label: string; color: string }) {
@@ -418,11 +538,14 @@ function StatCard({ emoji, value, label, color }: { emoji: string; value: number
 
 // ─── Main Page ─────────────────────────────────────────────────────────────────
 
+type ProgressTab = "overview" | "voice";
+
 export default function Progress() {
   const { isAuthenticated, loading } = useAuth();
   const profileQuery = trpc.profile.get.useQuery(undefined, { enabled: isAuthenticated });
   const profile = profileQuery.data;
   const [shareOpen, setShareOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<ProgressTab>("overview");
 
   if (loading || profileQuery.isLoading) {
     return (
@@ -465,33 +588,79 @@ export default function Progress() {
 
       <ShareAchievementModal open={shareOpen} onClose={() => setShareOpen(false)} />
 
-      <div className="max-w-md mx-auto px-4 py-5 space-y-5 pb-10">
-        {/* Stats */}
-        <div className="grid grid-cols-2 gap-3">
-          <StatCard emoji="🔥" value={profile?.currentStreak ?? 0} label="Day Streak" color="bg-orange-50" />
-          <StatCard emoji="⭐" value={profile?.availableStars ?? 0} label="Stars Available" color="bg-yellow-50" />
-          <StatCard emoji="📚" value={profile?.exercisesCompleted ?? 0} label="Exercises Done" color="bg-blue-50" />
-          <StatCard emoji="🏆" value={profile?.longestStreak ?? 0} label="Best Streak" color="bg-purple-50" />
+      {/* ── Tab switcher ── */}
+      <div className="max-w-md mx-auto px-4 pt-4">
+        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-1.5 flex gap-1">
+          {([
+            { id: "overview" as ProgressTab, emoji: "📊", label: "Overview" },
+            { id: "voice"    as ProgressTab, emoji: "🎤", label: "Voice Practice" },
+          ]).map(({ id, emoji, label }) => (
+            <button
+              key={id}
+              onClick={() => setActiveTab(id)}
+              className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-sm font-black transition-all duration-200 active:scale-95 ${
+                activeTab === id
+                  ? "bg-gradient-to-r from-green-500 to-teal-500 text-white shadow-sm"
+                  : "text-gray-500 hover:bg-gray-50"
+              }`}
+            >
+              <span>{emoji}</span>
+              <span>{label}</span>
+            </button>
+          ))}
         </div>
+      </div>
 
-        {/* Share button */}
-        <motion.button
-          onClick={() => setShareOpen(true)}
-          whileTap={{ scale: 0.97 }}
-          className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-black text-lg rounded-2xl py-4 shadow-md flex items-center justify-center gap-2"
-        >
-          📸 Share My Achievement on Instagram
-        </motion.button>
+      <div className="max-w-md mx-auto px-4 py-5 space-y-5 pb-10">
+        <AnimatePresence mode="wait">
+          {activeTab === "overview" ? (
+            <motion.div
+              key="overview"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18 }}
+              className="space-y-5"
+            >
+              {/* Stats */}
+              <div className="grid grid-cols-2 gap-3">
+                <StatCard emoji="🔥" value={profile?.currentStreak ?? 0} label="Day Streak" color="bg-orange-50" />
+                <StatCard emoji="⭐" value={profile?.availableStars ?? 0} label="Stars Available" color="bg-yellow-50" />
+                <StatCard emoji="📚" value={profile?.exercisesCompleted ?? 0} label="Exercises Done" color="bg-blue-50" />
+                <StatCard emoji="🏆" value={profile?.longestStreak ?? 0} label="Best Streak" color="bg-purple-50" />
+              </div>
 
-        {/* Badge Collection – streak milestone badges merged with achievement badges */}
-        <BadgeCollection
-          earnedMilestones={profile?.earnedMilestones ?? []}
-          exercisesCompleted={profile?.exercisesCompleted ?? 0}
-          totalStars={profile?.totalStars ?? 0}
-        />
+              {/* Share button */}
+              <motion.button
+                onClick={() => setShareOpen(true)}
+                whileTap={{ scale: 0.97 }}
+                className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white font-black text-lg rounded-2xl py-4 shadow-md flex items-center justify-center gap-2"
+              >
+                📸 Share My Achievement on Instagram
+              </motion.button>
 
-        {/* Reward Shop */}
-        <RewardShop />
+              {/* Badge Collection */}
+              <BadgeCollection
+                earnedMilestones={profile?.earnedMilestones ?? []}
+                exercisesCompleted={profile?.exercisesCompleted ?? 0}
+                totalStars={profile?.totalStars ?? 0}
+              />
+
+              {/* Reward Shop */}
+              <RewardShop />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="voice"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18 }}
+            >
+              <VoicePracticeTab />
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* ── Domain footer ── */}
         <div className="pb-8 text-center">

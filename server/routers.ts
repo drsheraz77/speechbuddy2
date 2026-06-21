@@ -16,6 +16,7 @@ import {
   getFullProfile,
   getOrCreateProfile,
   getVoiceHistory,
+  getVoiceStats,
   purchaseRewardItem,
   saveVoiceAttempt,
   updateProfile,
@@ -325,6 +326,13 @@ Respond ONLY with valid JSON. No markdown, no extra text.`;
           newMilestone,
         };
       }),
+
+    /**
+     * Returns aggregated voice stats: totalAttempts, averageScore, bestWord, bestScore.
+     */
+    stats: protectedProcedure.query(async ({ ctx }) => {
+      return getVoiceStats(ctx.user.id);
+    }),
 
     /**
      * Returns the last 10 voice exercise attempts for the current user.

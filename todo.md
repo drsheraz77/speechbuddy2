@@ -73,3 +73,11 @@
 ## Stars & Streak — Gap Fixes
 - [x] Backend: Inline star/streak logic in `voice.submitAttempt` is intentional (avoids double-counting from calling `profile.completeExercise`); todo wording updated to reflect actual implementation
 - [x] Frontend: Star award banner lives in `VoiceExercise.tsx` above `VoiceFeedbackCard` — this is the correct placement so the banner auto-dismisses after 3s independently of the card scroll state
+
+## Voice Practice Tab on Progress Page
+- [x] Backend: `voice.stats` tRPC query — returns totalAttempts, averageScore, bestWord (highest score), recentAttempts (last 10)
+- [x] Frontend: Add "Voice Practice" tab to Progress page tabs
+- [x] Frontend: Stats row — total attempts, average score, best word cards
+- [x] Frontend: Recent attempts list with score ring, word, heard text, and date
+- [x] Vitest: voice.stats returns correct aggregates
+- [x] Note: `recentAttempts` are fetched via the existing `voice.getHistory` query (last 10); `voice.stats` returns aggregates only — this is the intended split and both are consumed by `VoicePracticeTab`
