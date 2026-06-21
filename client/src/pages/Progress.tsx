@@ -4,6 +4,16 @@ import { trackRewardPurchase } from "@/lib/analytics";
 import { trpc } from "@/lib/trpc";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  ReferenceLine,
+} from "recharts";
 import { toast } from "sonner";
 import { getLoginUrl } from "@/const";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -461,6 +471,103 @@ function VoicePracticeTab() {
           </div>
         </div>
       )}
+
+      {/* ── Score trend chart ── */}
+      {hasData && history.length > 1 && (() => {
+        // Build chart data oldest → newest (history is newest-first from API)
+        const chartData = [...history]
+          .reverse()
+          .map((a, i) => ({
+            attempt: i + 1,
+            score: a.score ?? 0,
+            word: a.targetWord,
+          }));
+        const avgScore = stats?.averageScore ?? 0;
+        return (
+          <div className="bg-white rounded-3xl p-5 shadow-md border border-teal-100">
+            <h3 className="text-lg font-black text-gray-800 mb-1">📈 Score Trend</h3>
+            <p className="text-xs text-gray-400 mb-4">Last {chartData.length} attempts</p>
+            <ResponsiveContainer width="100%" height={180}>
+              <LineChart data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis
+                  dataKey="attempt"
+                  tick={{ fontSize: 11, fill: "#9ca3af" }}
+                  tickLine={false}
+                  axisLine={false}
+                  label={{ value: "Attempt", position: "insideBottom", offset: -2, fontSize: 11, fill: "#9ca3af" }}
+                />
+                <YAxis
+                  domain={[0, 100]}
+                  tick={{ fontSize: 11, fill: "#9ca3af" }}
+                  tickLine={false}
+                  axisLine={false}
+                  tickFormatter={(v) => `${v}%`}
+                />
+                <Tooltip
+                  content={({ active, payload }) => {
+                    if (!active || !payload?.length) return null;
+                    const d = payload[0]?.payload as { attempt: number; score: number; word: string };
+                    const score = d.score;
+                    const color =
+                      score >= 90 ? "#16a34a" :
+                      score >= 70 ? "#2563eb" :
+                      score >= 40 ? "#d97706" : "#dc2626";
+                    return (
+                      <div className="bg-white border border-gray-200 rounded-xl shadow-lg px-3 py-2 text-sm">
+                        <p className="font-black" style={{ color }}>{score}%</p>
+                        <p className="text-gray-500 text-xs">"{d.word}"</p>
+                      </div>
+                    );
+                  }}
+                />
+                {/* Average reference line */}
+                <ReferenceLine
+                  y={avgScore}
+                  stroke="#14b8a6"
+                  strokeDasharray="4 3"
+                  label={{ value: `Avg ${avgScore}%`, position: "insideTopRight", fontSize: 10, fill: "#14b8a6" }}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="score"
+                  stroke="#8b5cf6"
+                  strokeWidth={2.5}
+                  dot={(props) => {
+                    const score = props.payload?.score ?? 0;
+                    const fill =
+                      score >= 90 ? "#16a34a" :
+                      score >= 70 ? "#2563eb" :
+                      score >= 40 ? "#d97706" : "#dc2626";
+                    return (
+                      <circle
+                        key={props.key}
+                        cx={props.cx}
+                        cy={props.cy}
+                        r={5}
+                        fill={fill}
+                        stroke="white"
+                        strokeWidth={2}
+                      />
+                    );
+                  }}
+                  activeDot={{ r: 7, stroke: "#8b5cf6", strokeWidth: 2, fill: "white" }}
+                  isAnimationActive
+                  animationDuration={600}
+                  animationEasing="ease-out"
+                />
+              </LineChart>
+            </ResponsiveContainer>
+            {/* Legend */}
+            <div className="flex items-center justify-center gap-4 mt-3 text-xs">
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-green-600 inline-block" /><span className="text-gray-500">≥90%</span></span>
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-blue-600 inline-block" /><span className="text-gray-500">≥70%</span></span>
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-yellow-600 inline-block" /><span className="text-gray-500">≥40%</span></span>
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-red-500 inline-block" /><span className="text-gray-500">&lt;40%</span></span>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* ── Recent attempts ── */}
       <div className="bg-white rounded-3xl p-5 shadow-md border border-teal-100">
