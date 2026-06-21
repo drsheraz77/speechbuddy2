@@ -1,14 +1,16 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
 import {
   ChildProfile,
   InsertUser,
+  InsertVoiceExerciseAttempt,
   RewardItem,
   childProfiles,
   rewardItems,
   streakMilestones,
   userRewardPurchases,
   users,
+  voiceExerciseAttempts,
 } from "../drizzle/schema";
 import { ENV } from "./_core/env";
 
@@ -241,4 +243,25 @@ export async function getFullProfile(userId: number) {
     unlockedItemIds,
     unlockedRewardItems,
   };
+}
+
+// ─── Voice Exercise Attempts ───────────────────────────────────────────────────
+
+export async function saveVoiceAttempt(
+  data: InsertVoiceExerciseAttempt
+) {
+  const db = await getDb();
+  if (!db) throw new Error("Database unavailable");
+  await db.insert(voiceExerciseAttempts).values(data);
+}
+
+export async function getVoiceHistory(userId: number, limit = 10) {
+  const db = await getDb();
+  if (!db) return [];
+  return db
+    .select()
+    .from(voiceExerciseAttempts)
+    .where(eq(voiceExerciseAttempts.userId, userId))
+    .orderBy(desc(voiceExerciseAttempts.createdAt))
+    .limit(limit);
 }

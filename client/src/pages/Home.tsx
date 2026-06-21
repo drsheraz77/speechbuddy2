@@ -196,8 +196,15 @@ export default function Home() {
               Progress & Shop
             </a>
             <a
+              href="/voice"
+              className="bg-gradient-to-br from-purple-500 to-pink-500 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
+            >
+              <div className="text-3xl mb-1">🎤</div>
+              Voice Practice
+            </a>
+            <a
               href="/exercises"
-              className="bg-gradient-to-br from-purple-400 to-purple-600 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
+              className="col-span-2 bg-gradient-to-br from-purple-400 to-purple-600 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
             >
               <div className="text-3xl mb-1">🎯</div>
               Exercises

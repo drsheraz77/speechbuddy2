@@ -15,6 +15,13 @@
       "when": 1779172033545,
       "tag": "0001_mysterious_impossible_man",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1782040911935,
+      "tag": "0002_awesome_dazzler",
+      "breakpoints": true
     }
   ]
 }

@@ -45,6 +45,11 @@ export function trackMilestoneReached(milestone: number) {
  * Fired when a child successfully purchases a reward shop item.
  * Maps to the GA4 recommended e-commerce event `purchase` (virtual currency).
  */
+/** Generic GA4 event helper for ad-hoc events */
+export function trackEvent(eventName: string, params?: Record<string, unknown>) {
+  gtag("event", eventName, params ?? {});
+}
+
 export function trackRewardPurchase(params: {
   itemId: number;
   itemName: string;

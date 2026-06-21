@@ -39,3 +39,13 @@
 - [x] Frontend: Share modal with card preview, download button, and Web Share API
 - [x] Frontend: Loading state while card is being generated
 - [x] Frontend: Fallback copy-link button when Web Share API unavailable
+
+## AI Speech Recognition Feedback
+- [x] DB: `voiceExerciseAttempts` table (userId, targetWord, targetPhonemes, transcription, score, feedback, audioKey, createdAt)
+- [x] Backend: `voice.submitAttempt` — accepts base64 audio, uploads to S3, calls Whisper for transcription, calls LLM for phoneme-level feedback, saves result, returns structured feedback
+- [x] Backend: `voice.getHistory` — returns last 10 attempts for the current user
+- [x] Frontend: `VoiceRecorder` component — mic button, recording timer, waveform animation, stop/submit controls
+- [x] Frontend: `VoiceFeedbackCard` component — shows transcription, score badge, phoneme breakdown, and encouragement message
+- [x] Frontend: Voice Exercise page (`/voice`) — target word display, recorder, feedback card, try-again and next-word buttons
+- [x] Frontend: Link to Voice Exercise from Home page
+- [x] Vitest: voice.submitAttempt returns structured feedback with score and phoneme breakdown

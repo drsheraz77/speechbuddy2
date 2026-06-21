@@ -3,8 +3,11 @@ import { z } from "zod";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { generateImage } from "./_core/imageGeneration";
+import { invokeLLM } from "./_core/llm";
 import { systemRouter } from "./_core/systemRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
+import { transcribeAudio } from "./_core/voiceTranscription";
+import { storagePut } from "./storage";
 import {
   STREAK_MILESTONES,
   checkAndAwardMilestone,
@@ -12,7 +15,9 @@ import {
   getEarnedMilestones,
   getFullProfile,
   getOrCreateProfile,
+  getVoiceHistory,
   purchaseRewardItem,
+  saveVoiceAttempt,
   updateProfile,
 } from "./db";
 
@@ -117,6 +122,167 @@ export const appRouter = router({
         profile.currentStreak
       );
       return { newMilestone };
+    }),
+  }),
+
+  // ─── Voice Exercise ────────────────────────────────────────────────────────────────
+  voice: router({
+    /**
+     * Submit a voice recording for a target word.
+     * 1. Uploads the base64 audio to S3.
+     * 2. Calls Whisper to transcribe the audio.
+     * 3. Calls the LLM to analyse phoneme accuracy and produce child-friendly feedback.
+     * 4. Saves the attempt to the database.
+     * 5. Returns structured feedback: transcription, score (0-100), phoneme breakdown, encouragement.
+     */
+    submitAttempt: protectedProcedure
+      .input(
+        z.object({
+          targetWord: z.string().min(1).max(128),
+          targetPhonemes: z.string().optional(), // e.g. "r-æ-b-ɪ-t"
+          audioBase64: z.string().min(1),        // base64-encoded webm/mp3
+          mimeType: z.string().default("audio/webm"),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        // 1. Upload audio to S3
+        const audioBuffer = Buffer.from(input.audioBase64, "base64");
+        const audioKey = `voice-attempts/${ctx.user.id}/${Date.now()}.webm`;
+        const { url: audioUrl } = await storagePut(audioKey, audioBuffer, input.mimeType);
+
+        // Build an absolute URL for Whisper (it needs a fetchable URL)
+        const absoluteAudioUrl = audioUrl.startsWith("http")
+          ? audioUrl
+          : `${process.env.VITE_FRONTEND_FORGE_API_URL ?? ""}/manus-storage/${audioKey}`;
+
+        // 2. Transcribe with Whisper
+        let transcription = "";
+        try {
+          const whisperResult = await transcribeAudio({
+            audioUrl: absoluteAudioUrl,
+            language: "en",
+            prompt: `The child is trying to say the word: "${input.targetWord}". Transcribe exactly what they said.`,
+          });
+          if ("error" in whisperResult) {
+            // Whisper failed – proceed with empty transcription so LLM can still give feedback
+            console.warn("[Voice] Whisper error:", whisperResult.error);
+          } else {
+            transcription = whisperResult.text.trim();
+          }
+        } catch (e) {
+          console.warn("[Voice] Transcription exception:", e);
+        }
+
+        // 3. LLM phoneme analysis
+        const phonemeHint = input.targetPhonemes
+          ? `The phoneme breakdown of the target word is: ${input.targetPhonemes}.`
+          : "";
+
+        const llmPrompt = `You are a friendly, encouraging speech therapy assistant for children aged 2-8.
+
+The child was asked to say the word: "${input.targetWord}".
+${phonemeHint}
+Whisper transcribed what they said as: "${transcription || "(nothing detected)"}"
+
+Please analyse how well the child pronounced the target word and respond with a JSON object with these exact fields:
+- "score": integer 0-100 (100 = perfect match, 0 = completely different)
+- "phonemes": array of objects, each with { "phoneme": string, "status": "correct" | "close" | "needs_work", "tip": string (one short child-friendly tip, max 8 words) }
+- "encouragement": string (one warm, child-friendly sentence, max 15 words, always positive)
+- "tips": array of 1-2 short actionable tips for the parent (max 12 words each)
+
+If the transcription is empty or unclear, give a score of 20 and gentle encouragement to try again.
+Respond ONLY with valid JSON. No markdown, no extra text.`;
+
+        let score = 50;
+        let feedbackObj: {
+          score: number;
+          phonemes: { phoneme: string; status: string; tip: string }[];
+          encouragement: string;
+          tips: string[];
+        } = {
+          score: 50,
+          phonemes: [],
+          encouragement: "Great effort! Keep practising!",
+          tips: ["Practise saying the word slowly."],
+        };
+
+        try {
+          const llmResponse = await invokeLLM({
+            messages: [
+              { role: "system", content: "You are a speech therapy assistant. Respond only with valid JSON." },
+              { role: "user", content: llmPrompt },
+            ],
+            response_format: {
+              type: "json_schema",
+              json_schema: {
+                name: "speech_feedback",
+                strict: true,
+                schema: {
+                  type: "object",
+                  properties: {
+                    score: { type: "integer" },
+                    phonemes: {
+                      type: "array",
+                      items: {
+                        type: "object",
+                        properties: {
+                          phoneme: { type: "string" },
+                          status: { type: "string" },
+                          tip: { type: "string" },
+                        },
+                        required: ["phoneme", "status", "tip"],
+                        additionalProperties: false,
+                      },
+                    },
+                    encouragement: { type: "string" },
+                    tips: { type: "array", items: { type: "string" } },
+                  },
+                  required: ["score", "phonemes", "encouragement", "tips"],
+                  additionalProperties: false,
+                },
+              },
+            },
+          });
+
+          const rawContent = llmResponse?.choices?.[0]?.message?.content;
+          if (rawContent) {
+            const parsed = typeof rawContent === "string" ? JSON.parse(rawContent) : rawContent;
+            feedbackObj = parsed;
+            score = Math.max(0, Math.min(100, Number(parsed.score) || 50));
+          }
+        } catch (e) {
+          console.warn("[Voice] LLM feedback error:", e);
+        }
+
+        // 4. Save attempt to database
+        await saveVoiceAttempt({
+          userId: ctx.user.id,
+          targetWord: input.targetWord,
+          targetPhonemes: input.targetPhonemes,
+          transcription,
+          score,
+          feedbackJson: JSON.stringify(feedbackObj),
+          audioKey,
+        });
+
+        // 5. Return structured feedback
+        return {
+          transcription,
+          score,
+          feedback: feedbackObj,
+          audioKey,
+        };
+      }),
+
+    /**
+     * Returns the last 10 voice exercise attempts for the current user.
+     */
+    getHistory: protectedProcedure.query(async ({ ctx }) => {
+      const rows = await getVoiceHistory(ctx.user.id, 10);
+      return rows.map((r) => ({
+        ...r,
+        feedback: r.feedbackJson ? JSON.parse(r.feedbackJson) : null,
+      }));
     }),
   }),
 
