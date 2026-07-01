@@ -204,10 +204,17 @@ export default function Home() {
             </a>
             <a
               href="/exercises"
-              className="col-span-2 bg-gradient-to-br from-purple-400 to-purple-600 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
+              className="bg-gradient-to-br from-purple-400 to-purple-600 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
             >
               <div className="text-3xl mb-1">🎯</div>
               Exercises
+            </a>
+            <a
+              href="/parent"
+              className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
+            >
+              <div className="text-3xl mb-1">👨‍👩‍👧</div>
+              Parent View
             </a>
           </div>
 

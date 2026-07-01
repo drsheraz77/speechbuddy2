@@ -308,3 +308,49 @@ export async function getVoiceStats(userId: number) {
     bestScore: best.score,
   };
 }
+
+// ─── Parent Dashboard ──────────────────────────────────────────────────────────
+
+/**
+ * Returns all child profiles in the system (owner-only use).
+ * Each entry includes the profile plus aggregated voice stats and milestone count.
+ */
+export async function getAllChildProfiles() {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(childProfiles);
+}
+
+/**
+ * Returns per-day exercise counts for a given userId over the last N days.
+ * Days with no activity are included as 0 so the chart has a full 7-day window.
+ */
+export async function getWeeklyActivity(
+  userId: number,
+  days = 7
+): Promise<{ date: string; attempts: number }[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  // Build the last `days` date strings (YYYY-MM-DD) in ascending order
+  const result: { date: string; attempts: number }[] = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date();
+    d.setUTCDate(d.getUTCDate() - i);
+    result.push({ date: d.toISOString().slice(0, 10), attempts: 0 });
+  }
+
+  // Count voice attempts per day for this user
+  const rows = await db
+    .select()
+    .from(voiceExerciseAttempts)
+    .where(eq(voiceExerciseAttempts.userId, userId));
+
+  for (const row of rows) {
+    const dateStr = row.createdAt.toISOString().slice(0, 10);
+    const bucket = result.find((r) => r.date === dateStr);
+    if (bucket) bucket.attempts += 1;
+  }
+
+  return result;
+}

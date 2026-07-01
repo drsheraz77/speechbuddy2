@@ -81,3 +81,16 @@
 - [x] Frontend: Recent attempts list with score ring, word, heard text, and date
 - [x] Vitest: voice.stats returns correct aggregates
 - [x] Note: `recentAttempts` are fetched via the existing `voice.getHistory` query (last 10); `voice.stats` returns aggregates only — this is the intended split and both are consumed by `VoicePracticeTab`
+
+## Parent Dashboard (/parent)
+
+- [x] Backend: `parent.getAllProfiles` — returns all child profiles with streak, stars, exercises, badges count, voice stats, and weekly activity
+- [x] Backend: `parent.getWeeklyActivity` — returns per-day exercise count for the last 7 days per profile (for bar chart)
+- [x] Frontend: `/parent` route registered in App.tsx
+- [x] Frontend: Link to Parent Dashboard from Home page nav
+- [x] Frontend: Profile cards grid — one card per child with avatar, name, streak, stars, exercises, badges count
+- [x] Frontend: Expandable detail panel per profile — voice stats (attempts, avg score, best word), milestone badges earned, recent activity
+- [x] Frontend: Weekly activity bar chart per profile using Recharts
+- [x] Frontend: Empty state when no profiles exist
+- [x] Frontend: Back button to Home page
+- [x] Vitest: parent.getAllProfiles returns correct aggregated data

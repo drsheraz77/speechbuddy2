@@ -11,12 +11,14 @@ import { storagePut } from "./storage";
 import {
   STREAK_MILESTONES,
   checkAndAwardMilestone,
+  getAllChildProfiles,
   getAllRewardItems,
   getEarnedMilestones,
   getFullProfile,
   getOrCreateProfile,
   getVoiceHistory,
   getVoiceStats,
+  getWeeklyActivity,
   purchaseRewardItem,
   saveVoiceAttempt,
   updateProfile,
@@ -405,6 +407,45 @@ Avoid: Cluttered layout, illegible text, dark colours, realistic photography.`;
       }
     }),
   }),
+
+  // ─── Parent Dashboard ──────────────────────────────────────────────────────
+  parent: router({
+    /**
+     * Returns all child profiles with aggregated voice stats, milestones,
+     * available stars, and 7-day weekly activity for the parent overview.
+     */
+    getAllProfiles: protectedProcedure.query(async () => {
+      const profiles = await getAllChildProfiles();
+      const enriched = await Promise.all(
+        profiles.map(async (p) => {
+          const [voiceStats, milestones, weeklyActivity] = await Promise.all([
+            getVoiceStats(p.userId),
+            getEarnedMilestones(p.userId),
+            getWeeklyActivity(p.userId, 7),
+          ]);
+          return {
+            ...p,
+            availableStars: p.totalStars - p.spentStars,
+            voiceStats,
+            milestonesEarned: milestones.length,
+            milestones,
+            weeklyActivity,
+          };
+        })
+      );
+      return enriched;
+    }),
+
+    /**
+     * Returns 7-day per-day voice attempt counts for a specific userId.
+     */
+    getWeeklyActivity: protectedProcedure
+      .input(z.object({ userId: z.number().int() }))
+      .query(async ({ input }) => {
+        return getWeeklyActivity(input.userId, 7);
+      }),
+  }),
+
 
   // ─── Rewards ───────────────────────────────────────────────────────────────
   rewards: router({

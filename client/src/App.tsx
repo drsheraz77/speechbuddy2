@@ -1,6 +1,7 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
+import ParentDashboard from "@/pages/ParentDashboard";
 import Progress from "@/pages/Progress";
 import VoiceExercise from "@/pages/VoiceExercise";
 import { Route, Switch } from "wouter";
@@ -14,6 +15,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/progress" component={Progress} />
       <Route path="/voice" component={VoiceExercise} />
+      <Route path="/parent" component={ParentDashboard} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>
