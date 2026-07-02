@@ -209,7 +209,9 @@ function RewardShop() {
   const items = rewardsQuery.data ?? [];
   const frames = items.filter((i) => i.type === "frame");
   const themes = items.filter((i) => i.type === "theme");
+  const freezeItems = items.filter((i) => i.type === "streak_freeze");
   const availableStars = profileQuery.data?.availableStars ?? 0;
+  const streakFreezeActive = profileQuery.data?.streakFreezeActive ?? false;
 
   return (
     <div className="bg-white rounded-3xl p-5 shadow-md border border-yellow-100">
@@ -224,6 +226,39 @@ function RewardShop() {
           <p className="text-xs text-gray-500 font-semibold">Available</p>
         </div>
       </div>
+
+      {/* Streak Freeze */}
+      {freezeItems.length > 0 && (
+        <div className="mb-5">
+          <div className="flex items-center gap-2 mb-3">
+            <h3 className="text-sm font-black text-gray-600 uppercase tracking-wider">
+              🛡️ Streak Protection
+            </h3>
+            {streakFreezeActive && (
+              <motion.span
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", stiffness: 300, damping: 18 }}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-xs font-bold border border-blue-200"
+              >
+                🛡️ Active
+              </motion.span>
+            )}
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            {freezeItems.map((item) => (
+              <StreakFreezeShopItem
+                key={item.id}
+                item={item}
+                availableStars={availableStars}
+                isPurchasing={purchasing === item.id}
+                isActive={streakFreezeActive}
+                onPurchase={() => purchaseMutation.mutate({ itemId: item.id })}
+              />
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Avatar Frames */}
       <div className="mb-5">
@@ -268,7 +303,7 @@ interface ShopItemData {
   id: number;
   name: string;
   description: string | null;
-  type: "frame" | "theme";
+  type: "frame" | "theme" | "streak_freeze";
   cost: number;
   emoji: string | null;
   themeColor: string | null;
@@ -328,6 +363,64 @@ function ShopItem({
         >
           {isPurchasing ? (
             <span className="animate-pulse">Unlocking…</span>
+          ) : (
+            <>⭐ {item.cost} Stars</>
+          )}
+        </motion.button>
+      )}
+    </motion.div>
+  );
+}
+
+function StreakFreezeShopItem({
+  item,
+  availableStars,
+  isPurchasing,
+  isActive,
+  onPurchase,
+}: {
+  item: ShopItemData;
+  availableStars: number;
+  isPurchasing: boolean;
+  isActive: boolean;
+  onPurchase: () => void;
+}) {
+  return (
+    <motion.div
+      layout
+      className={`rounded-2xl p-3 border-2 transition-colors ${
+        isActive
+          ? "border-blue-300 bg-blue-50"
+          : availableStars >= item.cost
+          ? "border-yellow-200 bg-yellow-50"
+          : "border-gray-200 bg-gray-50 opacity-70"
+      }`}
+    >
+      <div className="flex items-center gap-2 mb-2">
+        <span className="text-2xl">{item.emoji ?? "🛡️"}</span>
+        <div className="flex-1 min-w-0">
+          <p className="font-black text-gray-800 text-sm leading-tight truncate">{item.name}</p>
+          <p className="text-xs text-gray-500 leading-tight">{item.description}</p>
+        </div>
+      </div>
+
+      {isActive ? (
+        <div className="flex items-center gap-1 text-blue-600 font-bold text-xs">
+          <span>🛡️</span> Streak Freeze Active
+        </div>
+      ) : (
+        <motion.button
+          whileTap={{ scale: 0.94 }}
+          disabled={!availableStars || availableStars < item.cost || isPurchasing}
+          onClick={onPurchase}
+          className={`w-full py-2 rounded-xl font-black text-sm transition-colors ${
+            availableStars >= item.cost
+              ? "bg-gradient-to-r from-blue-400 to-indigo-400 text-white shadow-sm"
+              : "bg-gray-200 text-gray-400 cursor-not-allowed"
+          }`}
+        >
+          {isPurchasing ? (
+            <span className="animate-pulse">Activating…</span>
           ) : (
             <>⭐ {item.cost} Stars</>
           )}

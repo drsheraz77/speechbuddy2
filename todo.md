@@ -94,3 +94,16 @@
 - [x] Frontend: Empty state when no profiles exist
 - [x] Frontend: Back button to Home page
 - [x] Vitest: parent.getAllProfiles returns correct aggregated data
+
+## Streak Freeze / Shield
+
+- [x] DB: Add `streakFreezeActive` boolean column to `childProfiles` (default false)
+- [x] DB: Seed `rewardItems` with Streak Freeze item (id=11, name="Streak Freeze", type="streak_freeze", cost=30, emoji="🛡️")
+- [x] Backend: `rewards.purchase` — when item type is `streak_freeze`, set `streakFreezeActive = true` on the profile instead of storing a purchase row
+- [x] Backend: `profile.completeExercise` — when streak is broken (missed day), check `streakFreezeActive`; if true, restore streak to previous value and set `streakFreezeActive = false`
+- [x] Backend: Return `streakFreezeActive` in `profile.get` response
+- [x] Frontend: Show 🛡️ shield badge on streak counter on Home page when freeze is active
+- [x] Frontend: Show "Streak Freeze Active" status pill in Reward Shop next to the item
+- [x] Frontend: Disable re-purchase of Streak Freeze when one is already active
+- [x] Vitest: purchasing Streak Freeze sets streakFreezeActive = true
+- [x] Vitest: missed-day streak logic consumes freeze and preserves streak

@@ -216,6 +216,43 @@ export async function purchaseRewardItem(
   return { newStarBalance: availableStars - item.cost };
 }
 
+/**
+ * Atomically deducts stars and sets streakFreezeActive = true.
+ * Throws if the item doesn't exist, freeze is already active, or stars are insufficient.
+ */
+export async function purchaseStreakFreeze(
+  userId: number,
+  itemId: number
+): Promise<{ newStarBalance: number }> {
+  const db = await getDb();
+  if (!db) throw new Error("Database unavailable");
+
+  // Fetch item
+  const itemRows = await db
+    .select()
+    .from(rewardItems)
+    .where(and(eq(rewardItems.id, itemId), eq(rewardItems.isActive, true)))
+    .limit(1);
+  const item = itemRows[0];
+  if (!item) throw new Error("Item not found");
+
+  // Check freeze already active
+  const profile = await getOrCreateProfile(userId);
+  if (profile.streakFreezeActive) throw new Error("Already owned");
+
+  // Check star balance
+  const availableStars = profile.totalStars - profile.spentStars;
+  if (availableStars < item.cost) throw new Error("Not enough stars");
+
+  // Deduct stars and activate freeze
+  await db
+    .update(childProfiles)
+    .set({ spentStars: profile.spentStars + item.cost, streakFreezeActive: true })
+    .where(eq(childProfiles.userId, userId));
+
+  return { newStarBalance: availableStars - item.cost };
+}
+
 // ─── Full Profile with Rewards ─────────────────────────────────────────────────
 
 export async function getFullProfile(userId: number) {

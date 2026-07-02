@@ -18,6 +18,7 @@ vi.mock("./db", async (importOriginal) => {
         longestStreak: 14,
         exercisesCompleted: 20,
         avatarEmoji: "🌟",
+        streakFreezeActive: false,
         lastActivityDate: "2026-07-01",
         createdAt: new Date(),
         updatedAt: new Date(),

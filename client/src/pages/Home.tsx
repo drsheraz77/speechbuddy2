@@ -127,7 +127,7 @@ export default function Home() {
 
         <div className="max-w-md mx-auto px-4 py-5 space-y-5">
           {/* ── Streak Counter ── */}
-          <StreakCounter streak={profile?.currentStreak ?? 0} />
+          <StreakCounter streak={profile?.currentStreak ?? 0} streakFreezeActive={profile?.streakFreezeActive ?? false} />
 
           {/* ── Demo: Complete Exercise ── */}
           <div className="bg-white rounded-3xl p-5 shadow-md border border-purple-100">

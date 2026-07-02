@@ -1,0 +1,2 @@
+ALTER TABLE `reward_items` MODIFY COLUMN `type` enum('frame','theme','streak_freeze') NOT NULL;--> statement-breakpoint
+ALTER TABLE `child_profiles` ADD `streakFreezeActive` boolean DEFAULT false NOT NULL;

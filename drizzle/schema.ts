@@ -41,6 +41,7 @@ export const childProfiles = mysqlTable("child_profiles", {
   lastActivityDate: varchar("lastActivityDate", { length: 10 }), // YYYY-MM-DD
   exercisesCompleted: int("exercisesCompleted").notNull().default(0),
   avatarEmoji: varchar("avatarEmoji", { length: 8 }).default("🌟"),
+  streakFreezeActive: boolean("streakFreezeActive").notNull().default(false),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -69,7 +70,7 @@ export const rewardItems = mysqlTable("reward_items", {
   id: int("id").autoincrement().primaryKey(),
   name: varchar("name", { length: 64 }).notNull(),
   description: text("description"),
-  type: mysqlEnum("type", ["frame", "theme"]).notNull(),
+  type: mysqlEnum("type", ["frame", "theme", "streak_freeze"]).notNull(),
   cost: int("cost").notNull(), // star cost
   emoji: varchar("emoji", { length: 16 }),
   themeColor: varchar("themeColor", { length: 32 }), // CSS colour value for themes

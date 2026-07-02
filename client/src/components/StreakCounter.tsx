@@ -14,9 +14,10 @@ function getPrevMilestone(streak: number): number {
 interface StreakCounterProps {
   streak: number;
   compact?: boolean;
+  streakFreezeActive?: boolean;
 }
 
-export default function StreakCounter({ streak, compact = false }: StreakCounterProps) {
+export default function StreakCounter({ streak, compact = false, streakFreezeActive = false }: StreakCounterProps) {
   const next = getNextMilestone(streak);
   const prev = getPrevMilestone(streak);
   const progress = next === prev ? 100 : Math.min(100, ((streak - prev) / (next - prev)) * 100);
@@ -33,6 +34,17 @@ export default function StreakCounter({ streak, compact = false }: StreakCounter
           🔥
         </motion.span>
         <span className="text-2xl font-black text-white">{streak}</span>
+        {streakFreezeActive && (
+          <motion.span
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ type: "spring", stiffness: 300, damping: 18 }}
+            className="text-xl"
+            title="Streak Freeze Active"
+          >
+            🛡️
+          </motion.span>
+        )}
       </div>
     );
   }
@@ -72,17 +84,31 @@ export default function StreakCounter({ streak, compact = false }: StreakCounter
           </div>
         </div>
 
-        {isAtMilestone && streak > 0 && (
-          <motion.div
-            initial={{ scale: 0, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 300, damping: 18 }}
-            className="bg-white/20 rounded-2xl px-3 py-1.5 text-center"
-          >
-            <p className="text-xs font-bold text-orange-100">Milestone!</p>
-            <p className="text-xl">{getMilestoneBadgeEmoji(streak)}</p>
-          </motion.div>
-        )}
+        <div className="flex items-center gap-2">
+          {isAtMilestone && streak > 0 && (
+            <motion.div
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 300, damping: 18 }}
+              className="bg-white/20 rounded-2xl px-3 py-1.5 text-center"
+            >
+              <p className="text-xs font-bold text-orange-100">Milestone!</p>
+              <p className="text-xl">{getMilestoneBadgeEmoji(streak)}</p>
+            </motion.div>
+          )}
+          {streakFreezeActive && (
+            <motion.div
+              initial={{ scale: 0, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 300, damping: 18 }}
+              className="bg-blue-400/30 rounded-2xl px-3 py-1.5 text-center border border-blue-300/40"
+              title="Streak Freeze Active"
+            >
+              <p className="text-xs font-bold text-blue-100">Protected!</p>
+              <p className="text-xl">🛡️</p>
+            </motion.div>
+          )}
+        </div>
       </div>
 
       {/* Progress bar to next milestone */}

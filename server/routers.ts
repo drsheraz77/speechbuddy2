@@ -20,6 +20,7 @@ import {
   getVoiceStats,
   getWeeklyActivity,
   purchaseRewardItem,
+  purchaseStreakFreeze,
   saveVoiceAttempt,
   updateProfile,
 } from "./db";
@@ -71,11 +72,23 @@ export const appRouter = router({
         const lastDate = profile.lastActivityDate;
 
         let newStreak = profile.currentStreak;
+        let consumedFreeze = false;
         if (lastDate === todayStr) {
           // Already practiced today – streak unchanged
         } else if (lastDate === getPreviousDateStr(todayStr)) {
           // Consecutive day
           newStreak += 1;
+        } else if (profile.streakFreezeActive && lastDate) {
+          // Gap of exactly one day AND freeze is active – preserve streak
+          const dayBeforeYesterday = getPreviousDateStr(getPreviousDateStr(todayStr));
+          if (lastDate >= dayBeforeYesterday) {
+            // Missed exactly one day – freeze absorbs it
+            consumedFreeze = true;
+            newStreak += 1; // still counts as consecutive after freeze
+          } else {
+            // Gap is more than one day – freeze can't help
+            newStreak = 1;
+          }
         } else {
           // Gap – reset streak
           newStreak = 1;
@@ -91,6 +104,7 @@ export const appRouter = router({
           longestStreak: newLongest,
           lastActivityDate: todayStr,
           exercisesCompleted: newExercises,
+          ...(consumedFreeze ? { streakFreezeActive: false } : {}),
         });
 
         // Check if a new streak milestone was just hit
@@ -297,10 +311,20 @@ Respond ONLY with valid JSON. No markdown, no extra text.`;
         const lastDate = profile.lastActivityDate;
 
         let newStreak = profile.currentStreak;
+        let consumedFreeze = false;
         if (lastDate === todayStr) {
           // Already practiced today – streak unchanged
         } else if (lastDate === getPreviousDateStr(todayStr)) {
           newStreak += 1;
+        } else if (profile.streakFreezeActive && lastDate) {
+          // Gap AND freeze active – check if only one day was missed
+          const dayBeforeYesterday = getPreviousDateStr(getPreviousDateStr(todayStr));
+          if (lastDate >= dayBeforeYesterday) {
+            consumedFreeze = true;
+            newStreak += 1;
+          } else {
+            newStreak = 1;
+          }
         } else {
           newStreak = 1;
         }
@@ -312,6 +336,7 @@ Respond ONLY with valid JSON. No markdown, no extra text.`;
           longestStreak: newLongest,
           lastActivityDate: todayStr,
           exercisesCompleted: profile.exercisesCompleted + 1,
+          ...(consumedFreeze ? { streakFreezeActive: false } : {}),
         });
 
         // Check for a new streak milestone
@@ -468,13 +493,23 @@ Avoid: Cluttered layout, illegible text, dark colours, realistic photography.`;
 
     /**
      * Atomically deducts stars and records the purchase.
+     * For streak_freeze items, sets streakFreezeActive = true on the profile
+     * instead of inserting a purchase row.
      * Returns the updated profile (with new star balance and unlocked IDs).
      */
     purchase: protectedProcedure
       .input(z.object({ itemId: z.number().int().positive() }))
       .mutation(async ({ ctx, input }) => {
+        // Determine item type to route to correct purchase handler
+        const itemRows = await getAllRewardItems();
+        const item = itemRows.find((i) => i.id === input.itemId);
+
         try {
-          await purchaseRewardItem(ctx.user.id, input.itemId);
+          if (item?.type === "streak_freeze") {
+            await purchaseStreakFreeze(ctx.user.id, input.itemId);
+          } else {
+            await purchaseRewardItem(ctx.user.id, input.itemId);
+          }
         } catch (err: unknown) {
           const msg = err instanceof Error ? err.message : "Purchase failed";
           if (msg === "Not enough stars") {
