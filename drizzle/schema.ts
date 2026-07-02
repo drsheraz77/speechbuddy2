@@ -18,6 +18,7 @@ export const users = mysqlTable("users", {
   email: varchar("email", { length: 320 }),
   loginMethod: varchar("loginMethod", { length: 64 }),
   role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
+  stripeCustomerId: varchar("stripeCustomerId", { length: 64 }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
@@ -111,3 +112,38 @@ export const voiceExerciseAttempts = mysqlTable("voice_exercise_attempts", {
 
 export type VoiceExerciseAttempt = typeof voiceExerciseAttempts.$inferSelect;
 export type InsertVoiceExerciseAttempt = typeof voiceExerciseAttempts.$inferInsert;
+
+/**
+ * Donations – one row per completed Stripe Checkout donation session.
+ * Minimal: only Stripe IDs + amount for reporting. Status is fetched from Stripe.
+ */
+export const donations = mysqlTable("donations", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId"),                                        // null for guest donors
+  stripePaymentIntentId: varchar("stripePaymentIntentId", { length: 128 }).notNull().unique(),
+  amountCents: int("amountCents").notNull(),                    // cached for reporting
+  currency: varchar("currency", { length: 8 }).notNull().default("usd"),
+  donorEmail: varchar("donorEmail", { length: 320 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type Donation = typeof donations.$inferSelect;
+export type InsertDonation = typeof donations.$inferInsert;
+
+/**
+ * Subscriptions – one row per active/cancelled subscription per user.
+ * Status is the source of truth in Stripe; we cache it here for fast gating.
+ */
+export const subscriptions = mysqlTable("subscriptions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  stripeSubscriptionId: varchar("stripeSubscriptionId", { length: 128 }).notNull().unique(),
+  stripePriceId: varchar("stripePriceId", { length: 128 }).notNull(),
+  status: varchar("status", { length: 32 }).notNull().default("active"), // active | canceled | past_due
+  currentPeriodEnd: timestamp("currentPeriodEnd"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Subscription = typeof subscriptions.$inferSelect;
+export type InsertSubscription = typeof subscriptions.$inferInsert;

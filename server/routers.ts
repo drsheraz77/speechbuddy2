@@ -5,6 +5,7 @@ import { getSessionCookieOptions } from "./_core/cookies";
 import { generateImage } from "./_core/imageGeneration";
 import { invokeLLM } from "./_core/llm";
 import { systemRouter } from "./_core/systemRouter";
+import { paymentRouter } from "./paymentRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
 import { transcribeAudio } from "./_core/voiceTranscription";
 import { storagePut } from "./storage";
@@ -27,6 +28,7 @@ import {
 
 export const appRouter = router({
   system: systemRouter,
+  payment: paymentRouter,
 
   auth: router({
     me: publicProcedure.query((opts) => opts.ctx.user),

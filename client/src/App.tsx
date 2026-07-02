@@ -8,6 +8,9 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Pricing from "./pages/Pricing";
+import DonationSuccess from "./pages/DonationSuccess";
+import Donations from "./pages/Donations";
 
 function Router() {
   return (
@@ -16,6 +19,9 @@ function Router() {
       <Route path="/progress" component={Progress} />
       <Route path="/voice" component={VoiceExercise} />
       <Route path="/parent" component={ParentDashboard} />
+      <Route path="/pricing" component={Pricing} />
+      <Route path="/donate/success" component={DonationSuccess} />
+      <Route path="/donations" component={Donations} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

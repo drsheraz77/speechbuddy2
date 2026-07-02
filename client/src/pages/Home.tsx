@@ -6,6 +6,7 @@ import { trackExerciseComplete, trackMilestoneReached } from "@/lib/analytics";
 import { trpc } from "@/lib/trpc";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { DonationModal } from "@/components/DonationModal";
 
 export default function Home() {
   const { isAuthenticated, loading } = useAuth();
@@ -34,6 +35,7 @@ export default function Home() {
   });
 
   const profile = profileQuery.data;
+  const [donationOpen, setDonationOpen] = useState(false);
 
   if (loading) {
     return (
@@ -86,6 +88,7 @@ export default function Home() {
         milestone={pendingMilestone}
         onClose={() => setPendingMilestone(null)}
       />
+      <DonationModal open={donationOpen} onOpenChange={setDonationOpen} />
 
       <div className="min-h-screen bg-gradient-to-b from-purple-50 to-white">
         {/* Header */}
@@ -217,6 +220,15 @@ export default function Home() {
               Parent View
             </a>
           </div>
+
+          {/* ── Donate button ── */}
+          <button
+            onClick={() => setDonationOpen(true)}
+            className="w-full bg-gradient-to-r from-pink-400 to-purple-500 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform flex items-center justify-center gap-2"
+          >
+            <span className="text-xl">❤️</span>
+            Support SpeechBuddy
+          </button>
 
           {/* ── Domain footer ── */}
           <div className="pb-6 text-center">

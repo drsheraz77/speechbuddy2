@@ -107,3 +107,21 @@
 - [x] Frontend: Disable re-purchase of Streak Freeze when one is already active
 - [x] Vitest: purchasing Streak Freeze sets streakFreezeActive = true
 - [x] Vitest: missed-day streak logic consumes freeze and preserves streak
+
+## Stripe Donation Integration
+
+- [x] Install stripe npm package
+- [x] DB: Add `stripeCustomerId` to users table
+- [x] DB: Add `donations` table (stripePaymentIntentId, userId, amountCents, status, createdAt)
+- [x] Backend: `server/stripe.ts` — Stripe client singleton
+- [x] Backend: `server/products.ts` — donation price config
+- [x] Backend: `payment.createDonationSession` tRPC procedure (Stripe Checkout, one-time)
+- [x] Backend: `payment.createSubscriptionSession` tRPC procedure (Stripe Checkout, recurring)
+- [x] Backend: `payment.getDonationHistory` tRPC procedure
+- [x] Backend: `/api/stripe/webhook` Express route — handle checkout.session.completed
+- [x] Frontend: DonationModal component (preset $5/$10/$25/$50 + custom amount)
+- [x] Frontend: Donation button on Home page
+- [x] Frontend: Pricing/Plans page (/pricing) with subscription tiers
+- [x] Frontend: Donation history page (/donations)
+- [x] Frontend: Route /pricing registered in App.tsx
+- [x] Vitest: createDonationSession returns a URL
