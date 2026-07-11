@@ -156,13 +156,7 @@ export default function Pricing() {
               <span className="text-sm text-muted-foreground">or custom amount</span>
             </div>
             <Button
-              onClick={() => {
-                if (!user) {
-                  setLocation(getLoginUrl());
-                  return;
-                }
-                setDonationOpen(true);
-              }}
+              onClick={() => setDonationOpen(true)}
               className="bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white font-semibold px-8 py-5"
             >
               <Heart className="mr-2 fill-white" size={16} />

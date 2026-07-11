@@ -125,3 +125,14 @@
 - [x] Frontend: Donation history page (/donations)
 - [x] Frontend: Route /pricing registered in App.tsx
 - [x] Vitest: createDonationSession returns a URL
+
+## Guest Mode Unlock
+
+- [x] Home: Remove login wall — guests see full UI with Guest Mode banner and local demo stars/streak
+- [x] Voice Practice: Remove login wall — guests can use AI feedback; progress saved only for logged-in users
+- [x] Progress & Reward Shop: Remove login wall — guests browse shop (all locked) with sign-in banner
+- [x] Pricing/Donate: Allow guests to open Donation modal and donate without logging in
+- [x] Backend: `voice.submitAttempt` changed to `publicProcedure` — skips DB save/star logic for guests
+- [x] Backend: `rewards.list` changed to `publicProcedure` — returns all items locked/unaffordable for guests
+- [x] Backend: `payment.createDonationSession` changed to `publicProcedure` — creates guest Stripe Checkout session without requiring a user account
+- [x] Backend: `stripe.ts` no longer throws at import time when key is missing — warns gracefully instead

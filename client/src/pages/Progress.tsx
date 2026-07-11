@@ -759,18 +759,6 @@ export default function Progress() {
     );
   }
 
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-green-50 to-white p-6 text-center">
-        <div className="text-6xl mb-4">🔒</div>
-        <h2 className="text-2xl font-black text-gray-700 mb-2">Sign in to track progress</h2>
-        <a href={getLoginUrl()} className="bg-purple-500 text-white font-black px-8 py-4 rounded-2xl shadow-lg">
-          Sign In 🚀
-        </a>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen bg-gradient-to-b from-green-50 to-white">
       {/* Header */}
@@ -810,6 +798,25 @@ export default function Progress() {
           ))}
         </div>
       </div>
+
+      {/* Guest banner */}
+      {!isAuthenticated && (
+        <div className="max-w-md mx-auto px-4 pt-4">
+          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+            <span className="text-2xl">🌟</span>
+            <div className="flex-1">
+              <p className="text-sm font-black text-amber-800">You're browsing as a Guest</p>
+              <p className="text-xs text-amber-700 mt-0.5">Sign in to save your stars, streaks, and unlock rewards!</p>
+              <a
+                href={getLoginUrl()}
+                className="inline-block mt-2 bg-amber-500 hover:bg-amber-600 text-white text-xs font-black px-4 py-1.5 rounded-xl transition-colors"
+              >
+                Sign In to Save Progress 🚀
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="max-w-md mx-auto px-4 py-5 space-y-5 pb-10">
         <AnimatePresence mode="wait">

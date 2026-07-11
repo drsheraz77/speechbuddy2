@@ -13,6 +13,12 @@ export default function Home() {
   const [pendingMilestone, setPendingMilestone] = useState<number | null>(null);
   const lastStarsEarned = { current: 0 };
 
+  // Guest local state (shown when not logged in)
+  const [guestStars, setGuestStars] = useState(0);
+  const [guestExercises, setGuestExercises] = useState(0);
+  const [guestStreak, setGuestStreak] = useState(0);
+  const [guestSaving, setGuestSaving] = useState(false);
+
   const profileQuery = trpc.profile.get.useQuery(undefined, {
     enabled: isAuthenticated,
   });
@@ -20,7 +26,6 @@ export default function Home() {
   const completeExercise = trpc.profile.completeExercise.useMutation({
     onSuccess: (data) => {
       profileQuery.refetch();
-      // GA4: track exercise completion with the stars value captured at call time
       trackExerciseComplete({
         starsEarned: lastStarsEarned.current,
         currentStreak: data.profile.currentStreak,
@@ -28,7 +33,6 @@ export default function Home() {
       });
       if (data.newMilestone !== null) {
         setPendingMilestone(data.newMilestone);
-        // GA4: track milestone badge award
         trackMilestoneReached(data.newMilestone);
       }
     },
@@ -36,6 +40,24 @@ export default function Home() {
 
   const profile = profileQuery.data;
   const [donationOpen, setDonationOpen] = useState(false);
+
+  // Derived display values — use real profile for logged-in users, local state for guests
+  const displayStars = isAuthenticated ? (profile?.availableStars ?? 0) : guestStars;
+  const displayExercises = isAuthenticated ? (profile?.exercisesCompleted ?? 0) : guestExercises;
+  const displayBadges = isAuthenticated ? (profile?.earnedMilestones?.length ?? 0) : 0;
+  const displayStreak = isAuthenticated ? (profile?.currentStreak ?? 0) : guestStreak;
+  const displayFreezeActive = isAuthenticated ? (profile?.streakFreezeActive ?? false) : false;
+  const displayName = isAuthenticated ? (profile?.childName ?? "My Child") : "Guest";
+
+  const handleGuestExercise = (stars: number) => {
+    setGuestSaving(true);
+    setTimeout(() => {
+      setGuestStars((s) => s + stars);
+      setGuestExercises((e) => e + 1);
+      setGuestStreak((s) => s + 1);
+      setGuestSaving(false);
+    }, 600);
+  };
 
   if (loading) {
     return (
@@ -45,39 +67,6 @@ export default function Home() {
           transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
           className="w-10 h-10 border-4 border-purple-400 border-t-transparent rounded-full"
         />
-      </div>
-    );
-  }
-
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-purple-100 to-white p-6 text-center">
-        <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ type: "spring", stiffness: 260, damping: 20 }}
-          className="text-8xl mb-6"
-        >
-          🦉
-        </motion.div>
-        <h1 className="text-4xl font-black text-gray-800 mb-3">SpeechBuddy</h1>
-        <p className="text-gray-500 mb-8 text-lg max-w-xs">
-          Fun daily speech practice for kids — track streaks, earn badges, and unlock rewards!
-        </p>
-        <a
-          href={getLoginUrl()}
-          className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-black text-xl px-10 py-4 rounded-2xl shadow-lg active:scale-95 transition-transform"
-        >
-          Get Started 🚀
-        </a>
-        <a
-          href="https://speechbuddy.org"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-5 text-purple-500 font-semibold text-sm underline underline-offset-2 hover:text-pink-500 transition-colors"
-        >
-          speechbuddy.org
-        </a>
       </div>
     );
   }
@@ -98,7 +87,7 @@ export default function Home() {
               <div>
                 <p className="text-purple-200 text-sm font-semibold">Hello there!</p>
                 <h1 className="text-white text-2xl font-black">
-                  {profile?.childName ?? "My Child"} 👋
+                  {displayName} 👋
                 </h1>
               </div>
               <motion.div
@@ -113,15 +102,15 @@ export default function Home() {
             {/* Stats row */}
             <div className="grid grid-cols-3 gap-3 mb-5">
               <div className="bg-white/20 rounded-2xl p-3 text-center">
-                <p className="text-2xl font-black text-white">⭐ {profile?.availableStars ?? 0}</p>
+                <p className="text-2xl font-black text-white">⭐ {displayStars}</p>
                 <p className="text-xs text-purple-200 font-semibold">Stars</p>
               </div>
               <div className="bg-white/20 rounded-2xl p-3 text-center">
-                <p className="text-2xl font-black text-white">📚 {profile?.exercisesCompleted ?? 0}</p>
+                <p className="text-2xl font-black text-white">📚 {displayExercises}</p>
                 <p className="text-xs text-purple-200 font-semibold">Exercises</p>
               </div>
               <div className="bg-white/20 rounded-2xl p-3 text-center">
-                <p className="text-2xl font-black text-white">🏅 {profile?.earnedMilestones?.length ?? 0}</p>
+                <p className="text-2xl font-black text-white">🏅 {displayBadges}</p>
                 <p className="text-xs text-purple-200 font-semibold">Badges</p>
               </div>
             </div>
@@ -129,14 +118,40 @@ export default function Home() {
         </div>
 
         <div className="max-w-md mx-auto px-4 py-5 space-y-5">
-          {/* ── Streak Counter ── */}
-          <StreakCounter streak={profile?.currentStreak ?? 0} streakFreezeActive={profile?.streakFreezeActive ?? false} />
 
-          {/* ── Demo: Complete Exercise ── */}
+          {/* ── Guest banner ── */}
+          {!isAuthenticated && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3"
+            >
+              <span className="text-2xl">🌟</span>
+              <div className="flex-1">
+                <p className="text-sm font-black text-amber-800">You're in Guest Mode</p>
+                <p className="text-xs text-amber-700 mt-0.5">
+                  Try everything for free! Sign in to save your stars, streaks, and badges.
+                </p>
+                <a
+                  href={getLoginUrl()}
+                  className="inline-block mt-2 bg-amber-500 hover:bg-amber-600 text-white text-xs font-black px-4 py-1.5 rounded-xl transition-colors"
+                >
+                  Sign In to Save Progress 🚀
+                </a>
+              </div>
+            </motion.div>
+          )}
+
+          {/* ── Streak Counter ── */}
+          <StreakCounter streak={displayStreak} streakFreezeActive={displayFreezeActive} />
+
+          {/* ── Daily Practice ── */}
           <div className="bg-white rounded-3xl p-5 shadow-md border border-purple-100">
             <h2 className="text-lg font-black text-gray-800 mb-1">Daily Practice</h2>
             <p className="text-sm text-gray-500 mb-4">
-              Complete an exercise to build your streak and earn stars!
+              {isAuthenticated
+                ? "Complete an exercise to build your streak and earn stars!"
+                : "Try an exercise — sign in to save your progress!"}
             </p>
             <div className="grid grid-cols-3 gap-3">
               {[
@@ -147,10 +162,14 @@ export default function Home() {
                 <motion.button
                   key={stars}
                   whileTap={{ scale: 0.94 }}
-                  disabled={completeExercise.isPending}
+                  disabled={isAuthenticated ? completeExercise.isPending : guestSaving}
                   onClick={() => {
-                    lastStarsEarned.current = stars;
-                    completeExercise.mutate({ starsEarned: stars });
+                    if (isAuthenticated) {
+                      lastStarsEarned.current = stars;
+                      completeExercise.mutate({ starsEarned: stars });
+                    } else {
+                      handleGuestExercise(stars);
+                    }
                   }}
                   className={`bg-gradient-to-br ${color} text-white font-black rounded-2xl py-3 px-2 text-center shadow-md disabled:opacity-60 text-xs`}
                 >
@@ -159,15 +178,15 @@ export default function Home() {
                 </motion.button>
               ))}
             </div>
-            {completeExercise.isPending && (
+            {(completeExercise.isPending || guestSaving) && (
               <p className="text-center text-purple-500 text-sm mt-3 font-semibold animate-pulse">
-                Saving…
+                {isAuthenticated ? "Saving…" : "Nice work! ✨"}
               </p>
             )}
           </div>
 
-          {/* ── Milestone badges earned ── */}
-          {(profile?.earnedMilestones?.length ?? 0) > 0 && (
+          {/* ── Milestone badges earned (logged-in only) ── */}
+          {isAuthenticated && (profile?.earnedMilestones?.length ?? 0) > 0 && (
             <div className="bg-white rounded-3xl p-5 shadow-md border border-yellow-100">
               <h2 className="text-lg font-black text-gray-800 mb-3">🏅 Streak Badges</h2>
               <div className="flex flex-wrap gap-3">

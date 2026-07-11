@@ -49,7 +49,7 @@ export const paymentRouter = router({
    * Creates a Stripe Checkout session for a one-time donation.
    * Amount is specified in USD cents by the caller (min $1).
    */
-  createDonationSession: protectedProcedure
+  createDonationSession: publicProcedure
     .input(
       z.object({
         amountCents: z.number().int().min(100).max(1_000_000),
@@ -57,22 +57,26 @@ export const paymentRouter = router({
       })
     )
     .mutation(async ({ ctx, input }) => {
-      const customerId = await getOrCreateStripeCustomer(
-        ctx.user.id,
-        ctx.user.email ?? "",
-        ctx.user.name ?? "Donor"
-      );
+      // For authenticated users, create/reuse a Stripe customer for receipt emails
+      let customerId: string | undefined;
+      if (ctx.user) {
+        customerId = await getOrCreateStripeCustomer(
+          ctx.user.id,
+          ctx.user.email ?? "",
+          ctx.user.name ?? "Donor"
+        );
+      }
 
       const session = await stripe.checkout.sessions.create({
         mode: "payment",
-        customer: customerId,
-        customer_email: customerId ? undefined : (ctx.user.email ?? undefined),
+        ...(customerId ? { customer: customerId } : {}),
+        customer_creation: customerId ? undefined : "always",
         allow_promotion_codes: true,
-        client_reference_id: String(ctx.user.id),
+        client_reference_id: ctx.user ? String(ctx.user.id) : "guest",
         metadata: {
-          user_id: String(ctx.user.id),
-          customer_email: ctx.user.email ?? "",
-          customer_name: ctx.user.name ?? "",
+          user_id: ctx.user ? String(ctx.user.id) : "guest",
+          customer_email: ctx.user?.email ?? "",
+          customer_name: ctx.user?.name ?? "",
           type: "donation",
         },
         line_items: [

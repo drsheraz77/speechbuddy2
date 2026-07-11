@@ -154,7 +154,7 @@ export const appRouter = router({
      * 4. Saves the attempt to the database.
      * 5. Returns structured feedback: transcription, score (0-100), phoneme breakdown, encouragement.
      */
-    submitAttempt: protectedProcedure
+    submitAttempt: publicProcedure
       .input(
         z.object({
           targetWord: z.string().min(1).max(128),
@@ -166,7 +166,8 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         // 1. Upload audio to S3
         const audioBuffer = Buffer.from(input.audioBase64, "base64");
-        const audioKey = `voice-attempts/${ctx.user.id}/${Date.now()}.webm`;
+        const userId = ctx.user?.id;
+        const audioKey = `voice-attempts/${userId ?? "guest"}/${Date.now()}.webm`;
         const { url: audioUrl } = await storagePut(audioKey, audioBuffer, input.mimeType);
 
         // Build an absolute URL for Whisper (it needs a fetchable URL)
@@ -293,56 +294,58 @@ Respond ONLY with valid JSON. No markdown, no extra text.`;
           console.warn("[Voice] LLM feedback error:", e);
         }
 
-        // 4. Save attempt to database
-        await saveVoiceAttempt({
-          userId: ctx.user.id,
-          targetWord: input.targetWord,
-          targetPhonemes: input.targetPhonemes,
-          transcription,
-          score,
-          feedbackJson: JSON.stringify(feedbackObj),
-          audioKey,
-        });
-
-        // 5. Award stars and streak credit based on score
-        // 1 star ≥ 40 | 2 stars ≥ 70 | 3 stars ≥ 90
+        // 4. Save attempt to database (skip for guests)
         const starsEarned = score >= 90 ? 3 : score >= 70 ? 2 : score >= 40 ? 1 : 0;
+        let newStreak = 0;
+        let newMilestone: number | null = null;
 
-        const profile = await getOrCreateProfile(ctx.user.id);
-        const todayStr = new Date().toISOString().slice(0, 10);
-        const lastDate = profile.lastActivityDate;
+        if (userId) {
+          await saveVoiceAttempt({
+            userId,
+            targetWord: input.targetWord,
+            targetPhonemes: input.targetPhonemes,
+            transcription,
+            score,
+            feedbackJson: JSON.stringify(feedbackObj),
+            audioKey,
+          });
 
-        let newStreak = profile.currentStreak;
-        let consumedFreeze = false;
-        if (lastDate === todayStr) {
-          // Already practiced today – streak unchanged
-        } else if (lastDate === getPreviousDateStr(todayStr)) {
-          newStreak += 1;
-        } else if (profile.streakFreezeActive && lastDate) {
-          // Gap AND freeze active – check if only one day was missed
-          const dayBeforeYesterday = getPreviousDateStr(getPreviousDateStr(todayStr));
-          if (lastDate >= dayBeforeYesterday) {
-            consumedFreeze = true;
+          // 5. Award stars and streak credit based on score
+          // 1 star ≥ 40 | 2 stars ≥ 70 | 3 stars ≥ 90
+          const profile = await getOrCreateProfile(userId);
+          const todayStr = new Date().toISOString().slice(0, 10);
+          const lastDate = profile.lastActivityDate;
+
+          newStreak = profile.currentStreak;
+          let consumedFreeze = false;
+          if (lastDate === todayStr) {
+            // Already practiced today – streak unchanged
+          } else if (lastDate === getPreviousDateStr(todayStr)) {
             newStreak += 1;
+          } else if (profile.streakFreezeActive && lastDate) {
+            const dayBeforeYesterday = getPreviousDateStr(getPreviousDateStr(todayStr));
+            if (lastDate >= dayBeforeYesterday) {
+              consumedFreeze = true;
+              newStreak += 1;
+            } else {
+              newStreak = 1;
+            }
           } else {
             newStreak = 1;
           }
-        } else {
-          newStreak = 1;
+
+          const newLongest = Math.max(profile.longestStreak, newStreak);
+          await updateProfile(userId, {
+            totalStars: profile.totalStars + starsEarned,
+            currentStreak: newStreak,
+            longestStreak: newLongest,
+            lastActivityDate: todayStr,
+            exercisesCompleted: profile.exercisesCompleted + 1,
+            ...(consumedFreeze ? { streakFreezeActive: false } : {}),
+          });
+
+          newMilestone = await checkAndAwardMilestone(userId, newStreak);
         }
-
-        const newLongest = Math.max(profile.longestStreak, newStreak);
-        await updateProfile(ctx.user.id, {
-          totalStars: profile.totalStars + starsEarned,
-          currentStreak: newStreak,
-          longestStreak: newLongest,
-          lastActivityDate: todayStr,
-          exercisesCompleted: profile.exercisesCompleted + 1,
-          ...(consumedFreeze ? { streakFreezeActive: false } : {}),
-        });
-
-        // Check for a new streak milestone
-        const newMilestone = await checkAndAwardMilestone(ctx.user.id, newStreak);
 
         // 6. Return structured feedback + reward info
         return {
@@ -480,16 +483,23 @@ Avoid: Cluttered layout, illegible text, dark colours, realistic photography.`;
      * Returns all active reward shop items with an `isUnlocked` flag for the
      * current user.
      */
-    list: protectedProcedure.query(async ({ ctx }) => {
-      const [items, profile] = await Promise.all([
-        getAllRewardItems(),
-        getFullProfile(ctx.user.id),
-      ]);
-      const unlockedSet = new Set(profile.unlockedItemIds);
+    list: publicProcedure.query(async ({ ctx }) => {
+      const items = await getAllRewardItems();
+      // For authenticated users, enrich with unlock/afford state
+      if (ctx.user) {
+        const profile = await getFullProfile(ctx.user.id);
+        const unlockedSet = new Set(profile.unlockedItemIds);
+        return items.map((item) => ({
+          ...item,
+          isUnlocked: unlockedSet.has(item.id),
+          canAfford: profile.availableStars >= item.cost,
+        }));
+      }
+      // Guest: all items locked, none affordable
       return items.map((item) => ({
         ...item,
-        isUnlocked: unlockedSet.has(item.id),
-        canAfford: profile.availableStars >= item.cost,
+        isUnlocked: false,
+        canAfford: false,
       }));
     }),
 

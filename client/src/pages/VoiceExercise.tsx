@@ -8,6 +8,7 @@
  * - Displays VoiceFeedbackCard with score, phoneme breakdown, pronunciation guide
  */
 import { useAuth } from "@/_core/hooks/useAuth";
+import { getLoginUrl } from "@/const";
 import { VoiceFeedbackCard, type VoiceFeedback } from "@/components/VoiceFeedbackCard";
 import { VoiceRecorder, type RecordingResult } from "@/components/VoiceRecorder";
 import { trpc } from "@/lib/trpc";
@@ -158,15 +159,6 @@ export default function VoiceExercise() {
     setPageState("record");
   };
 
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4 p-6 bg-gradient-to-br from-purple-50 to-pink-50">
-        <p className="text-2xl font-black text-gray-700">Please log in to use Voice Exercises</p>
-        <Link href="/" className="text-purple-600 underline">← Back to Home</Link>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 pb-20">
       {/* Header */}
@@ -184,6 +176,22 @@ export default function VoiceExercise() {
       </div>
 
       <div className="max-w-lg mx-auto px-4 pt-5 space-y-4">
+
+        {/* ── Guest banner ── */}
+        {!isAuthenticated && (
+          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-center gap-3">
+            <span className="text-xl">🌟</span>
+            <div className="flex-1">
+              <p className="text-xs font-black text-amber-800">Guest Mode — AI feedback works, but progress won't be saved.</p>
+            </div>
+            <a
+              href={getLoginUrl()}
+              className="shrink-0 bg-amber-500 hover:bg-amber-600 text-white text-xs font-black px-3 py-1.5 rounded-xl transition-colors"
+            >
+              Sign In
+            </a>
+          </div>
+        )}
 
         {/* ── Difficulty selector tabs ─────────────────────────────────────── */}
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-1.5 flex gap-1">
