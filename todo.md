@@ -136,3 +136,4 @@
 - [x] Backend: `rewards.list` changed to `publicProcedure` — returns all items locked/unaffordable for guests
 - [x] Backend: `payment.createDonationSession` changed to `publicProcedure` — creates guest Stripe Checkout session without requiring a user account
 - [x] Backend: `stripe.ts` no longer throws at import time when key is missing — warns gracefully instead
+- [x] Home: Add prominent "Try Voice Practice as Guest" hero CTA card for unauthenticated visitors, with secondary "Sign In" link

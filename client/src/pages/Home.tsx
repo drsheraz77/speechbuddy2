@@ -119,25 +119,50 @@ export default function Home() {
 
         <div className="max-w-md mx-auto px-4 py-5 space-y-5">
 
-          {/* ── Guest banner ── */}
+          {/* ── Guest hero CTA ── */}
           {!isAuthenticated && (
             <motion.div
-              initial={{ opacity: 0, y: -8 }}
+              initial={{ opacity: 0, y: -12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3"
+              transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
+              className="relative overflow-hidden bg-gradient-to-br from-purple-600 via-purple-500 to-pink-500 rounded-3xl p-6 shadow-xl"
             >
-              <span className="text-2xl">🌟</span>
-              <div className="flex-1">
-                <p className="text-sm font-black text-amber-800">You're in Guest Mode</p>
-                <p className="text-xs text-amber-700 mt-0.5">
-                  Try everything for free! Sign in to save your stars, streaks, and badges.
+              {/* decorative blobs */}
+              <div className="absolute -top-6 -right-6 w-28 h-28 bg-white/10 rounded-full" />
+              <div className="absolute -bottom-4 -left-4 w-20 h-20 bg-white/10 rounded-full" />
+
+              <div className="relative z-10">
+                <p className="text-purple-200 text-xs font-bold uppercase tracking-widest mb-1">
+                  No account needed
                 </p>
-                <a
-                  href={getLoginUrl()}
-                  className="inline-block mt-2 bg-amber-500 hover:bg-amber-600 text-white text-xs font-black px-4 py-1.5 rounded-xl transition-colors"
+                <h2 className="text-white text-2xl font-black leading-tight mb-2">
+                  Start practising<br />right now! 🎉
+                </h2>
+                <p className="text-purple-100 text-sm mb-5">
+                  Get real AI speech feedback in seconds. Sign in later to save your progress.
+                </p>
+
+                {/* Primary CTA */}
+                <motion.a
+                  href="/voice"
+                  whileTap={{ scale: 0.96 }}
+                  className="flex items-center justify-center gap-2 w-full bg-white text-purple-700 font-black text-base rounded-2xl py-3.5 shadow-md hover:bg-purple-50 transition-colors"
                 >
-                  Sign In to Save Progress 🚀
-                </a>
+                  <span className="text-xl">🎤</span>
+                  Try Voice Practice as Guest
+                  <span className="text-lg">→</span>
+                </motion.a>
+
+                {/* Secondary: sign in */}
+                <div className="flex items-center justify-center gap-2 mt-3">
+                  <span className="text-purple-200 text-xs">Already have an account?</span>
+                  <a
+                    href={getLoginUrl()}
+                    className="text-white text-xs font-black underline underline-offset-2 hover:text-purple-100 transition-colors"
+                  >
+                    Sign In
+                  </a>
+                </div>
               </div>
             </motion.div>
           )}
