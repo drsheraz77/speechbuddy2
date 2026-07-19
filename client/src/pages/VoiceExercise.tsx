@@ -17,45 +17,75 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 
-// ── Word bank: 10 words per difficulty level ──────────────────────────────────
+// ── Word bank: 20 words per difficulty level (60 total) ──────────────────────
 type Difficulty = "Easy" | "Medium" | "Hard";
 
-const WORD_BANK: { word: string; phonemes: string; emoji: string; level: Difficulty }[] = [
-  // Easy — short CVC/CVCC words, common vocabulary
-  { word: "cat",      phonemes: "k-æ-t",           emoji: "🐱", level: "Easy" },
-  { word: "dog",      phonemes: "d-ɒ-g",           emoji: "🐶", level: "Easy" },
-  { word: "ball",     phonemes: "b-ɔ-l",           emoji: "⚽", level: "Easy" },
-  { word: "apple",    phonemes: "æ-p-ə-l",         emoji: "🍎", level: "Easy" },
-  { word: "sun",      phonemes: "s-ʌ-n",           emoji: "☀️", level: "Easy" },
-  { word: "hat",      phonemes: "h-æ-t",           emoji: "🎩", level: "Easy" },
-  { word: "fish",     phonemes: "f-ɪ-ʃ",           emoji: "🐟", level: "Easy" },
-  { word: "cup",      phonemes: "k-ʌ-p",           emoji: "☕", level: "Easy" },
-  { word: "bed",      phonemes: "b-ɛ-d",           emoji: "🛏️", level: "Easy" },
-  { word: "bus",      phonemes: "b-ʌ-s",           emoji: "🚌", level: "Easy" },
+const WORD_BANK: { word: string; phonemes: string; emoji: string; level: Difficulty; category: string }[] = [
+  // ─── EASY — short CVC/CVCC words ─────────────────────────────────────────────
+  { word: "cat",     phonemes: "k-æ-t",         emoji: "🐱", level: "Easy", category: "Animals" },
+  { word: "dog",     phonemes: "d-ɒ-g",         emoji: "🐶", level: "Easy", category: "Animals" },
+  { word: "pig",     phonemes: "p-ɪ-g",         emoji: "🐷", level: "Easy", category: "Animals" },
+  { word: "hen",     phonemes: "h-ɛ-n",         emoji: "🐔", level: "Easy", category: "Animals" },
+  { word: "cow",     phonemes: "k-aʊ",          emoji: "🐄", level: "Easy", category: "Animals" },
+  { word: "frog",    phonemes: "f-r-ɒ-g",       emoji: "🐸", level: "Easy", category: "Animals" },
+  { word: "fish",    phonemes: "f-ɪ-ʃ",         emoji: "🐟", level: "Easy", category: "Animals" },
+  { word: "ball",    phonemes: "b-ɔ-l",         emoji: "⚽", level: "Easy", category: "Toys" },
+  { word: "hat",     phonemes: "h-æ-t",         emoji: "🎩", level: "Easy", category: "Clothes" },
+  { word: "cup",     phonemes: "k-ʌ-p",         emoji: "☕", level: "Easy", category: "Food" },
+  { word: "apple",   phonemes: "æ-p-ə-l",       emoji: "🍎", level: "Easy", category: "Food" },
+  { word: "milk",    phonemes: "m-ɪ-l-k",       emoji: "🥛", level: "Easy", category: "Food" },
+  { word: "bed",     phonemes: "b-ɛ-d",         emoji: "🛏️", level: "Easy", category: "Home" },
+  { word: "bus",     phonemes: "b-ʌ-s",         emoji: "🚌", level: "Easy", category: "Transport" },
+  { word: "sun",     phonemes: "s-ʌ-n",         emoji: "☀️", level: "Easy", category: "Nature" },
+  { word: "tree",    phonemes: "t-r-iː",        emoji: "🌳", level: "Easy", category: "Nature" },
+  { word: "star",    phonemes: "s-t-ɑ-r",       emoji: "⭐", level: "Easy", category: "Nature" },
+  { word: "red",     phonemes: "r-ɛ-d",         emoji: "🟥", level: "Easy", category: "Colors" },
+  { word: "blue",    phonemes: "b-l-uː",        emoji: "🟦", level: "Easy", category: "Colors" },
+  { word: "hand",    phonemes: "h-æ-n-d",       emoji: "✋", level: "Easy", category: "Body Parts" },
 
-  // Medium — 2-syllable words, blends, digraphs
-  { word: "rabbit",   phonemes: "r-æ-b-ɪ-t",       emoji: "🐰", level: "Medium" },
-  { word: "flower",   phonemes: "f-l-aʊ-ə-r",      emoji: "🌸", level: "Medium" },
-  { word: "rainbow",  phonemes: "r-eɪ-n-b-oʊ",     emoji: "🌈", level: "Medium" },
-  { word: "elephant", phonemes: "ɛ-l-ə-f-ə-n-t",   emoji: "🐘", level: "Medium" },
-  { word: "monkey",   phonemes: "m-ʌ-ŋ-k-i",       emoji: "🐒", level: "Medium" },
-  { word: "pencil",   phonemes: "p-ɛ-n-s-ɪ-l",     emoji: "✏️", level: "Medium" },
-  { word: "turtle",   phonemes: "t-ɜ-r-t-ə-l",     emoji: "🐢", level: "Medium" },
-  { word: "spider",   phonemes: "s-p-aɪ-d-ə-r",    emoji: "🕷️", level: "Medium" },
-  { word: "basket",   phonemes: "b-æ-s-k-ɪ-t",     emoji: "🧺", level: "Medium" },
-  { word: "garden",   phonemes: "g-ɑ-r-d-ə-n",     emoji: "🌻", level: "Medium" },
+  // ─── MEDIUM — 2-syllable words, blends, digraphs ─────────────────────────────
+  { word: "rabbit",  phonemes: "r-æ-b-ɪ-t",     emoji: "🐰", level: "Medium", category: "Animals" },
+  { word: "monkey",  phonemes: "m-ʌ-ŋ-k-i",     emoji: "🐒", level: "Medium", category: "Animals" },
+  { word: "turtle",  phonemes: "t-ɜ-r-t-ə-l",   emoji: "🐢", level: "Medium", category: "Animals" },
+  { word: "spider",  phonemes: "s-p-aɪ-d-ə-r",  emoji: "🕷️", level: "Medium", category: "Animals" },
+  { word: "elephant",phonemes: "ɛ-l-ə-f-ə-n-t", emoji: "🐘", level: "Medium", category: "Animals" },
+  { word: "chicken", phonemes: "tʃ-ɪ-k-ɪ-n",    emoji: "🍗", level: "Medium", category: "Food" },
+  { word: "butter",  phonemes: "b-ʌ-t-ə-r",     emoji: "🧈", level: "Medium", category: "Food" },
+  { word: "basket",  phonemes: "b-æ-s-k-ɪ-t",   emoji: "🧺", level: "Medium", category: "Home" },
+  { word: "ladder",  phonemes: "l-æ-d-ə-r",     emoji: "🪜", level: "Medium", category: "Home" },
+  { word: "rocket",  phonemes: "r-ɒ-k-ɪ-t",     emoji: "🚀", level: "Medium", category: "Transport" },
+  { word: "flower",  phonemes: "f-l-aʊ-ə-r",    emoji: "🌸", level: "Medium", category: "Nature" },
+  { word: "rainbow", phonemes: "r-eɪ-n-b-oʊ",   emoji: "🌈", level: "Medium", category: "Nature" },
+  { word: "garden",  phonemes: "g-ɑ-r-d-ə-n",   emoji: "🌻", level: "Medium", category: "Nature" },
+  { word: "winter",  phonemes: "w-ɪ-n-t-ə-r",   emoji: "❄️", level: "Medium", category: "Nature" },
+  { word: "yellow",  phonemes: "j-ɛ-l-oʊ",      emoji: "🟡", level: "Medium", category: "Colors" },
+  { word: "orange",  phonemes: "ɔ-r-ɪ-n-dʒ",    emoji: "🟠", level: "Medium", category: "Colors" },
+  { word: "purple",  phonemes: "p-ɜ-r-p-ə-l",   emoji: "🟣", level: "Medium", category: "Colors" },
+  { word: "pencil",  phonemes: "p-ɛ-n-s-ɪ-l",   emoji: "✏️", level: "Medium", category: "School" },
+  { word: "doctor",  phonemes: "d-ɒ-k-t-ə-r",   emoji: "👨‍⚕️", level: "Medium", category: "People" },
+  { word: "finger",  phonemes: "f-ɪ-ŋ-g-ə-r",   emoji: "☝️", level: "Medium", category: "Body Parts" },
 
-  // Hard — 3+ syllable words, consonant clusters, tricky blends
-  { word: "butterfly",  phonemes: "b-ʌ-t-ə-r-f-l-aɪ",   emoji: "🦋", level: "Hard" },
-  { word: "strawberry", phonemes: "s-t-r-ɔ-b-ɛ-r-i",     emoji: "🍓", level: "Hard" },
-  { word: "umbrella",   phonemes: "ʌ-m-b-r-ɛ-l-ə",       emoji: "☂️", level: "Hard" },
-  { word: "crocodile",  phonemes: "k-r-ɒ-k-ə-d-aɪ-l",    emoji: "🐊", level: "Hard" },
-  { word: "chocolate",  phonemes: "tʃ-ɒ-k-l-ɪ-t",        emoji: "🍫", level: "Hard" },
-  { word: "helicopter", phonemes: "h-ɛ-l-ɪ-k-ɒ-p-t-ə-r", emoji: "🚁", level: "Hard" },
-  { word: "caterpillar",phonemes: "k-æ-t-ə-r-p-ɪ-l-ə-r", emoji: "🐛", level: "Hard" },
-  { word: "watermelon", phonemes: "w-ɔ-t-ə-r-m-ɛ-l-ə-n", emoji: "🍉", level: "Hard" },
-  { word: "spaghetti",  phonemes: "s-p-ə-g-ɛ-t-i",       emoji: "🍝", level: "Hard" },
-  { word: "trampoline", phonemes: "t-r-æ-m-p-ə-l-iː-n",  emoji: "🤸", level: "Hard" },
+  // ─── HARD — 3+ syllable words, consonant clusters, tricky blends ─────────────
+  { word: "butterfly",    phonemes: "b-ʌ-t-ə-r-f-l-aɪ",          emoji: "🦋", level: "Hard", category: "Animals" },
+  { word: "crocodile",    phonemes: "k-r-ɒ-k-ə-d-aɪ-l",           emoji: "🐊", level: "Hard", category: "Animals" },
+  { word: "caterpillar",  phonemes: "k-æ-t-ə-r-p-ɪ-l-ə-r",        emoji: "🐛", level: "Hard", category: "Animals" },
+  { word: "alligator",    phonemes: "æ-l-ɪ-g-eɪ-t-ə-r",           emoji: "🦎", level: "Hard", category: "Animals" },
+  { word: "strawberry",   phonemes: "s-t-r-ɔ-b-ɛ-r-i",            emoji: "🍓", level: "Hard", category: "Food" },
+  { word: "chocolate",    phonemes: "tʃ-ɒ-k-l-ɪ-t",               emoji: "🍫", level: "Hard", category: "Food" },
+  { word: "watermelon",   phonemes: "w-ɔ-t-ə-r-m-ɛ-l-ə-n",        emoji: "🍉", level: "Hard", category: "Food" },
+  { word: "spaghetti",    phonemes: "s-p-ə-g-ɛ-t-i",              emoji: "🍝", level: "Hard", category: "Food" },
+  { word: "refrigerator", phonemes: "r-ɪ-f-r-ɪ-dʒ-ə-r-eɪ-t-ə-r", emoji: "🧊", level: "Hard", category: "Home" },
+  { word: "television",   phonemes: "t-ɛ-l-ɪ-v-ɪ-ʒ-ə-n",         emoji: "📺", level: "Hard", category: "Home" },
+  { word: "helicopter",   phonemes: "h-ɛ-l-ɪ-k-ɒ-p-t-ə-r",        emoji: "🚁", level: "Hard", category: "Transport" },
+  { word: "ambulance",    phonemes: "æ-m-b-j-ə-l-ə-n-s",          emoji: "🚑", level: "Hard", category: "Transport" },
+  { word: "submarine",    phonemes: "s-ʌ-b-m-ə-r-iː-n",           emoji: "🤿", level: "Hard", category: "Transport" },
+  { word: "trampoline",   phonemes: "t-r-æ-m-p-ə-l-iː-n",         emoji: "🤸", level: "Hard", category: "Toys" },
+  { word: "umbrella",     phonemes: "ʌ-m-b-r-ɛ-l-ə",              emoji: "☂️", level: "Hard", category: "Clothes" },
+  { word: "thunderstorm", phonemes: "θ-ʌ-n-d-ə-r-s-t-ɔ-r-m",      emoji: "⛈️", level: "Hard", category: "Nature" },
+  { word: "calculator",   phonemes: "k-æ-l-k-j-ə-l-eɪ-t-ə-r",    emoji: "🖩", level: "Hard", category: "School" },
+  { word: "dictionary",   phonemes: "d-ɪ-k-ʃ-ə-n-ɛ-r-i",         emoji: "📖", level: "Hard", category: "School" },
+  { word: "astronaut",    phonemes: "æ-s-t-r-ə-n-ɔ-t",            emoji: "👨‍🚀", level: "Hard", category: "People" },
+  { word: "thermometer",  phonemes: "θ-ə-r-m-ɒ-m-ɪ-t-ə-r",        emoji: "🌡️", level: "Hard", category: "School" },
 ];
 
 const DIFFICULTY_CONFIG: Record<Difficulty, { label: string; color: string; bg: string; activeBg: string; activeText: string; emoji: string }> = {
@@ -80,7 +110,16 @@ export default function VoiceExercise() {
     return "Easy";
   });
 
-  const filteredWords = WORD_BANK.filter((w) => w.level === difficulty);
+  const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
+
+  // All categories available for the selected difficulty level
+  const availableCategories = Array.from(
+    new Set(WORD_BANK.filter((w) => w.level === difficulty).map((w) => w.category))
+  ).sort();
+
+  const filteredWords = WORD_BANK.filter(
+    (w) => w.level === difficulty && (categoryFilter === null || w.category === categoryFilter)
+  );
 
   const [wordIndex, setWordIndex] = useState(0);
   const [pageState, setPageState] = useState<PageState>("pick");
@@ -90,13 +129,14 @@ export default function VoiceExercise() {
   const [starsEarned, setStarsEarned] = useState<number>(0);
   const [showStarBanner, setShowStarBanner] = useState(false);
 
-  // Reset word index when difficulty changes
+  // Reset word index and category filter when difficulty changes
   useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, difficulty); } catch {}
     setWordIndex(0);
     setFeedback(null);
     setTranscription("");
     setPageState("pick");
+    setCategoryFilter(null);
   }, [difficulty]);
 
   const currentWord = filteredWords[wordIndex] ?? filteredWords[0]!;
@@ -192,6 +232,33 @@ export default function VoiceExercise() {
             </a>
           </div>
         )}
+
+        {/* ── Category filter chips ─────────────────────────────────────── */}
+        <div className="flex gap-2 flex-wrap">
+          <button
+            onClick={() => { setCategoryFilter(null); setWordIndex(0); setPageState("pick"); }}
+            className={`text-xs font-bold px-3 py-1.5 rounded-full border transition-all active:scale-95 ${
+              categoryFilter === null
+                ? "bg-purple-600 text-white border-purple-600 shadow-sm"
+                : "bg-white text-gray-600 border-gray-200 hover:border-purple-300"
+            }`}
+          >
+            All
+          </button>
+          {availableCategories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => { setCategoryFilter(cat); setWordIndex(0); setPageState("pick"); }}
+              className={`text-xs font-bold px-3 py-1.5 rounded-full border transition-all active:scale-95 ${
+                categoryFilter === cat
+                  ? "bg-purple-600 text-white border-purple-600 shadow-sm"
+                  : "bg-white text-gray-600 border-gray-200 hover:border-purple-300"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
 
         {/* ── Difficulty selector tabs ─────────────────────────────────────── */}
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-1.5 flex gap-1">

@@ -11,6 +11,7 @@ import Home from "./pages/Home";
 import Pricing from "./pages/Pricing";
 import DonationSuccess from "./pages/DonationSuccess";
 import Donations from "./pages/Donations";
+import Exercises from "./pages/Exercises";
 
 function Router() {
   return (
@@ -22,6 +23,7 @@ function Router() {
       <Route path="/pricing" component={Pricing} />
       <Route path="/donate/success" component={DonationSuccess} />
       <Route path="/donations" component={Donations} />
+      <Route path="/exercises" component={Exercises} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

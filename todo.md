@@ -137,3 +137,15 @@
 - [x] Backend: `payment.createDonationSession` changed to `publicProcedure` — creates guest Stripe Checkout session without requiring a user account
 - [x] Backend: `stripe.ts` no longer throws at import time when key is missing — warns gracefully instead
 - [x] Home: Add prominent "Try Voice Practice as Guest" hero CTA card for unauthenticated visitors, with secondary "Sign In" link
+
+## More Exercises Expansion
+
+- [x] Voice Practice: Expand word bank from 10 to 20 words per difficulty level (60 total)
+- [x] Voice Practice: Add exercise categories (Animals, Food, Colors, Transport, Body Parts, Nature)
+- [x] Exercises hub page (/exercises): landing page with 4 exercise type cards
+- [x] Exercises: Rhyming Pairs exercise (tap the word that rhymes)
+- [x] Exercises: Sentence Repetition exercise (listen and repeat a short sentence)
+- [x] Exercises: Tongue Twisters exercise (read and record a tongue twister)
+- [x] Exercises: Picture Naming exercise (see a picture, say the word)
+- [x] Register /exercises route in App.tsx
+- [x] Update Home page nav to link to /exercises
