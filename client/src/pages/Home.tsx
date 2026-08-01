@@ -263,6 +263,16 @@ export default function Home() {
               <div className="text-3xl mb-1">👨‍👩‍👧</div>
               Parent View
             </a>
+            <a
+              href="/video-modeling"
+              className="col-span-2 bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform flex items-center justify-center gap-3"
+            >
+              <span className="text-3xl">🎬</span>
+              <div>
+                <div className="text-base">Sing-Along Videos</div>
+                <div className="text-xs font-semibold opacity-80">Watch &amp; imitate nursery rhymes</div>
+              </div>
+            </a>
           </div>
 
           {/* ── Donate button ── */}

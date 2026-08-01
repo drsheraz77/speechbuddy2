@@ -1,0 +1,386 @@
+/**
+ * VideoModeling page (/video-modeling)
+ *
+ * Peer-video modeling feature inspired by Speech Blubs:
+ *  - Child watches a nursery-rhyme video of a peer singing/speaking
+ *  - Animated overlays (musical notes, microphone) keep it engaging
+ *  - Confetti celebration fires at the end of each video
+ *  - Works for guests and logged-in users alike
+ */
+import { useEffect, useRef, useState, useCallback } from "react";
+import { Link } from "wouter";
+import { motion, AnimatePresence } from "framer-motion";
+import confetti from "canvas-confetti";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { getLoginUrl } from "@/const";
+
+// ── Playlist ──────────────────────────────────────────────────────────────────
+// Using YouTube nocookie embeds so no tracking cookies are set.
+const PLAYLIST: {
+  id: string;
+  title: string;
+  emoji: string;
+  youtubeId: string;
+  color: string;
+  tip: string;
+}[] = [
+  {
+    id: "wheels",
+    title: "Wheels on the Bus",
+    emoji: "🚌",
+    youtubeId: "e_04ZrNroTo",
+    color: "from-yellow-400 to-orange-500",
+    tip: "Move your arms like the wipers going swish-swish-swish!",
+  },
+  {
+    id: "twinkle",
+    title: "Twinkle Twinkle Little Star",
+    emoji: "⭐",
+    youtubeId: "yCjJyiqpAuU",
+    color: "from-indigo-400 to-purple-600",
+    tip: "Open and close your fingers like a twinkling star!",
+  },
+  {
+    id: "baa",
+    title: "Baa Baa Black Sheep",
+    emoji: "🐑",
+    youtubeId: "VmFNjQJEBTQ",
+    color: "from-green-400 to-teal-500",
+    tip: "Can you say 'baa baa' like a sheep?",
+  },
+  {
+    id: "itsy",
+    title: "Itsy Bitsy Spider",
+    emoji: "🕷️",
+    youtubeId: "l4WNrvVjiTw",
+    color: "from-pink-400 to-rose-500",
+    tip: "Walk your fingers up your arm like a climbing spider!",
+  },
+  {
+    id: "abc",
+    title: "ABC Song",
+    emoji: "🔤",
+    youtubeId: "75p-N9YKqNo",
+    color: "from-blue-400 to-cyan-500",
+    tip: "Point to each letter as you sing along!",
+  },
+  {
+    id: "oldmacdonald",
+    title: "Old MacDonald Had a Farm",
+    emoji: "🐄",
+    youtubeId: "5HbElEqm1TQ",
+    color: "from-amber-400 to-yellow-600",
+    tip: "Make the animal sounds as loud as you can!",
+  },
+];
+
+// ── Floating note animation ───────────────────────────────────────────────────
+const NOTE_EMOJIS = ["🎵", "🎶", "🎼", "🎤", "🎸"];
+
+function FloatingNote({ emoji, x, delay }: { emoji: string; x: number; delay: number }) {
+  return (
+    <motion.div
+      className="absolute pointer-events-none select-none text-2xl z-20"
+      style={{ left: `${x}%`, bottom: "10%" }}
+      initial={{ opacity: 0, y: 0, scale: 0.5 }}
+      animate={{ opacity: [0, 1, 1, 0], y: -180, scale: [0.5, 1, 1, 0.5] }}
+      transition={{ duration: 2.5, delay, ease: "easeOut" }}
+    >
+      {emoji}
+    </motion.div>
+  );
+}
+
+// ── Confetti helper ───────────────────────────────────────────────────────────
+function fireConfetti() {
+  const end = Date.now() + 2500;
+  const colors = ["#a855f7", "#ec4899", "#f59e0b", "#10b981", "#3b82f6"];
+
+  (function frame() {
+    confetti({
+      particleCount: 6,
+      angle: 60,
+      spread: 55,
+      origin: { x: 0 },
+      colors,
+    });
+    confetti({
+      particleCount: 6,
+      angle: 120,
+      spread: 55,
+      origin: { x: 1 },
+      colors,
+    });
+    if (Date.now() < end) requestAnimationFrame(frame);
+  })();
+}
+
+// ── Main page ─────────────────────────────────────────────────────────────────
+type PageState = "playlist" | "watching" | "celebrate";
+
+export default function VideoModeling() {
+  const { isAuthenticated } = useAuth();
+  const [pageState, setPageState] = useState<PageState>("playlist");
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [noteKey, setNoteKey] = useState(0);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const celebrateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const activeVideo = PLAYLIST[activeIdx]!;
+
+  // Listen for YouTube iframe API messages to detect video end
+  useEffect(() => {
+    const handleMessage = (e: MessageEvent) => {
+      try {
+        const data = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
+        // YouTube sends {event:"onStateChange", info: 0} when video ends
+        if (data?.event === "onStateChange" && data?.info === 0) {
+          handleVideoEnd();
+        }
+      } catch {
+        // ignore non-JSON messages
+      }
+    };
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, []);
+
+  // Spawn floating notes every 3 seconds while watching
+  useEffect(() => {
+    if (pageState !== "watching") return;
+    const interval = setInterval(() => {
+      setNoteKey((k) => k + 1);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, [pageState]);
+
+  // Clean up timer on unmount
+  useEffect(() => () => { if (celebrateTimerRef.current) clearTimeout(celebrateTimerRef.current); }, []);
+
+  const handleVideoEnd = useCallback(() => {
+    setPageState("celebrate");
+    fireConfetti();
+    // Auto-advance after 4 seconds
+    celebrateTimerRef.current = setTimeout(() => {
+      setActiveIdx((i) => (i + 1) % PLAYLIST.length);
+      setPageState("playlist");
+    }, 4000);
+  }, []);
+
+  const handlePickVideo = (idx: number) => {
+    setActiveIdx(idx);
+    setPageState("watching");
+    setNoteKey((k) => k + 1);
+  };
+
+  const handleBackToPlaylist = () => {
+    if (celebrateTimerRef.current) clearTimeout(celebrateTimerRef.current);
+    setPageState("playlist");
+  };
+
+  // YouTube embed URL with autoplay + JS API enabled
+  const embedUrl = `https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?autoplay=1&enablejsapi=1&rel=0&modestbranding=1&playsinline=1`;
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 pb-20">
+      {/* Header */}
+      <div className="bg-white/80 backdrop-blur-sm border-b border-purple-100 sticky top-0 z-30">
+        <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
+          {pageState === "playlist" ? (
+            <Link href="/" className="text-purple-500 hover:text-purple-700 transition-colors text-xl">←</Link>
+          ) : (
+            <button onClick={handleBackToPlaylist} className="text-purple-500 hover:text-purple-700 transition-colors text-xl">←</button>
+          )}
+          <div className="flex-1">
+            <h1 className="text-lg font-black text-gray-800">🎬 Sing-Along Videos</h1>
+            <p className="text-xs text-gray-500">
+              {pageState === "playlist" ? "Watch and sing along!" : activeVideo.title}
+            </p>
+          </div>
+          {pageState === "watching" && (
+            <span className="text-sm font-bold text-purple-600 bg-purple-100 rounded-full px-3 py-1">
+              {activeIdx + 1}/{PLAYLIST.length}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div className="max-w-lg mx-auto px-4 pt-5 space-y-4">
+
+        {/* Guest banner */}
+        {!isAuthenticated && (
+          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-center gap-3">
+            <span className="text-xl">🌟</span>
+            <p className="flex-1 text-xs font-black text-amber-800">Sign in to save your progress and earn stars!</p>
+            <a href={getLoginUrl()} className="shrink-0 bg-amber-500 hover:bg-amber-600 text-white text-xs font-black px-3 py-1.5 rounded-xl transition-colors">
+              Sign In
+            </a>
+          </div>
+        )}
+
+        <AnimatePresence mode="wait">
+
+          {/* ── PLAYLIST ── */}
+          {pageState === "playlist" && (
+            <motion.div key="playlist" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4">
+              <p className="text-center text-gray-500 text-sm font-semibold">
+                Pick a song to watch and sing along! 🎤
+              </p>
+              {PLAYLIST.map((video, i) => (
+                <motion.button
+                  key={video.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.06 }}
+                  onClick={() => handlePickVideo(i)}
+                  className={`w-full relative overflow-hidden bg-gradient-to-r ${video.color} rounded-3xl p-5 text-left shadow-md active:scale-[0.98] transition-transform`}
+                >
+                  {/* Decorative blob */}
+                  <div className="absolute -top-6 -right-6 w-28 h-28 bg-white/10 rounded-full" />
+                  <div className="relative z-10 flex items-center gap-4">
+                    <span className="text-5xl">{video.emoji}</span>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-white font-black text-lg leading-tight">{video.title}</p>
+                      <p className="text-white/75 text-xs mt-0.5 leading-snug">{video.tip}</p>
+                    </div>
+                    <div className="shrink-0 w-12 h-12 bg-white/25 rounded-full flex items-center justify-center">
+                      <span className="text-white text-xl ml-0.5">▶</span>
+                    </div>
+                  </div>
+                </motion.button>
+              ))}
+            </motion.div>
+          )}
+
+          {/* ── WATCHING ── */}
+          {pageState === "watching" && (
+            <motion.div
+              key={`watching-${activeVideo.id}`}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              className="space-y-4"
+            >
+              {/* Video player */}
+              <div className="relative bg-black rounded-3xl overflow-hidden shadow-xl aspect-video">
+                <iframe
+                  ref={iframeRef}
+                  src={embedUrl}
+                  title={activeVideo.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="w-full h-full"
+                />
+                {/* Floating musical notes overlay */}
+                <div className="absolute inset-0 pointer-events-none overflow-hidden">
+                  {[0, 1, 2, 3].map((offset) => (
+                    <FloatingNote
+                      key={`${noteKey}-${offset}`}
+                      emoji={NOTE_EMOJIS[(noteKey + offset) % NOTE_EMOJIS.length]!}
+                      x={15 + offset * 20}
+                      delay={offset * 0.5}
+                    />
+                  ))}
+                  {/* Persistent microphone badge */}
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.5, type: "spring", stiffness: 300 }}
+                    className="absolute top-3 right-3 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1.5 flex items-center gap-1.5"
+                  >
+                    <span className="text-lg">🎤</span>
+                    <span className="text-white text-xs font-black">Sing along!</span>
+                  </motion.div>
+                </div>
+              </div>
+
+              {/* Tip card */}
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className={`bg-gradient-to-r ${activeVideo.color} rounded-2xl p-4 flex items-center gap-3 shadow-sm`}
+              >
+                <span className="text-3xl">{activeVideo.emoji}</span>
+                <p className="text-white font-black text-sm leading-snug flex-1">{activeVideo.tip}</p>
+              </motion.div>
+
+              {/* Manual "I'm done!" button */}
+              <button
+                onClick={handleVideoEnd}
+                className="w-full bg-purple-600 hover:bg-purple-700 text-white font-black py-4 rounded-2xl text-lg active:scale-95 transition-all shadow-md"
+              >
+                🎉 I sang along! I'm done!
+              </button>
+            </motion.div>
+          )}
+
+          {/* ── CELEBRATE ── */}
+          {pageState === "celebrate" && (
+            <motion.div
+              key="celebrate"
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="text-center py-10 space-y-5"
+            >
+              <motion.div
+                animate={{ rotate: [0, -10, 10, -10, 10, 0], scale: [1, 1.15, 1] }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="text-8xl"
+              >
+                🏆
+              </motion.div>
+              <div className="space-y-2">
+                <h2 className="text-3xl font-black text-gray-800">Amazing job! 🎉</h2>
+                <p className="text-gray-500 font-semibold">You sang along to</p>
+                <p className="text-2xl font-black text-purple-600">{activeVideo.emoji} {activeVideo.title}</p>
+              </div>
+
+              {/* Star burst */}
+              <div className="flex justify-center gap-2">
+                {[0, 1, 2].map((i) => (
+                  <motion.span
+                    key={i}
+                    initial={{ opacity: 0, scale: 0, rotate: -30 }}
+                    animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                    transition={{ delay: 0.3 + i * 0.15, type: "spring", stiffness: 400 }}
+                    className="text-4xl"
+                  >
+                    ⭐
+                  </motion.span>
+                ))}
+              </div>
+
+              <p className="text-sm text-gray-400">Next video starts in a moment…</p>
+
+              <div className="flex gap-3 justify-center pt-2">
+                <button
+                  onClick={() => {
+                    if (celebrateTimerRef.current) clearTimeout(celebrateTimerRef.current);
+                    handlePickVideo(activeIdx);
+                  }}
+                  className="bg-white border-2 border-purple-300 text-purple-700 font-black px-5 py-3 rounded-2xl active:scale-95 transition-transform"
+                >
+                  🔁 Watch Again
+                </button>
+                <button
+                  onClick={() => {
+                    if (celebrateTimerRef.current) clearTimeout(celebrateTimerRef.current);
+                    const next = (activeIdx + 1) % PLAYLIST.length;
+                    handlePickVideo(next);
+                  }}
+                  className="bg-purple-600 text-white font-black px-5 py-3 rounded-2xl active:scale-95 transition-transform shadow-md"
+                >
+                  Next Song →
+                </button>
+              </div>
+            </motion.div>
+          )}
+
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}

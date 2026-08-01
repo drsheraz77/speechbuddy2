@@ -1,8 +1,8 @@
 {
   "build_command": "pnpm run build",
   "capabilities": [
-    "server",
     "db",
+    "server",
     "user"
   ],
   "dev_command": "pnpm run dev",
@@ -14,10 +14,11 @@
   ],
   "git_remote": {
     "repo_url": "s3://vida-prod-gitrepo/webdev-git/112821719/MZdFn79QRTvpmHq6jUmFb6",
-    "access_key_id": "ASIAZV3A2ECZH2IMEQ6V",
-    "secret_access_key": "fX3X17kjL5aUTt8mblfuO8uqubgSWI75gCf1r0JU",
-    "session_token": "IQoJb3JpZ2luX2VjEAcaCXVzLWVhc3QtMSJHMEUCIE92fzW7S/CVBr+uWpwA9RmLMQfxUnf6UWe5/ufZE6wYAiEA8KOEehg/ia1aeCaIsajnbuKf8IGKheWi5myn98a92S8q7QMI0P//////////ARAEGgw2NjUzODYwOTg4NjYiDLqlQ99/DGAcUuDjKirBAwocgUg2rPRQsZCMfwWcTfmvFV3SNytc49kv9mW5DRYM7OvqjXxGLYqw1In494nRzyrAXtWKUGu/epYdi+27NcYkzfVzrLHaqIN5sfOeLA/QDTT9Sot8nxcHGqrq9foGb17HmwG8Ly1zELuI29BjJtHiYQzLSaqUgRji6X8y4mfTBJDmGa6mN6W8mHkKuH7P5CiSfNI4VmfYTQhL52QKWv08IA4Z8GY99Vct41KrhWRQKLN8iaybp0SjWrjk6v6a6kAEa0l0tNA9lvHVNb1ZiMkjBnjgUjvR/qSkPGTn/gC29LktPrZMmwpXJJYhQ896eje6NFqpIyNBUPEsEzdgsUwBYpzW2hz9/BmAkVB7urqtCS0jOU5GPQAgtqmif8cCpZK3NArMwkYld9R5F2pvRCDtE/S13nhBh79wsIa48oWl2C10PqbZFDKUQczZ8Zqk7J+mNB6/hEZbVpx9KT/zKvunqOAaM5A1GW0pBVuvvd21LlUZzh3or8zPzVFhkTDIvEUpH3bAzQyQZGEcbrHiA0OVIY5XTKBdFfLGVr/0AOHoxYSujk+4f30Z0fZXlUPlaRMRi7vMnCzsVJagP7j8YyMJMKuEsNAGOp0B4V9tlIdqivLCl6IXsQ7hIbmmEZWEtztdDLCpCL1If42g+bLs5NH8VqeGNfs6eDZ3iAbBHFyB98F0W+ZF3ybfmcopKnx8mHa8zgPquiv8Z2r4Qy587NWvzhHTLW5nbNJGi6VQuEqDDuVGw7YETN7j5j4hL2OK6VvFIKc+CGbSnDhwaiTaHJ+cBT6llPiGJxYTSuW/K4/FftCc+qb08w==",
-    "expiration": "2026-05-19T18:24:43.000Z"
+    "access_key_id": "ASIAZV3A2ECZOPQXSOUT",
+    "secret_access_key": "R9TmM18ZHQpwwr91B/r6s6WI2Q5YuM5sokJBkmDn",
+    "session_token": "IQoJb3JpZ2luX2VjEPv//////////wEaCXVzLWVhc3QtMSJHMEUCIQCRBlde8Xx2TH4eoH/HJ5z7CHz314klkdbQO00q0VasXAIgT9+f11pfUTlv3Znlis7pea/cczQkwtVfCHnlWHkV/GIq7QMIxP//////////ARAEGgw2NjUzODYwOTg4NjYiDJ+Sl0Y7fXx1p1g1cCrBA6QRUhxNW+DwcTBqablA51uE79AR+zuY/Bo7yfCSq1iE3+LLxBiFEaURGN6GeoOYNEw0jjtpbgAFRuAtVHX7q0ZhfbzDqdNCAZTABVcGIyxxymkCcLNlR9P8WB9pFwWhKHSZnfBcKZM5Z0um4a0RJfKPQMZmJ4uZQksFYA8U5fEyzNHKIdBTIICmeDkmhHufnF0UApYSmy7ff7N/vz5/Y1RpPNdUusvDRSW398Ewb/qLpemLRutOIoWPRCQ9HYLCfGSqWfv9vBVqIAXVJwTxPlslMNvFsyvpnC80y1hLBg6N8DjYFYghOedPG3brqZ4H9GOzFeoW3bSfD9QCK79AXRTXicW/cYcGFIVIaK57Q3cu/jMeYhf6SglsL8AErNpLQsnmrNJJnrMxT+dVFnpXO2c0DqWgbDNSxC+R7FcPSmv+op6USB5pdHxaJdImTF2YmaNjv6sARN168Po9SKysbPJpyiq3UeO8pi+nRnp3erA7nrk3YL6V44Cplck71SZDapUEG3VNRjOcG4+A0xYfmK8HfeuxxiYcN8TI+Q3whUykg3NgFn5tfy9o7deWhn7lxjKTjDloqe/FDCYxJfoUFgT6MOiVt9MGOp0Bksf/v7RhvlCWoMJEBWsyEmVdKG241P2DCrbR4nnZO2PlksungC7szTTdxZc46exijhx8pJyJDIkvtGUB0uvRfNJNqcQwk+vGRgEhlgzNVV2uhMxyWsYjikvDzqO03a2a328XaH1I29j0R58lGy4T4MDdww1EHw2BBrAUSDQVXlvGoP//hm7d/J3TkyswcW+4SfEL6ATBdjYFM3GmUg==",
+    "expiration": "2026-08-01T22:31:04.000Z",
+    "backend": "GIT_BACKEND_S3"
   },
   "name": "speechbuddy",
   "path": "/home/ubuntu/speechbuddy",
@@ -29,6 +30,7 @@
     "OAUTH_SERVER_URL": "https://api.manus.im",
     "OWNER_NAME": "Sheraz Ahmed",
     "OWNER_OPEN_ID": "67JsgLoY3VEPKW7QmPc4GN",
+    "STRIPE_SECRET_KEY": "sk_test_51RBXvkP61MRQGdMOVPEBvIs6MvsmC0fLmkCNw8wP7aGeFXHPfiBnqYEDrDpGhkr8oJHnUhOhB8k8Mwbq3qllUxx8000QMqaygJ",
     "VITE_ANALYTICS_ENDPOINT": "https://manus-analytics.com",
     "VITE_ANALYTICS_WEBSITE_ID": "2e49f98e-69d2-4784-9d12-7f705c2cf18b",
     "VITE_APP_ID": "MZdFn79QRTvpmHq6jUmFb6",
@@ -36,7 +38,8 @@
     "VITE_APP_TITLE": "SpeechBuddy – Fun Speech Therapy for Kids",
     "VITE_FRONTEND_FORGE_API_KEY": "j6uRFiu9CWTszjyU2FsP6V",
     "VITE_FRONTEND_FORGE_API_URL": "https://forge.manus.ai",
-    "VITE_OAUTH_PORTAL_URL": "https://manus.im"
+    "VITE_OAUTH_PORTAL_URL": "https://manus.im",
+    "VITE_STRIPE_PUBLISHABLE_KEY": "pk_test_51RBXvkP61MRQGdMOXMMPNLkIJIavtn7kLKnYQ8Gp5SfwXRNFNR9UlbHnbGjbQO4BlLVgahx47t7stZMhBvU4KXSe005u0QXKRK"
   },
   "template_id": "web-db-user",
   "test_command": "pnpm test"

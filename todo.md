@@ -149,3 +149,14 @@
 - [x] Exercises: Picture Naming exercise (see a picture, say the word)
 - [x] Register /exercises route in App.tsx
 - [x] Update Home page nav to link to /exercises
+
+## Video Modeling Feature
+
+- [x] Create VideoModeling page (/video-modeling) with nursery rhyme video playlist
+- [x] Full-screen child-friendly video player with large play button
+- [x] Animated overlays: floating musical notes, microphone icon during playback
+- [x] Confetti celebration screen at end of each video with "Great job!" message
+- [x] Playlist of 6 nursery rhyme YouTube embed videos (Wheels on the Bus, Twinkle Twinkle, etc.)
+- [x] Progress indicator showing which video in the playlist is active
+- [x] Register /video-modeling route in App.tsx
+- [x] Add Video Modeling nav button on Home page
