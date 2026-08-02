@@ -160,3 +160,11 @@
 - [x] Progress indicator showing which video in the playlist is active
 - [x] Register /video-modeling route in App.tsx
 - [x] Add Video Modeling nav button on Home page
+
+## More Sing-Along Songs
+
+- [x] Add Animal Sounds category (3 songs: Old MacDonald extended, Five Little Ducks, Baby Shark)
+- [x] Add Action Songs category (3 songs: Head Shoulders Knees and Toes, If You're Happy, Hokey Pokey)
+- [x] Add Counting Songs category (3 songs: Five Little Monkeys, Ten in the Bed, One Two Three Four Five)
+- [x] Add category filter tabs (All, Nursery Rhymes, Animal Sounds, Action Songs, Counting Songs)
+- [x] Show song count badge per category tab

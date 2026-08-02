@@ -16,6 +16,8 @@ import { getLoginUrl } from "@/const";
 
 // ── Playlist ──────────────────────────────────────────────────────────────────
 // Using YouTube nocookie embeds so no tracking cookies are set.
+type SongCategory = "Nursery Rhymes" | "Animal Sounds" | "Action Songs" | "Counting Songs";
+
 const PLAYLIST: {
   id: string;
   title: string;
@@ -23,7 +25,9 @@ const PLAYLIST: {
   youtubeId: string;
   color: string;
   tip: string;
+  category: SongCategory;
 }[] = [
+  // ── Nursery Rhymes ────────────────────────────────────────────────────────
   {
     id: "wheels",
     title: "Wheels on the Bus",
@@ -31,6 +35,7 @@ const PLAYLIST: {
     youtubeId: "e_04ZrNroTo",
     color: "from-yellow-400 to-orange-500",
     tip: "Move your arms like the wipers going swish-swish-swish!",
+    category: "Nursery Rhymes",
   },
   {
     id: "twinkle",
@@ -39,6 +44,7 @@ const PLAYLIST: {
     youtubeId: "yCjJyiqpAuU",
     color: "from-indigo-400 to-purple-600",
     tip: "Open and close your fingers like a twinkling star!",
+    category: "Nursery Rhymes",
   },
   {
     id: "baa",
@@ -47,6 +53,7 @@ const PLAYLIST: {
     youtubeId: "VmFNjQJEBTQ",
     color: "from-green-400 to-teal-500",
     tip: "Can you say 'baa baa' like a sheep?",
+    category: "Nursery Rhymes",
   },
   {
     id: "itsy",
@@ -55,6 +62,7 @@ const PLAYLIST: {
     youtubeId: "l4WNrvVjiTw",
     color: "from-pink-400 to-rose-500",
     tip: "Walk your fingers up your arm like a climbing spider!",
+    category: "Nursery Rhymes",
   },
   {
     id: "abc",
@@ -63,7 +71,28 @@ const PLAYLIST: {
     youtubeId: "75p-N9YKqNo",
     color: "from-blue-400 to-cyan-500",
     tip: "Point to each letter as you sing along!",
+    category: "Nursery Rhymes",
   },
+  {
+    id: "jackjill",
+    title: "Jack and Jill",
+    emoji: "⛰️",
+    youtubeId: "J4SM8RJxoRo",
+    color: "from-sky-400 to-blue-500",
+    tip: "Try to say 'Jack and Jill went up the hill' clearly!",
+    category: "Nursery Rhymes",
+  },
+  {
+    id: "humpty",
+    title: "Humpty Dumpty",
+    emoji: "🥚",
+    youtubeId: "1TXs-qHNHkI",
+    color: "from-orange-400 to-red-500",
+    tip: "Say 'Humpty Dumpty' — can you feel the 'ty' sound at the end?",
+    category: "Nursery Rhymes",
+  },
+
+  // ── Animal Sounds ─────────────────────────────────────────────────────────
   {
     id: "oldmacdonald",
     title: "Old MacDonald Had a Farm",
@@ -71,6 +100,110 @@ const PLAYLIST: {
     youtubeId: "5HbElEqm1TQ",
     color: "from-amber-400 to-yellow-600",
     tip: "Make the animal sounds as loud as you can!",
+    category: "Animal Sounds",
+  },
+  {
+    id: "fivelittleducks",
+    title: "Five Little Ducks",
+    emoji: "🦆",
+    youtubeId: "pnBMRFGMbfE",
+    color: "from-yellow-300 to-green-400",
+    tip: "Quack quack! Make a duck beak with your hand!",
+    category: "Animal Sounds",
+  },
+  {
+    id: "babyshark",
+    title: "Baby Shark",
+    emoji: "🦈",
+    youtubeId: "XqZsoesa55w",
+    color: "from-blue-400 to-indigo-600",
+    tip: "Open and close your arms like a shark's jaws — doo doo doo!",
+    category: "Animal Sounds",
+  },
+  {
+    id: "brownbear",
+    title: "Brown Bear, What Do You See?",
+    emoji: "🐻",
+    youtubeId: "WSgSHBDzMeI",
+    color: "from-amber-600 to-brown-500",
+    tip: "Say each animal name clearly as it appears!",
+    category: "Animal Sounds",
+  },
+
+  // ── Action Songs ──────────────────────────────────────────────────────────
+  {
+    id: "headshoulder",
+    title: "Head Shoulders Knees and Toes",
+    emoji: "🙆",
+    youtubeId: "ZanHgPprl-0",
+    color: "from-purple-400 to-pink-500",
+    tip: "Touch each body part as you sing — go faster each round!",
+    category: "Action Songs",
+  },
+  {
+    id: "happyclap",
+    title: "If You're Happy and You Know It",
+    emoji: "👏",
+    youtubeId: "71hqRT9U0wg",
+    color: "from-rose-400 to-orange-500",
+    tip: "Clap your hands, stomp your feet, and shout hooray!",
+    category: "Action Songs",
+  },
+  {
+    id: "hokey",
+    title: "Hokey Pokey",
+    emoji: "💃",
+    youtubeId: "iZinb6rGCvk",
+    color: "from-fuchsia-400 to-purple-600",
+    tip: "Put your right hand in and shake it all about!",
+    category: "Action Songs",
+  },
+  {
+    id: "jumpingjack",
+    title: "Jump Jump Jump",
+    emoji: "🐸",
+    youtubeId: "sCNrK-n68CM",
+    color: "from-green-400 to-emerald-600",
+    tip: "Jump along every time you hear the word 'jump'!",
+    category: "Action Songs",
+  },
+
+  // ── Counting Songs ────────────────────────────────────────────────────────
+  {
+    id: "fivemonkeys",
+    title: "Five Little Monkeys",
+    emoji: "🐒",
+    youtubeId: "aIXgSFyBHCo",
+    color: "from-orange-400 to-amber-500",
+    tip: "Hold up 5 fingers and put one down for each monkey!",
+    category: "Counting Songs",
+  },
+  {
+    id: "teninbed",
+    title: "Ten in the Bed",
+    emoji: "🛏️",
+    youtubeId: "FHnFCh-KrPo",
+    color: "from-blue-300 to-indigo-500",
+    tip: "Count backwards from 10 — hold up your fingers!",
+    category: "Counting Songs",
+  },
+  {
+    id: "onetwothree",
+    title: "One Two Three Four Five",
+    emoji: "🐟",
+    youtubeId: "TE0LGIqFyGk",
+    color: "from-cyan-400 to-teal-600",
+    tip: "Count on your fingers — once I caught a fish alive!",
+    category: "Counting Songs",
+  },
+  {
+    id: "tengreen",
+    title: "Ten Green Bottles",
+    emoji: "🍾",
+    youtubeId: "aBKDgQEkMlI",
+    color: "from-green-500 to-emerald-700",
+    tip: "Count down from 10 — how low can you go?",
+    category: "Counting Songs",
   },
 ];
 
@@ -123,6 +256,19 @@ export default function VideoModeling() {
   const [pageState, setPageState] = useState<PageState>("playlist");
   const [activeIdx, setActiveIdx] = useState(0);
   const [noteKey, setNoteKey] = useState(0);
+  const [activeCategory, setActiveCategory] = useState<"All" | SongCategory>("All");
+
+  const CATEGORIES: ("All" | SongCategory)[] = ["All", "Nursery Rhymes", "Animal Sounds", "Action Songs", "Counting Songs"];
+  const CATEGORY_EMOJIS: Record<string, string> = {
+    "All": "🎵",
+    "Nursery Rhymes": "👶",
+    "Animal Sounds": "🐾",
+    "Action Songs": "💃",
+    "Counting Songs": "🔢",
+  };
+  const filteredPlaylist = activeCategory === "All"
+    ? PLAYLIST
+    : PLAYLIST.filter((v) => v.category === activeCategory);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const celebrateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -223,32 +369,60 @@ export default function VideoModeling() {
           {/* ── PLAYLIST ── */}
           {pageState === "playlist" && (
             <motion.div key="playlist" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4">
+              {/* Category filter tabs */}
+              <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-hide">
+                {CATEGORIES.map((cat) => {
+                  const count = cat === "All" ? PLAYLIST.length : PLAYLIST.filter((v) => v.category === cat).length;
+                  return (
+                    <button
+                      key={cat}
+                      onClick={() => setActiveCategory(cat)}
+                      className={`shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-2xl text-sm font-black transition-all ${
+                        activeCategory === cat
+                          ? "bg-purple-600 text-white shadow-md scale-105"
+                          : "bg-white text-gray-600 border border-gray-200 hover:border-purple-300"
+                      }`}
+                    >
+                      <span>{CATEGORY_EMOJIS[cat]}</span>
+                      <span className="hidden sm:inline">{cat}</span>
+                      <span className="sm:hidden">{cat === "All" ? "All" : cat.split(" ").slice(0, 2).join(" ")}</span>
+                      <span className={`text-xs rounded-full px-1.5 py-0.5 ${
+                        activeCategory === cat ? "bg-white/25 text-white" : "bg-gray-100 text-gray-500"
+                      }`}>{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
               <p className="text-center text-gray-500 text-sm font-semibold">
                 Pick a song to watch and sing along! 🎤
               </p>
-              {PLAYLIST.map((video, i) => (
-                <motion.button
-                  key={video.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.06 }}
-                  onClick={() => handlePickVideo(i)}
-                  className={`w-full relative overflow-hidden bg-gradient-to-r ${video.color} rounded-3xl p-5 text-left shadow-md active:scale-[0.98] transition-transform`}
-                >
-                  {/* Decorative blob */}
-                  <div className="absolute -top-6 -right-6 w-28 h-28 bg-white/10 rounded-full" />
-                  <div className="relative z-10 flex items-center gap-4">
-                    <span className="text-5xl">{video.emoji}</span>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-white font-black text-lg leading-tight">{video.title}</p>
-                      <p className="text-white/75 text-xs mt-0.5 leading-snug">{video.tip}</p>
+              {filteredPlaylist.map((video, i) => {
+                const realIdx = PLAYLIST.indexOf(video);
+                return (
+                  <motion.button
+                    key={video.id}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.06 }}
+                    onClick={() => handlePickVideo(realIdx)}
+                    className={`w-full relative overflow-hidden bg-gradient-to-r ${video.color} rounded-3xl p-5 text-left shadow-md active:scale-[0.98] transition-transform`}
+                  >
+                    {/* Decorative blob */}
+                    <div className="absolute -top-6 -right-6 w-28 h-28 bg-white/10 rounded-full" />
+                    <div className="relative z-10 flex items-center gap-4">
+                      <span className="text-5xl">{video.emoji}</span>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-white font-black text-lg leading-tight">{video.title}</p>
+                        <p className="text-white/75 text-xs mt-0.5 leading-snug">{video.tip}</p>
+                      </div>
+                      <div className="shrink-0 w-12 h-12 bg-white/25 rounded-full flex items-center justify-center">
+                        <span className="text-white text-xl ml-0.5">▶</span>
+                      </div>
                     </div>
-                    <div className="shrink-0 w-12 h-12 bg-white/25 rounded-full flex items-center justify-center">
-                      <span className="text-white text-xl ml-0.5">▶</span>
-                    </div>
-                  </div>
-                </motion.button>
-              ))}
+                  </motion.button>
+                );
+              })}
             </motion.div>
           )}
 
