@@ -168,3 +168,11 @@
 - [x] Add Counting Songs category (3 songs: Five Little Monkeys, Ten in the Bed, One Two Three Four Five)
 - [x] Add category filter tabs (All, Nursery Rhymes, Animal Sounds, Action Songs, Counting Songs)
 - [x] Show song count badge per category tab
+
+## Sing-Along Visual Progress Indicators
+
+- [x] Animated pulsing ring around the video player during playback
+- [x] Animated singing waveform bar (5 bouncing bars) shown below the video
+- [x] Elapsed-time progress bar that fills across the bottom of the video player
+- [x] Song completion tracker: dot row showing which songs in the playlist have been watched
+- [x] Animated "Now Singing" label that bounces during playback

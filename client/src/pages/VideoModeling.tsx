@@ -248,8 +248,32 @@ function fireConfetti() {
   })();
 }
 
+// ── Animated singing waveform (5 bouncing bars) ─────────────────────────────
+function SingingWaveform() {
+  return (
+    <div className="flex items-end justify-center gap-1 h-8">
+      {[0, 1, 2, 3, 4].map((i) => (
+        <motion.div
+          key={i}
+          className="w-2 rounded-full bg-gradient-to-t from-purple-500 to-pink-400"
+          style={{ minHeight: 4 }}
+          animate={{ height: [6, 20 + i * 4, 8, 28 - i * 3, 6] }}
+          transition={{
+            duration: 0.8 + i * 0.15,
+            repeat: Infinity,
+            ease: "easeInOut",
+            delay: i * 0.12,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 // ── Main page ─────────────────────────────────────────────────────────────────
 type PageState = "playlist" | "watching" | "celebrate";
+// Typical nursery rhyme video duration used for simulated progress (seconds)
+const SIMULATED_DURATION_S = 150;
 
 export default function VideoModeling() {
   const { isAuthenticated } = useAuth();
@@ -257,6 +281,11 @@ export default function VideoModeling() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [noteKey, setNoteKey] = useState(0);
   const [activeCategory, setActiveCategory] = useState<"All" | SongCategory>("All");
+  // Elapsed seconds for simulated progress bar
+  const [elapsed, setElapsed] = useState(0);
+  // Set of PLAYLIST indices the user has watched
+  const [watchedIds, setWatchedIds] = useState<Set<number>>(new Set());
+  const elapsedTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const CATEGORIES: ("All" | SongCategory)[] = ["All", "Nursery Rhymes", "Animal Sounds", "Action Songs", "Counting Songs"];
   const CATEGORY_EMOJIS: Record<string, string> = {
@@ -300,10 +329,27 @@ export default function VideoModeling() {
     return () => clearInterval(interval);
   }, [pageState]);
 
-  // Clean up timer on unmount
-  useEffect(() => () => { if (celebrateTimerRef.current) clearTimeout(celebrateTimerRef.current); }, []);
+  // Simulated elapsed-time progress bar while watching
+  useEffect(() => {
+    if (pageState !== "watching") {
+      if (elapsedTimerRef.current) clearInterval(elapsedTimerRef.current);
+      return;
+    }
+    setElapsed(0);
+    elapsedTimerRef.current = setInterval(() => {
+      setElapsed((s) => Math.min(s + 1, SIMULATED_DURATION_S));
+    }, 1000);
+    return () => { if (elapsedTimerRef.current) clearInterval(elapsedTimerRef.current); };
+  }, [pageState, activeIdx]);
+
+  // Clean up timers on unmount
+  useEffect(() => () => {
+    if (celebrateTimerRef.current) clearTimeout(celebrateTimerRef.current);
+    if (elapsedTimerRef.current) clearInterval(elapsedTimerRef.current);
+  }, []);
 
   const handleVideoEnd = useCallback(() => {
+    setWatchedIds((prev) => new Set(Array.from(prev).concat(activeIdx)));
     setPageState("celebrate");
     fireConfetti();
     // Auto-advance after 4 seconds
@@ -311,7 +357,7 @@ export default function VideoModeling() {
       setActiveIdx((i) => (i + 1) % PLAYLIST.length);
       setPageState("playlist");
     }, 4000);
-  }, []);
+  }, [activeIdx]);
 
   const handlePickVideo = (idx: number) => {
     setActiveIdx(idx);
@@ -435,7 +481,25 @@ export default function VideoModeling() {
               exit={{ opacity: 0 }}
               className="space-y-4"
             >
-              {/* Video player */}
+              {/* ── "Now Singing" animated label ── */}
+              <motion.div
+                className="flex items-center justify-center gap-3 bg-purple-100 rounded-2xl py-2 px-4"
+                animate={{ scale: [1, 1.02, 1] }}
+                transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <SingingWaveform />
+                <span className="text-purple-700 font-black text-sm">🎤 Now Singing</span>
+                <SingingWaveform />
+              </motion.div>
+
+              {/* Video player with pulsing ring */}
+              <div className="relative">
+                {/* Pulsing ring */}
+                <motion.div
+                  className="absolute -inset-1.5 rounded-[28px] bg-gradient-to-r from-purple-400 via-pink-400 to-orange-400 opacity-70"
+                  animate={{ opacity: [0.4, 0.8, 0.4], scale: [1, 1.01, 1] }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                />
               <div className="relative bg-black rounded-3xl overflow-hidden shadow-xl aspect-video">
                 <iframe
                   ref={iframeRef}
@@ -465,6 +529,44 @@ export default function VideoModeling() {
                     <span className="text-lg">🎤</span>
                     <span className="text-white text-xs font-black">Sing along!</span>
                   </motion.div>
+                </div>
+              </div>
+              </div>{/* end pulsing-ring wrapper */}
+
+              {/* ── Simulated progress bar ── */}
+              <div className="space-y-1">
+                <div className="flex justify-between text-xs text-gray-500 px-1">
+                  <span className="font-semibold text-purple-600">
+                    {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")}
+                  </span>
+                  <span className="text-gray-400">
+                    {Math.floor(SIMULATED_DURATION_S / 60)}:{String(SIMULATED_DURATION_S % 60).padStart(2, "0")}
+                  </span>
+                </div>
+                <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
+                  <motion.div
+                    className="h-full rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400"
+                    animate={{ width: `${(elapsed / SIMULATED_DURATION_S) * 100}%` }}
+                    transition={{ duration: 0.8, ease: "linear" }}
+                  />
+                </div>
+                {/* Song completion dots — all songs */}
+                <div className="flex items-center justify-center gap-1.5 pt-1 flex-wrap">
+                  {PLAYLIST.map((v, i) => (
+                    <motion.div
+                      key={v.id}
+                      title={v.title}
+                      className={`rounded-full transition-all ${
+                        i === activeIdx
+                          ? "w-4 h-4 bg-purple-600 ring-2 ring-purple-300"
+                          : watchedIds.has(i)
+                          ? "w-3 h-3 bg-green-400"
+                          : "w-2.5 h-2.5 bg-gray-300"
+                      }`}
+                      animate={i === activeIdx ? { scale: [1, 1.3, 1] } : {}}
+                      transition={{ duration: 1, repeat: Infinity }}
+                    />
+                  ))}
                 </div>
               </div>
 
