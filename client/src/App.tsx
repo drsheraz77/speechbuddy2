@@ -14,6 +14,7 @@ import Donations from "./pages/Donations";
 import Exercises from "./pages/Exercises";
 import VideoModeling from "./pages/VideoModeling";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import DeleteAccount from "./pages/DeleteAccount";
 
 function Router() {
   return (
@@ -28,6 +29,7 @@ function Router() {
       <Route path="/exercises" component={Exercises} />
       <Route path="/video-modeling" component={VideoModeling} />
       <Route path="/privacy" component={PrivacyPolicy} />
+      <Route path="/delete-account" component={DeleteAccount} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

@@ -185,6 +185,14 @@
 - [x] Frontend: Add a public `/privacy` page with a plain-language privacy policy
 - [x] Frontend: Add persistent Privacy Policy links in the app footer and relevant payment pages
 - [x] Vitest: Verify the public privacy route is registered and renders
-- [ ] Release setup: Add a monitored privacy/support email and replace the temporary contact notice on `/privacy`
-- [ ] Google Play requirement: Implement an in-app account deletion path and public web deletion-request page
+- [x] Release setup: Add a monitored privacy/support email and replace the temporary contact notice on `/privacy`
+- [x] Google Play requirement: Implement an in-app account deletion path and public web deletion-request page
 - [ ] Android release: Build a non-WebView Android App Bundle and review child-directed SDK, billing, and parental-gating compliance
+
+### Account Deletion & Contact Details
+
+- [x] Backend: Add an authenticated account-deletion procedure that records a parent-verified deletion request and notifies the publisher for processing
+- [x] Frontend: Add a protected `/delete-account` page with an explicit typed confirmation and clear retention notice for payment records
+- [x] Frontend: Link the deletion page from Privacy Policy and Parent View
+- [x] Privacy: Configure an actual monitored privacy contact address via site configuration before public release
+- [x] Vitest: Cover successful deletion and confirmation rejection paths

@@ -4,6 +4,7 @@ import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { generateImage } from "./_core/imageGeneration";
 import { invokeLLM } from "./_core/llm";
+import { notifyOwner } from "./_core/notification";
 import { systemRouter } from "./_core/systemRouter";
 import { paymentRouter } from "./paymentRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
@@ -12,10 +13,12 @@ import { storagePut } from "./storage";
 import {
   STREAK_MILESTONES,
   checkAndAwardMilestone,
+  createAccountDeletionRequest,
   getAllChildProfiles,
   getAllRewardItems,
   getEarnedMilestones,
   getFullProfile,
+  getPendingAccountDeletionRequest,
   getOrCreateProfile,
   getVoiceHistory,
   getVoiceStats,
@@ -54,6 +57,30 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         await updateProfile(ctx.user.id, { childName: input.childName });
         return getFullProfile(ctx.user.id);
+      }),
+
+    accountDeletionStatus: protectedProcedure.query(async ({ ctx }) => {
+      return getPendingAccountDeletionRequest(ctx.user.id);
+    }),
+
+    requestAccountDeletion: protectedProcedure
+      .input(z.object({ confirmation: z.literal("DELETE") }))
+      .mutation(async ({ ctx }) => {
+        const result = await createAccountDeletionRequest(ctx.user.id);
+
+        if (result.created) {
+          const contact = ctx.user.email ?? "No email on account";
+          void notifyOwner({
+            title: "SpeechBuddy account deletion request",
+            content: `User ${ctx.user.id} (${ctx.user.name ?? "Unnamed parent"}; ${contact}) requested deletion of their SpeechBuddy account and associated child practice records. Review and process the request in accordance with the privacy policy.`,
+          }).catch((error) => console.warn("[Privacy] Failed to notify owner of deletion request:", error));
+        }
+
+        return {
+          created: result.created,
+          status: result.request.status,
+          requestedAt: result.request.requestedAt,
+        };
       }),
 
     /**

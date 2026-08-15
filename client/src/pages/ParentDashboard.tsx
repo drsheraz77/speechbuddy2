@@ -394,6 +394,12 @@ export default function ParentDashboard() {
                 Track all child profiles at a glance
               </p>
             </div>
+            <Link
+              href="/delete-account"
+              className="ml-auto rounded-xl border border-white/30 bg-white/10 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-white/20"
+            >
+              Account & Privacy
+            </Link>
           </div>
 
           {/* Summary bar */}

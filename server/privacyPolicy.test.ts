@@ -20,7 +20,8 @@ describe("PrivacyPolicy", () => {
     expect(html).toContain("Privacy Policy");
     expect(html).toContain("Voice recordings, transcription, and feedback");
     expect(html).toContain("Children’s privacy and parental involvement");
-    expect(html).toContain("Privacy contact required before public app release");
+    expect(html).toContain("Account and data deletion requests");
+    expect(html).toContain("driris@gmail.com");
   });
 
   it("registers the public privacy route", () => {
@@ -28,5 +29,13 @@ describe("PrivacyPolicy", () => {
 
     expect(appSource).toContain('path="/privacy"');
     expect(appSource).toContain("component={PrivacyPolicy}");
+  });
+
+  it("uses the configured public privacy contact address", () => {
+    const policySource = readFileSync(resolve(process.cwd(), "client/src/pages/PrivacyPolicy.tsx"), "utf8");
+
+    expect(process.env.VITE_PRIVACY_CONTACT_EMAIL).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+    expect(policySource).toContain("VITE_PRIVACY_CONTACT_EMAIL");
+    expect(policySource).toContain("mailto:${PRIVACY_CONTACT_EMAIL}");
   });
 });

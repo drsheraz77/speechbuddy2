@@ -2,6 +2,7 @@ import React, { type ReactNode } from "react";
 import { Link } from "wouter";
 
 const EFFECTIVE_DATE = "August 15, 2026";
+const PRIVACY_CONTACT_EMAIL = import.meta.env.VITE_PRIVACY_CONTACT_EMAIL as string | undefined;
 
 function PolicySection({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -102,8 +103,17 @@ export default function PrivacyPolicy() {
         <PolicySection title="6. Your choices and data-deletion requests">
           <p>A parent or guardian may stop using SpeechBuddy at any time and may request deletion of a child profile, saved exercise history, and related account data. Payment records may be retained where necessary for accounting, fraud prevention, chargebacks, or legal compliance.</p>
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-950">
-            <p className="font-black">Privacy contact required before public app release</p>
-            <p className="mt-1">The publisher must add a monitored privacy-contact email address here before submitting to Google Play. This address will be used for privacy questions and account-deletion requests.</p>
+            <p className="font-black">Account and data deletion requests</p>
+            <p className="mt-1">A parent or guardian can securely start a deletion request while signed in. For privacy questions or help with a deletion request, email{" "}
+              {PRIVACY_CONTACT_EMAIL ? (
+                <a className="font-black underline underline-offset-2" href={`mailto:${PRIVACY_CONTACT_EMAIL}`}>{PRIVACY_CONTACT_EMAIL}</a>
+              ) : (
+                <span className="font-black">the publisher’s privacy contact</span>
+              )}.
+            </p>
+            <Link href="/delete-account" className="mt-3 inline-block rounded-xl bg-amber-900 px-4 py-2 text-xs font-black text-white transition-transform active:scale-95">
+              Request account deletion
+            </Link>
           </div>
         </PolicySection>
 

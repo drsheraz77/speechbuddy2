@@ -147,3 +147,17 @@ export const subscriptions = mysqlTable("subscriptions", {
 
 export type Subscription = typeof subscriptions.$inferSelect;
 export type InsertSubscription = typeof subscriptions.$inferInsert;
+
+/**
+ * Account-deletion requests – submitted by a signed-in parent and processed
+ * by the publisher. Payment records may be retained where legally required.
+ */
+export const accountDeletionRequests = mysqlTable("account_deletion_requests", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  status: varchar("status", { length: 32 }).notNull().default("requested"),
+  requestedAt: timestamp("requestedAt").defaultNow().notNull(),
+  resolvedAt: timestamp("resolvedAt"),
+});
+
+export type AccountDeletionRequest = typeof accountDeletionRequests.$inferSelect;

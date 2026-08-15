@@ -13,7 +13,7 @@ Use **BabblyBloom** as the Google Play title. The existing name **SpeechBuddy** 
 | Category | **Education** |
 | Suggested package name | `org.speechbuddy.babblybloom` |
 | Privacy Policy URL | `https://speechbuddy.org/privacy` |
-| Support email | **Replace with a monitored publisher email before submission** |
+| Support and privacy email | **driris@gmail.com** |
 
 Google Play requires a title of 30 characters or fewer and expects titles to be accurate, unique, and appropriate for a general audience. [1]
 
@@ -53,7 +53,7 @@ Because BabblyBloom includes children in its target audience, Google Play Famili
 | Donation/subscription records | Yes, only when an adult pays | Payment processing, accounting, fraud prevention | Stripe and financial partners |
 | Advertising/device identifiers | **Verify before release** | Not needed for core child practice | Do not ship child-directed analytics that collect Advertising ID without a Families-policy review |
 
-For the security and deletion questions, the final Android release should answer **Data encrypted in transit: Yes** only after confirming HTTPS/TLS for the app, APIs, storage, analytics, and payment paths. Do **not** claim account/data deletion is available until the in-app and web deletion paths listed below are implemented. Google requires comprehensive Data safety disclosures across all distributed versions. [4]
+For the security and deletion questions, the final Android release should answer **Data encrypted in transit: Yes** only after confirming HTTPS/TLS for the app, APIs, storage, analytics, and payment paths. The website now provides a signed-in deletion-request flow at `/delete-account`; before Android submission, verify that the Android build exposes the same flow and that deletion requests are processed within the publisher’s stated timeframe. Google requires comprehensive Data safety disclosures across all distributed versions. [4]
 
 ## Payment answer
 
@@ -64,8 +64,8 @@ The existing website includes Stripe donations and subscription options. In an A
 | Priority | Action |
 |---|---|
 | Critical | Build and test a real Android App Bundle. The current project is a web application; a child-focused Play app must not be merely a website WebView. [2] |
-| Critical | Add a monitored privacy/support email to the `/privacy` page and store listing. |
-| Critical | Add an in-app account-deletion control and a public web page for deletion requests. Google requires both for apps that support account creation. [6] |
+| Complete on web | The privacy page displays **driris@gmail.com** for privacy and deletion-request help. Use the same address in the Play listing only if it is actively monitored. |
+| Complete on web | A signed-in deletion-request flow is available at `/delete-account`. Surface the same path from the Android build and establish an operating process to action requests. Google requires both an in-app and web route for apps that support account creation. [6] |
 | Critical | Conduct a vendor review for authentication, AI transcription/feedback, analytics, storage, YouTube, and Stripe to confirm child-directed suitability and truthful Data safety responses. |
 | Critical | Remove or parental-gate payments in child flows, and use Google Play Billing for digital subscriptions. |
 | High | Reconfigure or remove analytics in the Android child-directed release if it would collect Advertising ID or other prohibited identifiers. [7] |

@@ -7,17 +7,19 @@
   ],
   "dev_command": "pnpm run dev",
   "env_vars": {
-    "DATABASE_URL": "mysql://35cyTF7og7oU9rN.19e438b0b6bb:AK7vhzXM50t6nsfu7J0N@gateway02.us-east-1.prod.aws.tidbcloud.com:4000/MZdFn79QRTvpmHq6jUmFb6?ssl={\"rejectUnauthorized\":true}"
+    "DATABASE_URL": "mysql://35cyTF7og7oU9rN.19e438b0b6bb:AK7vhzXM50t6nsfu7J0N@gateway02.us-east-1.prod.aws.tidbcloud.com:4000/MZdFn79QRTvpmHq6jUmFb6?ssl={\"rejectUnauthorized\":true}",
+    "DRIZZLE_DATABASE_URL": "mysql://35cyTF7og7oU9rN.19e438b0b6bb:AK7vhzXM50t6nsfu7J0N@gateway02.us-east-1.prod.aws.tidbcloud.com:4000/MZdFn79QRTvpmHq6jUmFb6?ssl={\"rejectUnauthorized\":true}",
+    "MANUS_WEBDEV_PROJECT_ID": "MZdFn79QRTvpmHq6jUmFb6"
   },
   "experiments": [
     "no_db_push"
   ],
   "git_remote": {
     "repo_url": "s3://vida-prod-gitrepo/webdev-git/112821719/MZdFn79QRTvpmHq6jUmFb6",
-    "access_key_id": "ASIAZV3A2ECZOPQXSOUT",
-    "secret_access_key": "R9TmM18ZHQpwwr91B/r6s6WI2Q5YuM5sokJBkmDn",
-    "session_token": "IQoJb3JpZ2luX2VjEPv//////////wEaCXVzLWVhc3QtMSJHMEUCIQCRBlde8Xx2TH4eoH/HJ5z7CHz314klkdbQO00q0VasXAIgT9+f11pfUTlv3Znlis7pea/cczQkwtVfCHnlWHkV/GIq7QMIxP//////////ARAEGgw2NjUzODYwOTg4NjYiDJ+Sl0Y7fXx1p1g1cCrBA6QRUhxNW+DwcTBqablA51uE79AR+zuY/Bo7yfCSq1iE3+LLxBiFEaURGN6GeoOYNEw0jjtpbgAFRuAtVHX7q0ZhfbzDqdNCAZTABVcGIyxxymkCcLNlR9P8WB9pFwWhKHSZnfBcKZM5Z0um4a0RJfKPQMZmJ4uZQksFYA8U5fEyzNHKIdBTIICmeDkmhHufnF0UApYSmy7ff7N/vz5/Y1RpPNdUusvDRSW398Ewb/qLpemLRutOIoWPRCQ9HYLCfGSqWfv9vBVqIAXVJwTxPlslMNvFsyvpnC80y1hLBg6N8DjYFYghOedPG3brqZ4H9GOzFeoW3bSfD9QCK79AXRTXicW/cYcGFIVIaK57Q3cu/jMeYhf6SglsL8AErNpLQsnmrNJJnrMxT+dVFnpXO2c0DqWgbDNSxC+R7FcPSmv+op6USB5pdHxaJdImTF2YmaNjv6sARN168Po9SKysbPJpyiq3UeO8pi+nRnp3erA7nrk3YL6V44Cplck71SZDapUEG3VNRjOcG4+A0xYfmK8HfeuxxiYcN8TI+Q3whUykg3NgFn5tfy9o7deWhn7lxjKTjDloqe/FDCYxJfoUFgT6MOiVt9MGOp0Bksf/v7RhvlCWoMJEBWsyEmVdKG241P2DCrbR4nnZO2PlksungC7szTTdxZc46exijhx8pJyJDIkvtGUB0uvRfNJNqcQwk+vGRgEhlgzNVV2uhMxyWsYjikvDzqO03a2a328XaH1I29j0R58lGy4T4MDdww1EHw2BBrAUSDQVXlvGoP//hm7d/J3TkyswcW+4SfEL6ATBdjYFM3GmUg==",
-    "expiration": "2026-08-01T22:31:04.000Z",
+    "access_key_id": "ASIAZV3A2ECZP3VPRFDN",
+    "secret_access_key": "ZzeeC8KnDKPNIJosnWHThmN6Gi7jF+q3vwQee1JF",
+    "session_token": "IQoJb3JpZ2luX2VjEE4aCXVzLWVhc3QtMSJHMEUCIEmqWmcimaDLyWex5C9zKcGlbEm4zolHjq7++YrQ+tClAiEAjSUmNYYC01sk0m/mlyb9GbxCRpq6sw1DeyPF0Ig+lFsq5AMIFxAEGgw2NjUzODYwOTg4NjYiDCetpavjMDyAbBSsEirBAyFoAgNcTm0ZiF+zQln+6VNr2WISPvyyCdc0WEundPgq6rc6RSKyaLu+jvDyR1eTTL9o+J3G1YrkqHp+9gMmMZ2B1/aqcaKKMMr4Ub+mf2wvzN6BwU5QqEOdnhThtbQHHnWP2N9cXfTiHWDGxoEHNwLew6z8XPLluLSLV90RxIWQozZABFySFPkYIpho+fJzo/pbw6Gz63TDAmIlLZS5fs7A5F65On4eEm1ITHBSUpBcUHQTnPWuFHdjdis2VkOuRiVpP8KB8Kmg6Gt29KoVgdOHOUsfoGPoK9vBo+p75MZ5vP2OZWzM/mNQTK1EEgDb997QIGQ2AYQDjmQWdzg4lD0CJ87RRupgfJZHZK/Q5bbL6FMmsLNQEhEfblxMDxuzHd5HrOKwXqA+DBtE/R4Zk1GsAhykx+0QBsBHXfApZtkmaHpbXMduQWNWyqX6/hWD465tSHcD+JVAKhKcmp9xYAjCbSXxQlDrH5qazPy9G0/7x2ZoDYID0fjwWjV4Ap3by6bs6vtpJDdGYnFKesGBbFUD+hjIlfrqlR+S/Gu5RunpoDjVMUXmenYMSqAvKwLGxCxc/Bc9ThRHpx2YGzOHszOgMMPTgdQGOp0B0hMjaR8liu7kVBX6IJI9IHBg08MktzJb2eK4pPhyQ007+xmkFGaah3mtNYvStk/dAYGcxVcGckGIDtGBpQ+6YTtnkCGxSqFGzcWJnMaciXozU6e5K6YR0a+MPcuuoPhDmnNqUPwW0NF0qKkstc6RFQprIbhfOldOrFYUOxZEYNMn6dVJrDtHs7hAXGPylXk9zB3G0husdav1kpqMug==",
+    "expiration": "2026-08-16T01:29:39.000Z",
     "backend": "GIT_BACKEND_S3"
   },
   "name": "speechbuddy",
@@ -34,11 +36,12 @@
     "VITE_ANALYTICS_ENDPOINT": "https://manus-analytics.com",
     "VITE_ANALYTICS_WEBSITE_ID": "2e49f98e-69d2-4784-9d12-7f705c2cf18b",
     "VITE_APP_ID": "MZdFn79QRTvpmHq6jUmFb6",
-    "VITE_APP_LOGO": "",
+    "VITE_APP_LOGO": "https://files.manuscdn.com/user_upload_by_module/web_dev_logo/112821719/frCuRGXtAeAfcrwo.png",
     "VITE_APP_TITLE": "SpeechBuddy – Fun Speech Therapy for Kids",
     "VITE_FRONTEND_FORGE_API_KEY": "j6uRFiu9CWTszjyU2FsP6V",
     "VITE_FRONTEND_FORGE_API_URL": "https://forge.manus.ai",
     "VITE_OAUTH_PORTAL_URL": "https://manus.im",
+    "VITE_PRIVACY_CONTACT_EMAIL": "driris@gmail.com",
     "VITE_STRIPE_PUBLISHABLE_KEY": "pk_test_51RBXvkP61MRQGdMOXMMPNLkIJIavtn7kLKnYQ8Gp5SfwXRNFNR9UlbHnbGjbQO4BlLVgahx47t7stZMhBvU4KXSe005u0QXKRK"
   },
   "template_id": "web-db-user",

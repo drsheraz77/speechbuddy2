@@ -5,6 +5,7 @@ import {
   InsertUser,
   InsertVoiceExerciseAttempt,
   RewardItem,
+  accountDeletionRequests,
   childProfiles,
   rewardItems,
   streakMilestones,
@@ -68,6 +69,39 @@ export async function getUserByOpenId(openId: string) {
   if (!db) return undefined;
   const result = await db.select().from(users).where(eq(users.openId, openId)).limit(1);
   return result[0];
+}
+
+// ─── Account Deletion Requests ──────────────────────────────────────────────
+
+export async function getPendingAccountDeletionRequest(userId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const rows = await db
+    .select()
+    .from(accountDeletionRequests)
+    .where(
+      and(
+        eq(accountDeletionRequests.userId, userId),
+        eq(accountDeletionRequests.status, "requested")
+      )
+    )
+    .orderBy(desc(accountDeletionRequests.requestedAt))
+    .limit(1);
+  return rows[0];
+}
+
+export async function createAccountDeletionRequest(userId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database unavailable");
+
+  const existing = await getPendingAccountDeletionRequest(userId);
+  if (existing) return { request: existing, created: false };
+
+  await db.insert(accountDeletionRequests).values({ userId, status: "requested" });
+  const created = await getPendingAccountDeletionRequest(userId);
+  if (!created) throw new Error("Account deletion request could not be created");
+  return { request: created, created: true };
 }
 
 // ─── Child Profile ─────────────────────────────────────────────────────────────
