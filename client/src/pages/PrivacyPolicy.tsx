@@ -1,0 +1,120 @@
+import React, { type ReactNode } from "react";
+import { Link } from "wouter";
+
+const EFFECTIVE_DATE = "August 15, 2026";
+
+function PolicySection({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="space-y-3">
+      <h2 className="text-xl font-black text-gray-900">{title}</h2>
+      <div className="space-y-3 text-sm leading-6 text-gray-600">{children}</div>
+    </section>
+  );
+}
+
+export default function PrivacyPolicy() {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 pb-14">
+      <header className="sticky top-0 z-20 border-b border-purple-100 bg-white/90 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
+          <Link href="/" className="text-xl text-purple-600 transition-colors hover:text-purple-800" aria-label="Back to home">
+            ←
+          </Link>
+          <div>
+            <h1 className="text-lg font-black text-gray-900">Privacy Policy</h1>
+            <p className="text-xs font-medium text-gray-500">SpeechBuddy · Effective {EFFECTIVE_DATE}</p>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-3xl space-y-7 px-4 pt-7">
+        <div className="rounded-3xl border border-purple-100 bg-white p-6 shadow-sm">
+          <p className="text-base font-bold leading-7 text-gray-800">
+            SpeechBuddy is a practice app designed for children. We aim to collect only the information needed to provide speech-practice activities, progress tracking, and optional payments.
+          </p>
+          <p className="mt-3 text-sm leading-6 text-gray-600">
+            A parent or legal guardian should review this policy and supervise a child’s use of SpeechBuddy. This page describes the current website and must be reviewed again before an Android release, especially if the Android app adds SDKs, permissions, advertising, or new features.
+          </p>
+        </div>
+
+        <PolicySection title="1. Information we collect">
+          <div className="overflow-x-auto rounded-2xl border border-purple-100">
+            <table className="w-full min-w-[620px] text-left text-sm">
+              <thead className="bg-purple-50 text-xs font-black uppercase tracking-wide text-purple-800">
+                <tr>
+                  <th className="px-4 py-3">Information</th>
+                  <th className="px-4 py-3">Why we use it</th>
+                  <th className="px-4 py-3">When collected</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-purple-100 bg-white">
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-800">Parent account details</td>
+                  <td className="px-4 py-3">To sign in and provide the account.</td>
+                  <td className="px-4 py-3">When a parent creates or uses an account.</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-800">Child profile and practice progress</td>
+                  <td className="px-4 py-3">To show names, stars, streaks, rewards, badges, and completed activities.</td>
+                  <td className="px-4 py-3">When a parent saves a child profile or the child completes an activity while signed in.</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-800">Voice recordings, transcription, and feedback</td>
+                  <td className="px-4 py-3">To transcribe a practice word and generate pronunciation feedback.</td>
+                  <td className="px-4 py-3">Only after someone records and submits a voice exercise.</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-800">Donation and subscription records</td>
+                  <td className="px-4 py-3">To process payments, maintain donation history, and manage subscription status.</td>
+                  <td className="px-4 py-3">Only if an adult chooses to donate or subscribe.</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-800">Usage and device information</td>
+                  <td className="px-4 py-3">To understand site usage, improve the service, and keep it reliable.</td>
+                  <td className="px-4 py-3">When the website is used, through analytics services.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </PolicySection>
+
+        <PolicySection title="2. How we use information">
+          <p>We use information to run speech-practice activities, generate feedback, maintain account progress, prevent misuse, provide customer support, process optional payments, and understand how people use the service. We do not use children’s voice recordings or child profile information for behavioural advertising.</p>
+          <p>Guest users can try selected activities without creating an account. Guest voice attempts may still be processed to return requested transcription and feedback, but the app does not save stars, streaks, or an activity record to a guest profile.</p>
+        </PolicySection>
+
+        <PolicySection title="3. Service providers and sharing">
+          <p>We use service providers that process information for us to deliver SpeechBuddy. These currently include account and cloud infrastructure providers, secure file storage, AI transcription and feedback services, website analytics providers, and Stripe for payment processing. We share only information needed for each provider to perform its service.</p>
+          <p>Stripe processes payment details directly. We do not store full payment-card numbers. We may store limited payment records such as a Stripe payment identifier, donation amount, currency, payment status information, and an email address supplied through checkout.</p>
+          <p>Our Sing-Along Videos feature embeds YouTube content. When a video is played, YouTube may process technical and playback information under its own policies. We use the privacy-enhanced YouTube embed domain where available.</p>
+          <p>We do not sell children’s personal information. We do not provide a child social network, public chat, or child-to-child sharing feature.</p>
+        </PolicySection>
+
+        <PolicySection title="4. Children’s privacy and parental involvement">
+          <p>SpeechBuddy is designed for child-focused speech practice. A parent or guardian should create and manage the account, supervise voice-recording activities, and decide whether to submit a recording for feedback. Parents or guardians may request access to, correction of, or deletion of a child’s account information and saved voice-practice records.</p>
+          <p>Before an Android release directed to children, the publisher must verify that all Android SDKs, analytics settings, microphone handling, payment flows, and AI providers meet the applicable Google Play Families requirements and children’s privacy laws.</p>
+        </PolicySection>
+
+        <PolicySection title="5. Retention and security">
+          <p>We retain account, profile, progress, and payment records for as long as reasonably needed to provide SpeechBuddy, meet legal obligations, resolve disputes, and enforce agreements. We use technical and organizational measures intended to protect information in transit and at rest; however, no service can guarantee absolute security.</p>
+        </PolicySection>
+
+        <PolicySection title="6. Your choices and data-deletion requests">
+          <p>A parent or guardian may stop using SpeechBuddy at any time and may request deletion of a child profile, saved exercise history, and related account data. Payment records may be retained where necessary for accounting, fraud prevention, chargebacks, or legal compliance.</p>
+          <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-950">
+            <p className="font-black">Privacy contact required before public app release</p>
+            <p className="mt-1">The publisher must add a monitored privacy-contact email address here before submitting to Google Play. This address will be used for privacy questions and account-deletion requests.</p>
+          </div>
+        </PolicySection>
+
+        <PolicySection title="7. Changes to this policy">
+          <p>We may update this policy when our practices or the service change. We will post the updated version on this page and revise the effective date.</p>
+        </PolicySection>
+
+        <footer className="pb-3 pt-2 text-center text-xs text-gray-500">
+          <Link href="/" className="font-bold text-purple-600 hover:text-purple-800">Return to SpeechBuddy</Link>
+        </footer>
+      </main>
+    </div>
+  );
+}

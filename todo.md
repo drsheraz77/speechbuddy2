@@ -176,3 +176,15 @@
 - [x] Elapsed-time progress bar that fills across the bottom of the video player
 - [x] Song completion tracker: dot row showing which songs in the playlist have been watched
 - [x] Animated "Now Singing" label that bounces during playback
+
+## Google Play Store & Privacy Policy Readiness
+
+- [x] Audit actual data collection, sharing, storage, and third-party services for a truthful privacy policy and Play Data safety declaration
+- [x] Recommend a differentiated Play Store app name and document availability caveats
+- [x] Draft Google Play Console listing, content-rating, target-audience, ads, and Data safety answers based on the current app
+- [x] Frontend: Add a public `/privacy` page with a plain-language privacy policy
+- [x] Frontend: Add persistent Privacy Policy links in the app footer and relevant payment pages
+- [x] Vitest: Verify the public privacy route is registered and renders
+- [ ] Release setup: Add a monitored privacy/support email and replace the temporary contact notice on `/privacy`
+- [ ] Google Play requirement: Implement an in-app account deletion path and public web deletion-request page
+- [ ] Android release: Build a non-WebView Android App Bundle and review child-directed SDK, billing, and parental-gating compliance

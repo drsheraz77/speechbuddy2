@@ -185,6 +185,12 @@ export default function Pricing() {
         >
           ← Back to home
         </button>
+        <button
+          onClick={() => setLocation("/privacy")}
+          className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+        >
+          Privacy Policy
+        </button>
       </div>
 
       <DonationModal open={donationOpen} onOpenChange={setDonationOpen} />

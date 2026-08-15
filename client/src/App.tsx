@@ -13,6 +13,7 @@ import DonationSuccess from "./pages/DonationSuccess";
 import Donations from "./pages/Donations";
 import Exercises from "./pages/Exercises";
 import VideoModeling from "./pages/VideoModeling";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 
 function Router() {
   return (
@@ -26,6 +27,7 @@ function Router() {
       <Route path="/donations" component={Donations} />
       <Route path="/exercises" component={Exercises} />
       <Route path="/video-modeling" component={VideoModeling} />
+      <Route path="/privacy" component={PrivacyPolicy} />
       <Route path="/404" component={NotFound} />
       <Route component={NotFound} />
     </Switch>

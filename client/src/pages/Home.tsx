@@ -284,8 +284,8 @@ export default function Home() {
             Support SpeechBuddy
           </button>
 
-          {/* ── Domain footer ── */}
-          <div className="pb-6 text-center">
+          {/* ── Domain and policy footer ── */}
+          <div className="flex flex-wrap justify-center gap-x-3 gap-y-1 pb-6 text-center">
             <a
               href="https://speechbuddy.org"
               target="_blank"
@@ -293,6 +293,12 @@ export default function Home() {
               className="text-purple-400 font-semibold text-xs underline underline-offset-2 hover:text-pink-400 transition-colors"
             >
               speechbuddy.org
+            </a>
+            <a
+              href="/privacy"
+              className="text-purple-400 font-semibold text-xs underline underline-offset-2 hover:text-pink-400 transition-colors"
+            >
+              Privacy Policy
             </a>
           </div>
         </div>
