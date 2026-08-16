@@ -221,3 +221,8 @@
 - [x] Generate a new publisher-controlled Android upload keystore outside the source archive and provide a protected recovery backup
 - [x] Build and verify a production-signed `.aab` for package `com.driris.babblybloom`
 - [x] Provide the signed `.aab` and direct Google Play internal-testing upload instructions
+
+## TikTok Promotional Video
+
+- [x] Create a 30-second vertical (9:16) promotional video for BabblyBloom: Speech Friend
+- [x] Add an explicit final Google Play download call to action and re-export the finished vertical video
