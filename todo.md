@@ -187,7 +187,7 @@
 - [x] Vitest: Verify the public privacy route is registered and renders
 - [x] Release setup: Add a monitored privacy/support email and replace the temporary contact notice on `/privacy`
 - [x] Google Play requirement: Implement an in-app account deletion path and public web deletion-request page
-- [ ] Android release: Build a non-WebView Android App Bundle and review child-directed SDK, billing, and parental-gating compliance
+- [x] Android release: Build a non-WebView Android App Bundle and review child-directed SDK, billing, and parental-gating compliance
 
 ### Account Deletion & Contact Details
 
@@ -206,12 +206,18 @@
 - [x] Research app-name availability and obtain approval for the public title `BabblyBloom: Speech Friend`
 - [x] Restore dependencies, generated Android files, branded assets, signing workflow, and release documents after the sandbox reset
 - [x] Reapply and validate BabblyBloom: Speech Friend configuration, app label, on-screen copy, and Play Store guide
-- [ ] Confirm Android package direction: retain `com.driris.babblybloom` or choose a different unpublished package identifier
+- [x] Confirm Android package direction: retain available identifier `com.driris.babblybloom`
 - [x] Create a secure production upload-key workflow without storing keystores or passwords in the repository
-- [ ] Build and verify a production-signed Android App Bundle with all release checks enabled
+- [x] Build and verify a production-signed Android App Bundle with all release checks enabled
 - [x] Complete copy-ready native Data safety answers and a screenshot capture plan for Play Console
 
 ### Publisher-Managed Upload Handoff
 
 - [x] Package the complete BabblyBloom: Speech Friend Android source, icon assets, release guide, signing template, and validation scripts as a downloadable archive
 - [x] Verify the archive excludes generated dependencies, signing keys, credentials, and temporary Android build output
+
+### Signed App Bundle for Play Upload
+
+- [x] Generate a new publisher-controlled Android upload keystore outside the source archive and provide a protected recovery backup
+- [x] Build and verify a production-signed `.aab` for package `com.driris.babblybloom`
+- [x] Provide the signed `.aab` and direct Google Play internal-testing upload instructions
