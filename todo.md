@@ -226,3 +226,8 @@
 
 - [x] Create a 30-second vertical (9:16) promotional video for BabblyBloom: Speech Friend
 - [x] Add an explicit final Google Play download call to action and re-export the finished vertical video
+
+## Google Play App Icon
+
+- [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB
+- [x] Verify the icon’s dimensions and file size before delivery
