@@ -222,7 +222,65 @@
 - [x] Build and verify a production-signed `.aab` for package `com.driris.babblybloom`
 - [x] Provide the signed `.aab` and direct Google Play internal-testing upload instructions
 
+### Google Play Test Release Verification
+
+- [ ] Verify that the BabblyBloom internal-test listing is available to an eligible tester
+- [ ] Document any remaining Play Console processing, opt-in, or tester-list requirements
+
 ## TikTok Promotional Video
 
 - [x] Create a 30-second vertical (9:16) promotional video for BabblyBloom: Speech Friend
 - [x] Add an explicit final Google Play download call to action and re-export the finished vertical video
+
+## BabblyBloom Version 1.1.0
+
+- [x] Set Android version name 1.1.0 and increment the Google Play version code for the improved native release
+- [x] Update the native release guide with the version 1.1.0 features and tablet-capture purpose
+- [x] Validate the improved songs, Word Games, bottom navigation, and responsive tablet source
+- [x] Package the version 1.1.0 Android source for publisher-controlled signing and upload
+
+## Cross-Platform Lesson Library
+
+- [x] Design six new child-friendly lessons across sounds, vocabulary, listening, rhyming, routines, and expressive language
+- [x] Website: Add a dedicated Lessons page with progress-aware lesson cards and navigable activities
+- [x] Website: Register the Lessons route and add a Home navigation entry
+- [x] Android: Add matching lesson cards and activity flows to the native BabblyBloom app
+- [x] Analytics: Track web lesson starts and completions
+- [x] Vitest: Cover lesson catalogue and completion behavior
+- [x] Package the full updated BabblyBloom Android source without credentials or build artifacts
+
+## Live Domain Rendering Repair
+
+- [x] Diagnose the reported blank speechbuddy.org page using the live domain, browser console, and production logs
+- [x] Verify that speechbuddy.org currently renders the complete guest app with no browser console error
+- [x] Record that no reproducible production rendering failure was found, so no code-level regression test or deployment fix is warranted
+
+## speechbuddy.org DNS and SSL Verification
+
+- [x] Verify public DNS resolution: speechbuddy.org resolves publicly; www.speechbuddy.org has no public DNS record
+- [x] Verify the HTTPS certificate for speechbuddy.org: valid Google Trust Services certificate through 2026-10-30
+- [ ] Optional domain setup: add and redirect www.speechbuddy.org to https://speechbuddy.org/
+
+### www Provider Discovery
+
+- [ ] Identify the current authoritative DNS provider for speechbuddy.org and confirm the account where its DNS can be edited
+- [ ] Provide registrar or DNS-provider-specific www setup steps without relying on Cloudflare access
+
+## Native Tablet Layout & Google Play Screenshots
+
+- [x] Restore the missing generated Android Gradle wrapper and complete project files for the responsive tablet release
+- [x] Implement and validate responsive native BabblyBloom layouts for 7-inch and 10-inch Android tablets
+- [ ] Produce a signed version 1.0.1 Android App Bundle containing the responsive tablet layout
+- [ ] Capture truthful tablet listing assets only from the responsive native Android build, not the website or AI-generated mockups
+- [ ] Verify real phone, 7-inch tablet, and 10-inch tablet screenshots meet the current Google Play dimensions, aspect, size, and representation requirements
+- [x] Diagnose the local Gradle daemon termination after three resource-safe signed-build attempts
+- [ ] Build the responsive version 1.0.1 release in an external or publisher-controlled Android build environment
+- [x] Package the responsive version 1.0.1 Android source and build instructions for the publisher-controlled external build
+
+## Native App Usability Improvements
+
+- [x] Make every Sing & Move activity show a clear active state, complete action, and saved-song feedback
+- [x] Correct bottom navigation placement with device safe-area padding and tablet-aware positioning
+- [x] Expand Word Games beyond three rhyme rounds with additional word-practice exercises
+- [x] Add native tests for song completion, exercise expansion, and responsive navigation structure
+- [x] Refresh the external tablet-release source archive with the usability fixes and expanded exercise content

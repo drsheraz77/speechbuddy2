@@ -257,6 +257,13 @@ export default function Home() {
               Exercises
             </a>
             <a
+              href="/lessons"
+              className="bg-gradient-to-br from-pink-400 to-rose-500 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
+            >
+              <div className="text-3xl mb-1">📘</div>
+              New Lessons
+            </a>
+            <a
               href="/parent"
               className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
             >
