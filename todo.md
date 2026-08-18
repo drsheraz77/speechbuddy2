@@ -299,6 +299,7 @@
 - [x] Android: Restore the Expo `index.ts` entry point required to bundle the native release
 - [x] Android: Package refreshed source and attempt a versioned signed `.aab` build for Google Play upload
 - [ ] Android: Build the signed version 1.2.0 App Bundle in an Android SDK-equipped external environment
+- [x] Android: Provide version 1.2.0 signing and Google Play App Bundle build instructions
 
 ## Google Play App Icon
 
