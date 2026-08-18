@@ -290,6 +290,16 @@
 - [x] Verify the available signed Android App Bundle and its Google Play version details
 - [x] Deliver the appropriate `.aab` upload file or state the steps required for a newer build
 
+## BabblyBloom Native Exercise Expansion
+
+- [x] Android: Audit the current Word Games and lesson activities to identify the existing exercise coverage
+- [x] Android: Add new child-friendly practice sets beyond rhymes and first-sound matching
+- [x] Android: Persist completion progress for the expanded exercise activities and show it in the app
+- [x] Android: Add regression checks for the expanded exercise catalogue and saved progress fields
+- [x] Android: Restore the Expo `index.ts` entry point required to bundle the native release
+- [x] Android: Package refreshed source and attempt a versioned signed `.aab` build for Google Play upload
+- [ ] Android: Build the signed version 1.2.0 App Bundle in an Android SDK-equipped external environment
+
 ## Google Play App Icon
 
 - [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB
