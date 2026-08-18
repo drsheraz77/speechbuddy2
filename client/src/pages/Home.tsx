@@ -5,8 +5,10 @@ import { getLoginUrl } from "@/const";
 import { trackExerciseComplete, trackMilestoneReached } from "@/lib/analytics";
 import { trpc } from "@/lib/trpc";
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DonationModal } from "@/components/DonationModal";
+
+const HOME_DOCUMENT_TITLE = "SpeechBuddy | Fun Speech Therapy Games and Lessons for Kids";
 
 export default function Home() {
   const { isAuthenticated, loading } = useAuth();
@@ -49,6 +51,10 @@ export default function Home() {
   const displayFreezeActive = isAuthenticated ? (profile?.streakFreezeActive ?? false) : false;
   const displayName = isAuthenticated ? (profile?.childName ?? "My Child") : "Guest";
 
+  useEffect(() => {
+    document.title = HOME_DOCUMENT_TITLE;
+  }, []);
+
   const handleGuestExercise = (stars: number) => {
     setGuestSaving(true);
     setTimeout(() => {
@@ -89,11 +95,16 @@ export default function Home() {
                 <h1 className="text-white text-2xl font-black">
                   {displayName} 👋
                 </h1>
+                <h2 className="mt-1 text-sm font-bold text-purple-100">
+                  Fun speech therapy games and lessons for kids
+                </h2>
               </div>
               <motion.div
                 animate={{ rotate: [0, -10, 10, 0] }}
                 transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
                 className="text-5xl"
+                role="img"
+                aria-label="SpeechBuddy's friendly owl mascot"
               >
                 🦉
               </motion.div>

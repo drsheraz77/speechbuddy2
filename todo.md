@@ -303,6 +303,13 @@
 - [x] Android: Restore the Expo configuration-plugin dependency needed by the native Android release bundle
 - [x] Android: Provide version 1.2.0 signing and Google Play App Bundle build instructions
 
+## Homepage SEO and Accessibility Remediation
+
+- [x] Add 3–8 focused homepage meta keywords and a 50–160 character meta description
+- [x] Set a 30–60 character homepage document title and add an H2 of 80 characters or fewer
+- [x] Add meaningful alternative text to every homepage image
+- [x] Add regression coverage for the homepage SEO character limits and image alternative text
+
 ## Google Play App Icon
 
 - [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB
