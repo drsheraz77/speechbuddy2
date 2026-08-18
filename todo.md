@@ -285,6 +285,11 @@
 - [x] Add native tests for song completion, exercise expansion, and responsive navigation structure
 - [x] Refresh the external tablet-release source archive with the usability fixes and expanded exercise content
 
+## Google Play App Bundle Delivery
+
+- [x] Verify the available signed Android App Bundle and its Google Play version details
+- [x] Deliver the appropriate `.aab` upload file or state the steps required for a newer build
+
 ## Google Play App Icon
 
 - [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB
