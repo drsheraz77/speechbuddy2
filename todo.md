@@ -284,3 +284,13 @@
 - [x] Expand Word Games beyond three rhyme rounds with additional word-practice exercises
 - [x] Add native tests for song completion, exercise expansion, and responsive navigation structure
 - [x] Refresh the external tablet-release source archive with the usability fixes and expanded exercise content
+
+## Google Play App Icon
+
+- [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB
+- [x] Verify the icon’s dimensions and file size before delivery
+
+## Google Play Feature Graphic
+
+- [x] Create a BabblyBloom: Speech Friend feature graphic as a 1024 × 500 PNG or JPEG under 15 MB
+- [x] Verify the feature graphic’s dimensions and file size before delivery
