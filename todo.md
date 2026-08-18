@@ -310,6 +310,28 @@
 - [x] Add meaningful alternative text to every homepage image
 - [x] Add regression coverage for the homepage SEO character limits and image alternative text
 
+## Live Domain Blank Page Investigation
+
+- [x] Inspect production responses, browser rendering, and logs for speechbuddy.org
+- [ ] Correct any reproducible live-domain rendering or asset-loading fault
+- [ ] Confirm speechbuddy.org renders the homepage successfully after remediation
+- [ ] Provide verified manual Spaceship DNS correction steps after account-control failure
+
+## Google Play Console Language Validation
+
+- [ ] Identify the affected listing language and the exact Google Play Console error
+- [ ] Prepare the corrected language-specific listing content or required setting change
+
+## BabblyBloom New Exercise Release
+
+- [x] Review the current v1.2.0 Android exercise catalogue and Google Play version configuration
+- [x] Add further child-friendly Android exercises with saved local progress
+- [x] Increment the Android release version and validate the new exercise catalogue
+- [x] Restore the child-safe Expo Android configuration plugin required for release builds
+- [x] Restore the Android TypeScript configuration required for release validation
+- [x] Build or package the new Google Play release artifact without credentials
+- [ ] Build the signed v1.3.0 App Bundle using the existing private Google Play upload key in an Android SDK-equipped environment
+
 ## Google Play App Icon
 
 - [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB
