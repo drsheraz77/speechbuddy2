@@ -414,6 +414,13 @@
 - [x] Add an accessible pronunciation button beside each target word without network audio upload
 - [x] Add unsupported-browser handling and regression coverage for the local pronunciation control
 
+## Local Pronunciation Recording Comparison
+
+- [x] Audit the current practice recorder and model-pronunciation integration points
+- [x] Add a clear microphone control and local self-recording flow next to the model pronunciation control
+- [x] Add a parent comparison view with separate model and child playback, preserving local-only retention
+- [x] Add regression coverage for recording comparison controls and privacy safeguards
+
 ## Google Play App Icon
 
 - [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB

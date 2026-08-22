@@ -17,6 +17,17 @@ describe("local pronunciation control", () => {
   it("provides an accessible fallback and appears beside the target practice word", () => {
     expect(componentSource).toContain("Audio pronunciation is unavailable in this browser");
     expect(componentSource).toContain("aria-label={`Hear the pronunciation of ${word}`}");
-    expect(practiceSource).toContain("<PronunciationButton word={card.word} />");
+    expect(practiceSource).toContain("<PronunciationButton word={card.word}");
+  });
+
+  it("keeps microphone recording and playback comparison local and parent-marked", () => {
+    expect(practiceSource).toContain("2. Record my try");
+    expect(practiceSource).toContain('id="record-my-try"');
+    expect(practiceSource).toContain("Compare together");
+    expect(practiceSource).toContain("Model pronunciation");
+    expect(practiceSource).toContain("My recording");
+    expect(practiceSource).toContain("SpeechBuddy does not score the child");
+    expect(practiceSource).toContain('saveOutcome("correct")');
+    expect(practiceSource).not.toContain("submitAttempt");
   });
 });
