@@ -3,7 +3,7 @@ import { getMilestoneBadgeEmoji, getMilestoneBadgeName } from "@/components/Stre
 import { trackRewardPurchase } from "@/lib/analytics";
 import { trpc } from "@/lib/trpc";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   LineChart,
   Line,
@@ -21,6 +21,59 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 // ─── Milestone badge definitions ──────────────────────────────────────────────
 
 const STREAK_MILESTONES = [3, 7, 14, 30, 60, 100] as const;
+const EXERCISE_PROGRESS_KEYS = ["rhyming", "sentences", "twisters", "pictures"] as const;
+const GUEST_EXERCISE_PROGRESS_KEY = "speechbuddy_guest_exercise_completions";
+const EXERCISE_PROGRESS_CARDS = [
+  { key: "rhyming", emoji: "🎵", label: "Rhyming Pairs" },
+  { key: "sentences", emoji: "💬", label: "Sentence Repetition" },
+  { key: "twisters", emoji: "🌀", label: "Tongue Twisters" },
+  { key: "pictures", emoji: "🖼️", label: "Picture Naming" },
+] as const;
+
+function ExerciseCompletionCard() {
+  const { isAuthenticated } = useAuth();
+  const progressQuery = trpc.exerciseProgress.get.useQuery(undefined, { enabled: isAuthenticated });
+  const [guestCompletedKeys, setGuestCompletedKeys] = useState<string[]>([]);
+
+  useEffect(() => {
+    if (isAuthenticated) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(GUEST_EXERCISE_PROGRESS_KEY) ?? "[]") as string[];
+      setGuestCompletedKeys(saved);
+    } catch {
+      setGuestCompletedKeys([]);
+    }
+  }, [isAuthenticated]);
+
+  const completedKeys = isAuthenticated ? (progressQuery.data?.completedKeys ?? []) : guestCompletedKeys;
+  const completedCount = EXERCISE_PROGRESS_KEYS.filter((key) => completedKeys.includes(key)).length;
+  const percent = Math.round((completedCount / EXERCISE_PROGRESS_KEYS.length) * 100);
+
+  return (
+    <div className="bg-white rounded-3xl p-5 shadow-md border border-purple-100">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h3 className="text-lg font-black text-gray-800">🎯 Exercise Checklist</h3>
+          <p className="text-xs text-gray-500 mt-0.5">{completedCount} of {EXERCISE_PROGRESS_KEYS.length} activity types completed</p>
+        </div>
+        <span className="bg-purple-100 text-purple-700 font-black text-sm px-3 py-1.5 rounded-xl">{percent}%</span>
+      </div>
+      <div className="mt-4 h-3 rounded-full bg-purple-100 overflow-hidden">
+        <div className="h-full rounded-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-300" style={{ width: `${percent}%` }} />
+      </div>
+      <div className="grid grid-cols-2 gap-2 mt-4">
+        {EXERCISE_PROGRESS_CARDS.map((item) => {
+          const complete = completedKeys.includes(item.key);
+          return <div key={item.key} className={`rounded-2xl border px-3 py-2.5 flex items-center gap-2 ${complete ? "bg-green-50 border-green-200" : "bg-gray-50 border-gray-100"}`}>
+            <span className="text-xl">{item.emoji}</span>
+            <span className={`text-xs font-black leading-tight ${complete ? "text-green-700" : "text-gray-500"}`}>{complete ? "✓ " : ""}{item.label}</span>
+          </div>;
+        })}
+      </div>
+      <a href="/exercises" className="inline-block mt-4 text-sm font-black text-purple-600 hover:text-purple-800">Continue exercises →</a>
+    </div>
+  );
+}
 
 
 // ─── Share Achievement Modal ───────────────────────────────────────────────────
@@ -836,6 +889,8 @@ export default function Progress() {
                 <StatCard emoji="📚" value={profile?.exercisesCompleted ?? 0} label="Exercises Done" color="bg-blue-50" />
                 <StatCard emoji="🏆" value={profile?.longestStreak ?? 0} label="Best Streak" color="bg-purple-50" />
               </div>
+
+              <ExerciseCompletionCard />
 
               {/* Share button */}
               <motion.button

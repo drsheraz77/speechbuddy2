@@ -17,6 +17,7 @@ import {
   getAllChildProfiles,
   getAllRewardItems,
   getEarnedMilestones,
+  getExerciseCompletionKeys,
   getFullProfile,
   getPendingAccountDeletionRequest,
   getOrCreateProfile,
@@ -25,6 +26,7 @@ import {
   getWeeklyActivity,
   purchaseRewardItem,
   purchaseStreakFreeze,
+  recordExerciseCompletion,
   saveVoiceAttempt,
   updateProfile,
 } from "./db";
@@ -141,6 +143,26 @@ export const appRouter = router({
 
         const updatedProfile = await getFullProfile(ctx.user.id);
         return { profile: updatedProfile, newMilestone };
+      }),
+  }),
+
+  // ─── Exercise Completion Progress ───────────────────────────────────────────
+  exerciseProgress: router({
+    get: protectedProcedure.query(async ({ ctx }) => {
+      const completedKeys = await getExerciseCompletionKeys(ctx.user.id);
+      return { completedKeys };
+    }),
+
+    complete: protectedProcedure
+      .input(
+        z.object({
+          exerciseKey: z.enum(["rhyming", "sentences", "twisters", "pictures"]),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        const result = await recordExerciseCompletion(ctx.user.id, input.exerciseKey);
+        const completedKeys = await getExerciseCompletionKeys(ctx.user.id);
+        return { ...result, completedKeys };
       }),
   }),
 

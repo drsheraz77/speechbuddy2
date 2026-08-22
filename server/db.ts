@@ -7,6 +7,7 @@ import {
   RewardItem,
   accountDeletionRequests,
   childProfiles,
+  exerciseCompletions,
   rewardItems,
   streakMilestones,
   userRewardPurchases,
@@ -134,6 +135,42 @@ export async function updateProfile(
   const db = await getDb();
   if (!db) throw new Error("Database unavailable");
   await db.update(childProfiles).set(data).where(eq(childProfiles.userId, userId));
+}
+
+// ─── Exercise Completion Progress ─────────────────────────────────────────────
+
+export async function getExerciseCompletionKeys(userId: number): Promise<string[]> {
+  const db = await getDb();
+  if (!db) return [];
+  const rows = await db
+    .select({ exerciseKey: exerciseCompletions.exerciseKey })
+    .from(exerciseCompletions)
+    .where(eq(exerciseCompletions.userId, userId));
+  return rows.map((row) => row.exerciseKey);
+}
+
+/**
+ * Adds a section completion only once. Replaying an exercise keeps the original
+ * completion date and avoids duplicate progress rows.
+ */
+export async function recordExerciseCompletion(userId: number, exerciseKey: string) {
+  const db = await getDb();
+  if (!db) throw new Error("Database unavailable");
+
+  const existing = await db
+    .select({ id: exerciseCompletions.id })
+    .from(exerciseCompletions)
+    .where(
+      and(
+        eq(exerciseCompletions.userId, userId),
+        eq(exerciseCompletions.exerciseKey, exerciseKey)
+      )
+    )
+    .limit(1);
+
+  if (existing[0]) return { created: false };
+  await db.insert(exerciseCompletions).values({ userId, exerciseKey });
+  return { created: true };
 }
 
 // ─── Streak Milestones ─────────────────────────────────────────────────────────

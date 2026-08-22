@@ -340,6 +340,14 @@
 - [x] Add web and Android regression coverage for the expanded exercise catalogues
 - [x] Package the refreshed Android source without credentials or build artifacts
 
+## Cross-Platform Exercise Progress Tracking
+
+- [x] Audit web identity and Android local storage for a safe completion-tracking model
+- [x] Web: Add durable completion records, typed procedures, and per-section progress display
+- [x] Android: Save completed Word Game activities and show a matching local progress summary
+- [x] Add regression coverage for saved completions and cross-platform progress calculations
+- [x] Package refreshed Android source without credentials or build artifacts
+
 ## Google Play App Icon
 
 - [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB

@@ -5,6 +5,7 @@ import {
   mysqlTable,
   text,
   timestamp,
+  uniqueIndex,
   varchar,
 } from "drizzle-orm/mysql-core";
 
@@ -112,6 +113,26 @@ export const voiceExerciseAttempts = mysqlTable("voice_exercise_attempts", {
 
 export type VoiceExerciseAttempt = typeof voiceExerciseAttempts.$inferSelect;
 export type InsertVoiceExerciseAttempt = typeof voiceExerciseAttempts.$inferInsert;
+
+/**
+ * Exercise completion records – one durable completion marker per authenticated
+ * user and web exercise section. These markers power the exercise checklist on
+ * the Progress page without awarding duplicate stars for replaying an activity.
+ */
+export const exerciseCompletions = mysqlTable(
+  "exercise_completions",
+  {
+    id: int("id").autoincrement().primaryKey(),
+    userId: int("userId").notNull(),
+    exerciseKey: varchar("exerciseKey", { length: 32 }).notNull(),
+    completedAt: timestamp("completedAt").defaultNow().notNull(),
+  },
+  (table) => [
+    uniqueIndex("exercise_completion_user_key_unique").on(table.userId, table.exerciseKey),
+  ]
+);
+
+export type ExerciseCompletion = typeof exerciseCompletions.$inferSelect;
 
 /**
  * Donations – one row per completed Stripe Checkout donation session.

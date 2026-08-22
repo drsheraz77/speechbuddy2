@@ -5,12 +5,18 @@
  */
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
+import { trackEvent } from "@/lib/analytics";
+import { trpc } from "@/lib/trpc";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "wouter";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type ExerciseType = "hub" | "rhyming" | "sentences" | "twisters" | "pictures";
+
+const EXERCISE_PROGRESS_KEYS = ["rhyming", "sentences", "twisters", "pictures"] as const;
+type ExerciseProgressKey = (typeof EXERCISE_PROGRESS_KEYS)[number];
+const GUEST_EXERCISE_PROGRESS_KEY = "speechbuddy_guest_exercise_completions";
 
 // ── Rhyming Pairs data ────────────────────────────────────────────────────────
 const RHYMING_ROUNDS: { word: string; emoji: string; choices: { word: string; emoji: string; correct: boolean }[] }[] = [
@@ -201,7 +207,7 @@ const PICTURES: { word: string; emoji: string; hint: string; category: string }[
 
 // ── Sub-exercise components ───────────────────────────────────────────────────
 
-function RhymingExercise({ onBack }: { onBack: () => void }) {
+function RhymingExercise({ onBack, onComplete }: { onBack: () => void; onComplete: () => void }) {
   const [roundIdx, setRoundIdx] = useState(0);
   const [selected, setSelected] = useState<number[]>([]);
   const [submitted, setSubmitted] = useState(false);
@@ -228,6 +234,7 @@ function RhymingExercise({ onBack }: { onBack: () => void }) {
 
   const handleNext = () => {
     if (roundIdx + 1 >= RHYMING_ROUNDS.length) {
+      onComplete();
       setFinished(true);
     } else {
       setRoundIdx((i) => i + 1);
@@ -308,7 +315,7 @@ function RhymingExercise({ onBack }: { onBack: () => void }) {
   );
 }
 
-function SentenceExercise({ onBack }: { onBack: () => void }) {
+function SentenceExercise({ onBack, onComplete }: { onBack: () => void; onComplete: () => void }) {
   const [levelFilter, setLevelFilter] = useState<"Easy" | "Medium" | "Hard">("Easy");
   const sentences = SENTENCES.filter((s) => s.level === levelFilter);
   const [idx, setIdx] = useState(0);
@@ -317,6 +324,7 @@ function SentenceExercise({ onBack }: { onBack: () => void }) {
   const current = sentences[idx % sentences.length]!;
 
   const handleNext = () => {
+    onComplete();
     setIdx((i) => (i + 1) % sentences.length);
     setRevealed(false);
   };
@@ -372,7 +380,7 @@ function SentenceExercise({ onBack }: { onBack: () => void }) {
   );
 }
 
-function TwisterExercise({ onBack }: { onBack: () => void }) {
+function TwisterExercise({ onBack, onComplete }: { onBack: () => void; onComplete: () => void }) {
   const [levelFilter, setLevelFilter] = useState<"Easy" | "Medium" | "Hard">("Easy");
   const twisters = TWISTERS.filter((t) => t.level === levelFilter);
   const [idx, setIdx] = useState(0);
@@ -413,7 +421,7 @@ function TwisterExercise({ onBack }: { onBack: () => void }) {
           </button>
         )}
       </motion.div>
-      <button onClick={() => { setIdx((i) => (i + 1) % twisters.length); setShowTip(false); }}
+      <button onClick={() => { onComplete(); setIdx((i) => (i + 1) % twisters.length); setShowTip(false); }}
         className="w-full bg-orange-500 text-white font-black py-3.5 rounded-2xl active:scale-95 transition-all">
         Next Twister →
       </button>
@@ -421,13 +429,14 @@ function TwisterExercise({ onBack }: { onBack: () => void }) {
   );
 }
 
-function PictureExercise({ onBack }: { onBack: () => void }) {
+function PictureExercise({ onBack, onComplete }: { onBack: () => void; onComplete: () => void }) {
   const [idx, setIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
 
   const current = PICTURES[idx]!;
 
   const handleNext = () => {
+    onComplete();
     setIdx((i) => (i + 1) % PICTURES.length);
     setRevealed(false);
   };
@@ -514,6 +523,44 @@ const EXERCISE_CARDS = [
 export default function Exercises() {
   const { isAuthenticated } = useAuth();
   const [activeExercise, setActiveExercise] = useState<ExerciseType>("hub");
+  const [guestCompletedKeys, setGuestCompletedKeys] = useState<ExerciseProgressKey[]>([]);
+  const progressQuery = trpc.exerciseProgress.get.useQuery(undefined, { enabled: isAuthenticated });
+  const utils = trpc.useUtils();
+  const saveCompletion = trpc.exerciseProgress.complete.useMutation({
+    onSuccess: (data) => {
+      utils.exerciseProgress.get.setData(undefined, { completedKeys: data.completedKeys });
+    },
+  });
+
+  useEffect(() => {
+    if (isAuthenticated) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(GUEST_EXERCISE_PROGRESS_KEY) ?? "[]") as string[];
+      setGuestCompletedKeys(saved.filter((key): key is ExerciseProgressKey => EXERCISE_PROGRESS_KEYS.includes(key as ExerciseProgressKey)));
+    } catch {
+      setGuestCompletedKeys([]);
+    }
+  }, [isAuthenticated]);
+
+  const completedKeys = isAuthenticated
+    ? (progressQuery.data?.completedKeys ?? [])
+    : guestCompletedKeys;
+  const completedCount = EXERCISE_PROGRESS_KEYS.filter((key) => completedKeys.includes(key)).length;
+
+  const markComplete = (exerciseKey: ExerciseProgressKey) => {
+    if (!completedKeys.includes(exerciseKey)) {
+      trackEvent("exercise_section_complete", { exercise_key: exerciseKey, saved_to_account: isAuthenticated });
+      if (isAuthenticated) {
+        saveCompletion.mutate({ exerciseKey });
+      } else {
+        setGuestCompletedKeys((current) => {
+          const next = current.includes(exerciseKey) ? current : [...current, exerciseKey];
+          localStorage.setItem(GUEST_EXERCISE_PROGRESS_KEY, JSON.stringify(next));
+          return next;
+        });
+      }
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 pb-20">
@@ -551,6 +598,18 @@ export default function Exercises() {
         <AnimatePresence mode="wait">
           {activeExercise === "hub" && (
             <motion.div key="hub" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4">
+              <div className="bg-white rounded-3xl border border-purple-100 shadow-sm p-4">
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-black text-gray-800">🌟 Your exercise journey</p>
+                    <p className="text-xs text-gray-500 mt-0.5">{completedCount} of {EXERCISE_PROGRESS_KEYS.length} activity types completed</p>
+                  </div>
+                  <span className="text-sm font-black text-purple-700 bg-purple-50 px-3 py-1.5 rounded-xl">{Math.round((completedCount / EXERCISE_PROGRESS_KEYS.length) * 100)}%</span>
+                </div>
+                <div className="mt-3 h-2.5 rounded-full bg-purple-100 overflow-hidden">
+                  <motion.div className="h-full rounded-full bg-gradient-to-r from-purple-500 to-pink-500" animate={{ width: `${(completedCount / EXERCISE_PROGRESS_KEYS.length) * 100}%` }} transition={{ duration: 0.25 }} />
+                </div>
+              </div>
               <p className="text-center text-gray-500 text-sm font-semibold">Pick an exercise to get started:</p>
               <div className="grid grid-cols-1 gap-4">
                 {EXERCISE_CARDS.map((card, i) => (
@@ -571,6 +630,7 @@ export default function Exercises() {
                           <span className="bg-white/25 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">{card.badge}</span>
                         </div>
                         <p className="text-white/80 text-sm leading-snug">{card.description}</p>
+                        {completedKeys.includes(card.id) && <p className="text-white text-xs font-black mt-1">✓ Completed</p>}
                       </div>
                       <span className="text-white/70 text-xl shrink-0">→</span>
                     </div>
@@ -594,25 +654,25 @@ export default function Exercises() {
 
           {activeExercise === "rhyming" && (
             <motion.div key="rhyming" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-              <RhymingExercise onBack={() => setActiveExercise("hub")} />
+              <RhymingExercise onBack={() => setActiveExercise("hub")} onComplete={() => markComplete("rhyming")} />
             </motion.div>
           )}
 
           {activeExercise === "sentences" && (
             <motion.div key="sentences" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-              <SentenceExercise onBack={() => setActiveExercise("hub")} />
+              <SentenceExercise onBack={() => setActiveExercise("hub")} onComplete={() => markComplete("sentences")} />
             </motion.div>
           )}
 
           {activeExercise === "twisters" && (
             <motion.div key="twisters" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-              <TwisterExercise onBack={() => setActiveExercise("hub")} />
+              <TwisterExercise onBack={() => setActiveExercise("hub")} onComplete={() => markComplete("twisters")} />
             </motion.div>
           )}
 
           {activeExercise === "pictures" && (
             <motion.div key="pictures" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
-              <PictureExercise onBack={() => setActiveExercise("hub")} />
+              <PictureExercise onBack={() => setActiveExercise("hub")} onComplete={() => markComplete("pictures")} />
             </motion.div>
           )}
         </AnimatePresence>
