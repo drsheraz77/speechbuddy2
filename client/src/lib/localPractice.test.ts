@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accuracyForAttempts, applyLevel, lastNDays, similarityCueForAttempts, targetSoundBank, wordsForTarget, type LocalPracticeAttempt } from "./localPractice";
+import { accuracyForAttempts, applyLevel, lastNDays, localPracticeBadges, localPracticeStreak, similarityCueForAttempts, targetSoundBank, wordsForTarget, type LocalPracticeAttempt } from "./localPractice";
 
 const attempt = (outcome: LocalPracticeAttempt["outcome"]): LocalPracticeAttempt => ({
   id: crypto.randomUUID(), childId: "child", sessionId: "session", createdAt: new Date().toISOString(), phoneme: "p", position: "initial", word: "pig", emoji: "🐷", level: "words", outcome, durationSeconds: 2,
@@ -30,5 +30,15 @@ describe("local parent-configured practice", () => {
     expect(similarityCueForAttempts([attempt("correct")])).toBeNull();
     expect(first).not.toHaveProperty("audioBase64");
     expect(first).not.toHaveProperty("transcription");
+  });
+
+  it("counts consecutive local practice days and unlocks only reached practice-day badges", () => {
+    const now = new Date("2026-08-22T12:00:00.000Z");
+    const datedAttempt = (createdAt: string) => ({ ...attempt("correct"), createdAt });
+    const threeDays = [datedAttempt("2026-08-22T09:00:00.000Z"), datedAttempt("2026-08-21T09:00:00.000Z"), datedAttempt("2026-08-20T09:00:00.000Z")];
+    expect(localPracticeStreak(threeDays, now)).toBe(3);
+    expect(localPracticeBadges(3)).toEqual([3]);
+    expect(localPracticeStreak([datedAttempt("2026-08-20T09:00:00.000Z")], now)).toBe(0);
+    expect(localPracticeBadges(7)).toEqual([3, 7]);
   });
 });

@@ -440,6 +440,13 @@
 - [x] Display optional similarity cues separately with non-diagnostic labels and local privacy context
 - [x] Add regression coverage for history calculations, trend rendering, and privacy boundaries
 
+## Local Daily Practice Streaks and Badges
+
+- [x] Audit local practice-date history and existing streak milestone conventions
+- [x] Add local daily streak calculation and a practice-streak summary to parent progress
+- [x] Add visual local milestone badges for practice-day streaks
+- [x] Add regression coverage for date streaks, badge thresholds, and local-only handling
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis

@@ -57,6 +57,7 @@ export type TargetSoundBankEntry = {
 
 export const TARGET_SOUNDS = ["p", "b", "t", "d", "k", "g", "f", "v", "s", "z", "sh", "ch", "j", "l", "r", "th", "w", "y", "m", "n", "ng"];
 export const targetSoundBank = targetSoundBankRaw as TargetSoundBankEntry[];
+export const LOCAL_PRACTICE_STREAK_MILESTONES = [3, 7, 14, 30, 60, 100] as const;
 
 const emptyState: LocalPracticeState = { activeChildId: null, children: [], attempts: [] };
 
@@ -117,6 +118,29 @@ export function practiceMinutesForAttempt(attempt: LocalPracticeAttempt) {
 
 export function dateKey(date: Date | string) {
   return new Date(date).toISOString().slice(0, 10);
+}
+
+function previousUtcDateKey(day: string) {
+  const date = new Date(`${day}T00:00:00.000Z`);
+  date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().slice(0, 10);
+}
+
+/** Counts consecutive local-practice days ending today, or yesterday when today's practice has not started. */
+export function localPracticeStreak(attempts: LocalPracticeAttempt[], now = new Date()) {
+  const practicedDays = new Set(attempts.map((attempt) => dateKey(attempt.createdAt)));
+  let cursor = dateKey(now);
+  if (!practicedDays.has(cursor)) cursor = previousUtcDateKey(cursor);
+  let streak = 0;
+  while (practicedDays.has(cursor)) {
+    streak += 1;
+    cursor = previousUtcDateKey(cursor);
+  }
+  return streak;
+}
+
+export function localPracticeBadges(streak: number) {
+  return LOCAL_PRACTICE_STREAK_MILESTONES.filter((milestone) => streak >= milestone);
 }
 
 export function lastNDays(days: number) {
