@@ -414,6 +414,12 @@
 - [x] Add an accessible pronunciation button beside each target word without network audio upload
 - [x] Add unsupported-browser handling and regression coverage for the local pronunciation control
 
+## Slow Model Pronunciation Playback
+
+- [x] Audit the local model-pronunciation button for safe speech-rate support
+- [x] Add an accessible slow-speed model playback control beside normal pronunciation
+- [x] Add regression coverage for slow playback and local-only behavior
+
 ## Local Pronunciation Recording Comparison
 
 - [x] Audit the current practice recorder and model-pronunciation integration points

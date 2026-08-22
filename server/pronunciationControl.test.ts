@@ -17,7 +17,14 @@ describe("local pronunciation control", () => {
   it("provides an accessible fallback and appears beside the target practice word", () => {
     expect(componentSource).toContain("Audio pronunciation is unavailable in this browser");
     expect(componentSource).toContain("aria-label={`Hear the pronunciation of ${word}`}");
-    expect(practiceSource).toContain("<PronunciationButton word={card.word}");
+    expect(practiceSource).toContain("<PronunciationButton word={card.word");
+  });
+
+  it("offers a clearly labelled reduced-speed local model playback option", () => {
+    expect(componentSource).toContain('playbackSpeed === "slow" ? 0.5 : 0.78');
+    expect(componentSource).toContain("Hear slowly");
+    expect(componentSource).toContain("Hear ${word} slowly, syllable by syllable");
+    expect(componentSource).toContain("nothing is recorded or uploaded");
   });
 
   it("keeps microphone recording and playback comparison local and parent-marked", () => {
