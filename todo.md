@@ -454,6 +454,12 @@
 - [x] Show parent-visible unlock status while leaving core word practice fully available
 - [x] Add regression coverage for vocabulary unlock thresholds and child-friendly messaging
 
+## Advanced Vocabulary Unlock Progress Bar
+
+- [x] Audit advanced vocabulary milestone data and parent setup display locations
+- [x] Add next-pack local streak progress calculation and an accessible visual progress bar
+- [x] Add regression coverage for unlock progress, milestone labels, and core-access messaging
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis

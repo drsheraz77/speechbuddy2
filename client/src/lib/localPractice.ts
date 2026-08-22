@@ -125,6 +125,20 @@ export function advancedWordsForTarget(target: TargetSelection, localStreak: num
     .filter((entry) => entry.phoneme === target.phoneme && (target.position === "all" || entry.position === target.position));
 }
 
+export function nextAdvancedVocabularyPack(localStreak: number) {
+  return ADVANCED_VOCABULARY_PACKS.find((pack) => localStreak < pack.unlockAtDays) ?? null;
+}
+
+export function advancedVocabularyUnlockProgress(localStreak: number) {
+  const nextPack = nextAdvancedVocabularyPack(localStreak);
+  if (!nextPack) return { nextPack: null, progressPercent: 100, daysRemaining: 0 };
+  return {
+    nextPack,
+    progressPercent: Math.min(100, Math.round((localStreak / nextPack.unlockAtDays) * 100)),
+    daysRemaining: Math.max(0, nextPack.unlockAtDays - localStreak),
+  };
+}
+
 export function applyLevel(word: string, level: PracticeLevel) {
   if (level === "phrases") return `I see a ${word}.`;
   if (level === "sentences") return `I can say ${word} clearly.`;

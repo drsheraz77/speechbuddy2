@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ADVANCED_VOCABULARY_PACKS, advancedWordsForTarget, type TargetSelection } from "../client/src/lib/localPractice";
+import { ADVANCED_VOCABULARY_PACKS, advancedVocabularyUnlockProgress, advancedWordsForTarget, type TargetSelection } from "../client/src/lib/localPractice";
 
 const root = resolve(import.meta.dirname, "..");
 const parentSetupSource = readFileSync(resolve(root, "client/src/pages/ParentPracticeSetup.tsx"), "utf8");
@@ -20,5 +20,13 @@ describe("optional advanced vocabulary streak unlocks", () => {
     expect(parentSetupSource).toContain("Core target words are always available");
     expect(parentSetupSource).toContain("not a requirement or a measure of speech ability");
     expect(parentSetupSource).toContain("Optional advanced vocabulary");
+  });
+
+  it("calculates distance to the next optional vocabulary pack and renders an accessible progress bar", () => {
+    expect(advancedVocabularyUnlockProgress(0)).toMatchObject({ progressPercent: 0, daysRemaining: 3, nextPack: { id: "curious-creatures" } });
+    expect(advancedVocabularyUnlockProgress(3)).toMatchObject({ progressPercent: 43, daysRemaining: 4, nextPack: { id: "brave-builders" } });
+    expect(advancedVocabularyUnlockProgress(30)).toMatchObject({ progressPercent: 100, daysRemaining: 0, nextPack: null });
+    expect(parentSetupSource).toContain("Advanced vocabulary unlock progress");
+    expect(parentSetupSource).toContain("of the way to the next optional list");
   });
 });

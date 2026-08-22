@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ADVANCED_VOCABULARY_PACKS,
   TARGET_SOUNDS,
+  advancedVocabularyUnlockProgress,
   createChildProfile,
   deleteAllLocalRecordings,
   getActiveChild,
@@ -36,6 +37,7 @@ export default function ParentPracticeSetup() {
   const targetSet = useMemo(() => new Set(targets.map((target) => target.phoneme)), [targets]);
   const editingChild = state.children.find((child) => child.id === editingId);
   const editingChildStreak = localPracticeStreak(state.attempts.filter((attempt) => attempt.childId === editingChild?.id));
+  const vocabularyUnlockProgress = advancedVocabularyUnlockProgress(editingChildStreak);
   const save = () => {
     if (!firstName.trim() || targets.length === 0) {
       setNotice("Add a first name or nickname and choose at least one target sound.");
@@ -93,6 +95,7 @@ export default function ParentPracticeSetup() {
 
       <section className="rounded-3xl border border-orange-200 bg-orange-50 p-5 shadow-sm">
         <h2 className="text-lg font-black text-orange-950">Optional advanced vocabulary</h2><p className="mt-1 text-sm leading-6 text-orange-900">Core target words are always available. These extra packs are a gentle celebration of local practice days, not a requirement or a measure of speech ability.</p>
+        <div className="mt-4 rounded-2xl border border-orange-200 bg-white p-4"><div className="flex items-start justify-between gap-3"><div><p className="text-xs font-black uppercase tracking-widest text-orange-700">Next optional pack</p><p className="mt-1 font-black text-gray-800">{vocabularyUnlockProgress.nextPack ? vocabularyUnlockProgress.nextPack.title : "All listed packs are ready"}</p></div><p className="text-right text-xs font-bold text-orange-900">{vocabularyUnlockProgress.nextPack ? `${vocabularyUnlockProgress.daysRemaining} practice day${vocabularyUnlockProgress.daysRemaining === 1 ? "" : "s"} to go` : "Keep practising at your own pace"}</p></div><div className="mt-3 h-3 overflow-hidden rounded-full bg-orange-100" role="progressbar" aria-label="Advanced vocabulary unlock progress" aria-valuenow={vocabularyUnlockProgress.progressPercent} aria-valuemin={0} aria-valuemax={100}><div className="h-full rounded-full bg-gradient-to-r from-orange-500 to-pink-500 transition-all" style={{ width: `${Math.max(4, vocabularyUnlockProgress.progressPercent)}%` }} /></div><p className="mt-2 text-xs font-semibold text-gray-600">{editingChildStreak} local practice day{editingChildStreak === 1 ? "" : "s"} · {vocabularyUnlockProgress.progressPercent}% of the way to the next optional list</p></div>
         <div className="mt-4 space-y-3">{ADVANCED_VOCABULARY_PACKS.map((pack) => { const unlocked = editingChildStreak >= pack.unlockAtDays; return <div key={pack.id} className={`rounded-2xl border p-4 ${unlocked ? "border-orange-200 bg-white" : "border-orange-100 bg-white/60"}`}><div className="flex items-start justify-between gap-3"><div><p className="font-black text-gray-800">{unlocked ? "🏅" : "🔒"} {pack.title}</p><p className="mt-1 text-sm text-gray-600">{pack.description}</p></div><span className={`rounded-full px-3 py-1 text-xs font-black ${unlocked ? "bg-green-100 text-green-800" : "bg-orange-100 text-orange-900"}`}>{unlocked ? "Ready to explore" : `${pack.unlockAtDays} days`}</span></div></div>; })}</div>
       </section>
 
