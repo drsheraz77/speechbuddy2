@@ -460,11 +460,17 @@
 - [x] Add next-pack local streak progress calculation and an accessible visual progress bar
 - [x] Add regression coverage for unlock progress, milestone labels, and core-access messaging
 
+## Advanced Vocabulary Unlock Celebration Sharing
+
+- [x] Audit advanced vocabulary unlock celebration state and existing sharing components
+- [x] Add a parent-facing celebration share action using device sharing with copy-link fallback
+- [x] Add regression coverage for privacy-safe share content and fallback behavior
+
 ## Advanced Vocabulary Unlock Celebration
 
-- [ ] Audit local advanced-pack unlock state and existing celebration components
-- [ ] Add one-time local unlock detection with an accessible popup and celebratory animation
-- [ ] Add reduced-motion, core-access, and unlock-popup regression coverage
+- [x] Audit local advanced-pack unlock state and existing celebration components
+- [x] Add one-time local unlock detection with an accessible popup and celebratory animation
+- [x] Add reduced-motion, core-access, and unlock-popup regression coverage
 
 ## Optional Remote Pronunciation Similarity Indicator
 

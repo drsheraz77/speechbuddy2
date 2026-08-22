@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { VoiceRecorder, type RecordingResult } from "@/components/VoiceRecorder";
 import { PronunciationButton } from "@/components/PronunciationButton";
 import { trpc } from "@/lib/trpc";
@@ -9,6 +10,7 @@ import {
   createChildProfile,
   getActiveChild,
   localPracticeStreak,
+  newlyUnlockedAdvancedPack,
   readLocalPracticeState,
   saveLocalPracticeState,
   saveLocalRecording,
@@ -35,8 +37,11 @@ export default function TargetPractice() {
   const [recordingSeconds, setRecordingSeconds] = useState(0);
   const [recordingPayload, setRecordingPayload] = useState<RecordingResult | null>(null);
   const [sessionStartedAt, setSessionStartedAt] = useState<number | null>(null);
+  const [unlockCelebration, setUnlockCelebration] = useState<{ id: string; title: string; unlockAtDays: number } | null>(null);
+  const [shareStatus, setShareStatus] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const remoteComparison = trpc.voice.comparePronunciation.useMutation();
+  const reduceMotion = useReducedMotion();
 
   const cards = useMemo(() => child ? child.targets.flatMap((target) => {
     const result = wordsForTarget(target);
@@ -76,8 +81,19 @@ export default function TargetPractice() {
       durationSeconds: recordingSeconds,
       similarityCue: child.remoteSimilarityOptIn && remoteComparison.data ? remoteComparison.data.similarityPercent : undefined,
     };
-    const next = { ...localState, attempts: [...localState.attempts, attempt] };
+    const childAttempts = localState.attempts.filter((item) => item.childId === child.id);
+    const previousStreak = localPracticeStreak(childAttempts);
+    const nextStreak = localPracticeStreak([...childAttempts, attempt]);
+    const newPack = newlyUnlockedAdvancedPack(previousStreak, nextStreak, child.celebratedAdvancedPackIds);
+    const next = {
+      ...localState,
+      attempts: [...localState.attempts, attempt],
+      children: localState.children.map((profile) => profile.id === child.id && newPack
+        ? { ...profile, celebratedAdvancedPackIds: [...(profile.celebratedAdvancedPackIds ?? []), newPack.id] }
+        : profile),
+    };
     setLocalState(next); saveLocalPracticeState(next); setRecordingId(undefined); setRecordingPayload(null); setRecordingSeconds(0);
+    if (newPack) { setUnlockCelebration(newPack); setShareStatus(null); }
     if (recordingUrl) URL.revokeObjectURL(recordingUrl); setRecordingUrl(null);
     if (sessionStartedAt && child && Date.now() - sessionStartedAt >= child.sessionMinutes * 60_000) setSessionState("complete");
     else { setCardIndex((index) => (index + 1) % cards.length); setSessionState("record"); }
@@ -95,7 +111,21 @@ export default function TargetPractice() {
     remoteComparison.mutate({ targetWord: card.word, audioBase64: recordingPayload.audioBase64, mimeType: recordingPayload.mimeType, parentConsent: true });
   };
 
+  const shareUnlock = async () => {
+    if (!unlockCelebration) return;
+    const url = window.location.origin;
+    const text = `A new optional vocabulary pack is ready in SpeechBuddy: ${unlockCelebration.title}! Celebrating ${unlockCelebration.unlockAtDays} local practice days. ${url}`;
+    try {
+      if (navigator.share) { await navigator.share({ title: "SpeechBuddy vocabulary unlock", text, url }); setShareStatus("Share sheet opened."); return; }
+      await navigator.clipboard.writeText(text);
+      setShareStatus("Achievement text copied. You can paste it into a social post.");
+    } catch {
+      setShareStatus("Sharing was cancelled. Nothing was posted.");
+    }
+  };
+
   return <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 pb-12">
+    <AnimatePresence>{unlockCelebration && <motion.div className="fixed inset-0 z-50 grid place-items-center bg-purple-950/40 p-4" initial={reduceMotion ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}><motion.section role="dialog" aria-modal="true" aria-labelledby="advanced-unlock-title" className="relative w-full max-w-md overflow-hidden rounded-3xl bg-white p-7 text-center shadow-2xl" initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 18 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ type: "spring", stiffness: 300, damping: 22 }}><div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 flex justify-around py-4 text-2xl">✨ 🎉 ⭐ 🏅 ✨</div><div className="pt-8"><p className="text-5xl" aria-hidden="true">🏅</p><p className="mt-4 text-xs font-black uppercase tracking-widest text-orange-600">Optional vocabulary ready</p><h2 id="advanced-unlock-title" className="mt-2 text-3xl font-black text-gray-800">{unlockCelebration.title}</h2><p className="mt-3 text-sm leading-6 text-gray-600">A new optional practice pack is ready after {unlockCelebration.unlockAtDays} local practice days. Core target words were available all along.</p><button onClick={shareUnlock} className="mt-5 w-full rounded-2xl bg-gradient-to-r from-orange-500 to-pink-500 px-4 py-3 font-black text-white">Share achievement</button><p className="mt-2 text-xs leading-5 text-gray-500">Shares only the pack and practice milestone—never a child’s name, recording, or score.</p>{shareStatus && <p role="status" className="mt-3 rounded-xl bg-purple-50 p-3 text-xs font-bold text-purple-800">{shareStatus}</p>}<button onClick={() => setUnlockCelebration(null)} className="mt-4 text-sm font-black text-purple-700 underline">Keep practising</button></div></motion.section></motion.div>}</AnimatePresence>
     <header className="sticky top-0 z-10 border-b border-purple-100 bg-white/85 px-4 py-3 backdrop-blur"><div className="mx-auto flex max-w-lg items-center gap-3"><Link href="/" className="text-xl text-purple-600">←</Link><div className="flex-1"><h1 className="font-black text-gray-800">🎤 Target Sound Practice</h1><p className="text-xs font-semibold text-purple-600">{child.firstName} • /{card.target.phoneme}/ • {card.position}</p></div><Link href="/parent-practice" className="text-xs font-black text-purple-700 underline">Parent settings</Link></div></header>
     <main className="mx-auto max-w-lg space-y-5 px-4 pt-5">
       <section className="rounded-3xl border border-purple-100 bg-white p-5 shadow-sm"><div className="flex items-center justify-between"><p className="text-sm font-black text-purple-700">Practice path</p><p className="text-xs font-bold text-gray-500">{sessionAttempts.length} moments</p></div><div className="mt-2 h-4 overflow-hidden rounded-full bg-purple-100" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Session progress"><div className="h-full rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 transition-all" style={{ width: `${Math.max(6, progress * 100)}%` }} /></div><p className="mt-2 text-xs text-gray-500">The path fills as you practise. There is no countdown clock.</p></section>

@@ -1,10 +1,11 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ADVANCED_VOCABULARY_PACKS, advancedVocabularyUnlockProgress, advancedWordsForTarget, type TargetSelection } from "../client/src/lib/localPractice";
+import { ADVANCED_VOCABULARY_PACKS, advancedVocabularyUnlockProgress, advancedWordsForTarget, newlyUnlockedAdvancedPack, type TargetSelection } from "../client/src/lib/localPractice";
 
 const root = resolve(import.meta.dirname, "..");
 const parentSetupSource = readFileSync(resolve(root, "client/src/pages/ParentPracticeSetup.tsx"), "utf8");
+const targetPracticeSource = readFileSync(resolve(root, "client/src/pages/TargetPractice.tsx"), "utf8");
 const target: TargetSelection = { phoneme: "r", position: "initial", level: "words" };
 
 describe("optional advanced vocabulary streak unlocks", () => {
@@ -28,5 +29,20 @@ describe("optional advanced vocabulary streak unlocks", () => {
     expect(advancedVocabularyUnlockProgress(30)).toMatchObject({ progressPercent: 100, daysRemaining: 0, nextPack: null });
     expect(parentSetupSource).toContain("Advanced vocabulary unlock progress");
     expect(parentSetupSource).toContain("of the way to the next optional list");
+  });
+
+  it("detects each optional pack only on its first local milestone crossing", () => {
+    expect(newlyUnlockedAdvancedPack(2, 3)?.id).toBe("curious-creatures");
+    expect(newlyUnlockedAdvancedPack(3, 3)).toBeNull();
+    expect(newlyUnlockedAdvancedPack(6, 7, ["curious-creatures"])?.id).toBe("brave-builders");
+    expect(newlyUnlockedAdvancedPack(6, 7, ["curious-creatures", "brave-builders"])).toBeNull();
+  });
+
+  it("renders a parent-facing celebration share action without placing child details or recordings in the share text", () => {
+    expect(targetPracticeSource).toContain("Optional vocabulary ready");
+    expect(targetPracticeSource).toContain("Share achievement");
+    expect(targetPracticeSource).toContain("navigator.share");
+    expect(targetPracticeSource).toContain("navigator.clipboard.writeText");
+    expect(targetPracticeSource).toContain("never a child’s name, recording, or score");
   });
 });

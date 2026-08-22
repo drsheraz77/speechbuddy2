@@ -22,6 +22,7 @@ export type LocalChildProfile = {
   targets: TargetSelection[];
   sessionMinutes: 5 | 10 | 15;
   remoteSimilarityOptIn: boolean;
+  celebratedAdvancedPackIds?: string[];
   createdAt: string;
 };
 
@@ -90,7 +91,7 @@ export function readLocalPracticeState(): LocalPracticeState {
   try {
     const parsed = JSON.parse(window.localStorage.getItem(LOCAL_PRACTICE_STORAGE_KEY) ?? "null");
     if (!parsed || !Array.isArray(parsed.children) || !Array.isArray(parsed.attempts)) return emptyState;
-    return { activeChildId: parsed.activeChildId ?? null, children: parsed.children.map((child: LocalChildProfile) => ({ ...child, remoteSimilarityOptIn: child.remoteSimilarityOptIn === true })), attempts: parsed.attempts };
+    return { activeChildId: parsed.activeChildId ?? null, children: parsed.children.map((child: LocalChildProfile) => ({ ...child, remoteSimilarityOptIn: child.remoteSimilarityOptIn === true, celebratedAdvancedPackIds: Array.isArray(child.celebratedAdvancedPackIds) ? child.celebratedAdvancedPackIds : [] })), attempts: parsed.attempts };
   } catch {
     return emptyState;
   }
@@ -137,6 +138,10 @@ export function advancedVocabularyUnlockProgress(localStreak: number) {
     progressPercent: Math.min(100, Math.round((localStreak / nextPack.unlockAtDays) * 100)),
     daysRemaining: Math.max(0, nextPack.unlockAtDays - localStreak),
   };
+}
+
+export function newlyUnlockedAdvancedPack(previousStreak: number, nextStreak: number, celebratedPackIds: string[] = []) {
+  return ADVANCED_VOCABULARY_PACKS.find((pack) => previousStreak < pack.unlockAtDays && nextStreak >= pack.unlockAtDays && !celebratedPackIds.includes(pack.id)) ?? null;
 }
 
 export function applyLevel(word: string, level: PracticeLevel) {
