@@ -68,6 +68,60 @@ const RHYMING_ROUNDS: { word: string; emoji: string; choices: { word: string; em
       { word: "cup", emoji: "☕", correct: false },
     ],
   },
+  {
+    word: "frog", emoji: "🐸",
+    choices: [
+      { word: "dog", emoji: "🐶", correct: true },
+      { word: "log", emoji: "🪵", correct: true },
+      { word: "bee", emoji: "🐝", correct: false },
+      { word: "sun", emoji: "☀️", correct: false },
+    ],
+  },
+  {
+    word: "boat", emoji: "⛵",
+    choices: [
+      { word: "goat", emoji: "🐐", correct: true },
+      { word: "coat", emoji: "🧥", correct: true },
+      { word: "fish", emoji: "🐟", correct: false },
+      { word: "tree", emoji: "🌳", correct: false },
+    ],
+  },
+  {
+    word: "moon", emoji: "🌙",
+    choices: [
+      { word: "spoon", emoji: "🥄", correct: true },
+      { word: "balloon", emoji: "🎈", correct: true },
+      { word: "cat", emoji: "🐱", correct: false },
+      { word: "hat", emoji: "🎩", correct: false },
+    ],
+  },
+  {
+    word: "duck", emoji: "🦆",
+    choices: [
+      { word: "truck", emoji: "🚚", correct: true },
+      { word: "luck", emoji: "🍀", correct: true },
+      { word: "star", emoji: "⭐", correct: false },
+      { word: "bee", emoji: "🐝", correct: false },
+    ],
+  },
+  {
+    word: "light", emoji: "💡",
+    choices: [
+      { word: "kite", emoji: "🪁", correct: true },
+      { word: "night", emoji: "🌃", correct: true },
+      { word: "frog", emoji: "🐸", correct: false },
+      { word: "cup", emoji: "☕", correct: false },
+    ],
+  },
+  {
+    word: "pear", emoji: "🍐",
+    choices: [
+      { word: "bear", emoji: "🐻", correct: true },
+      { word: "chair", emoji: "🪑", correct: true },
+      { word: "sun", emoji: "☀️", correct: false },
+      { word: "fish", emoji: "🐟", correct: false },
+    ],
+  },
 ];
 
 // ── Sentence Repetition data ──────────────────────────────────────────────────
@@ -87,6 +141,15 @@ const SENTENCES: { sentence: string; emoji: string; level: "Easy" | "Medium" | "
   { sentence: "The helicopter landed on the rooftop of the tall building.", emoji: "🚁", level: "Hard" },
   { sentence: "My little brother loves to eat spaghetti with meatballs.", emoji: "🍝", level: "Hard" },
   { sentence: "The thunderstorm knocked down the old oak tree in the garden.", emoji: "⛈️", level: "Hard" },
+  { sentence: "I can wash my hands before lunch.", emoji: "🧼", level: "Easy" },
+  { sentence: "Please pass the blue cup.", emoji: "🥤", level: "Easy" },
+  { sentence: "We see a bright star tonight.", emoji: "⭐", level: "Easy" },
+  { sentence: "The friendly teacher reads a story to the class.", emoji: "👩‍🏫", level: "Medium" },
+  { sentence: "My noisy train goes around the track.", emoji: "🚂", level: "Medium" },
+  { sentence: "We packed a picnic for the sunny park.", emoji: "🧺", level: "Medium" },
+  { sentence: "The curious dinosaur carefully carried a purple umbrella.", emoji: "🦕", level: "Hard" },
+  { sentence: "Our family planted strawberries beside the garden fence.", emoji: "🍓", level: "Hard" },
+  { sentence: "The cheerful firefighter drove the red engine quickly.", emoji: "🚒", level: "Hard" },
 ];
 
 // ── Tongue Twisters data ──────────────────────────────────────────────────────
@@ -100,6 +163,12 @@ const TWISTERS: { text: string; emoji: string; tip: string; level: "Easy" | "Med
   { text: "Six slippery snails slid slowly seaward.", emoji: "🐌", tip: "Slow down on every 's' sound.", level: "Hard" },
   { text: "Unique New York, unique New York, you know you need unique New York.", emoji: "🗽", tip: "The 'ny' blend is the challenge here.", level: "Hard" },
   { text: "The thirty-three thieves thought that they thrilled the throne throughout Thursday.", emoji: "👑", tip: "Practice the 'th' sound carefully.", level: "Hard" },
+  { text: "Tiny turtles take turns.", emoji: "🐢", tip: "Tap the /t/ sound at the start of each word.", level: "Easy" },
+  { text: "Busy bees buzz by blue bells.", emoji: "🐝", tip: "Keep your lips together for each /b/ sound.", level: "Easy" },
+  { text: "Silly snakes slither slowly through the sand.", emoji: "🐍", tip: "Let the /s/ sound flow slowly and smoothly.", level: "Medium" },
+  { text: "Happy hippos hop home.", emoji: "🦛", tip: "Use a soft puff of air for the /h/ sound.", level: "Medium" },
+  { text: "Brave brown bears bring bright blue berries.", emoji: "🐻", tip: "Make each /br/ blend clear before moving on.", level: "Hard" },
+  { text: "Three friendly frogs threw tiny green threads.", emoji: "🐸", tip: "Take your time with the /th/ and /fr/ sounds.", level: "Hard" },
 ];
 
 // ── Picture Naming data ───────────────────────────────────────────────────────
@@ -116,6 +185,18 @@ const PICTURES: { word: string; emoji: string; hint: string; category: string }[
   { word: "astronaut", emoji: "👨‍🚀", hint: "A person who travels to outer space", category: "People" },
   { word: "thermometer", emoji: "🌡️", hint: "A tool that measures temperature", category: "School" },
   { word: "trampoline", emoji: "🤸", hint: "A bouncy thing you jump on for fun", category: "Toys" },
+  { word: "giraffe", emoji: "🦒", hint: "A tall animal with a very long neck", category: "Animals" },
+  { word: "penguin", emoji: "🐧", hint: "A black and white bird that likes cold places", category: "Animals" },
+  { word: "broccoli", emoji: "🥦", hint: "A small green vegetable that looks like a tree", category: "Food" },
+  { word: "avocado", emoji: "🥑", hint: "A green fruit with a big round stone", category: "Food" },
+  { word: "fire engine", emoji: "🚒", hint: "A big red vehicle that helps put out fires", category: "Transport" },
+  { word: "sailboat", emoji: "⛵", hint: "A boat that uses wind in a tall sail", category: "Transport" },
+  { word: "volcano", emoji: "🌋", hint: "A mountain that can burst with hot lava", category: "Nature" },
+  { word: "snowflake", emoji: "❄️", hint: "A tiny icy shape that falls in winter", category: "Nature" },
+  { word: "refrigerator", emoji: "🧊", hint: "A cold kitchen machine that keeps food fresh", category: "Home" },
+  { word: "backpack", emoji: "🎒", hint: "A bag you carry on your back for school", category: "School" },
+  { word: "binoculars", emoji: "🔭", hint: "A tool that helps you see far away", category: "Toys" },
+  { word: "shoulder", emoji: "🧍", hint: "The body part between your neck and arm", category: "Body Parts" },
 ];
 
 // ── Sub-exercise components ───────────────────────────────────────────────────

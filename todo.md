@@ -332,6 +332,14 @@
 - [x] Build or package the new Google Play release artifact without credentials
 - [ ] Build the signed v1.3.0 App Bundle using the existing private Google Play upload key in an Android SDK-equipped environment
 
+## Cross-Platform Exercise Catalogue Expansion
+
+- [x] Audit the current web exercise sections and Android practice sets for aligned expansion opportunities
+- [x] Web: Add additional child-friendly prompts to every existing exercise section
+- [x] Android: Add matching expanded prompts to every native Word Game section and persist earned progress
+- [x] Add web and Android regression coverage for the expanded exercise catalogues
+- [x] Package the refreshed Android source without credentials or build artifacts
+
 ## Google Play App Icon
 
 - [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB

@@ -17,7 +17,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 
-// ── Word bank: 20 words per difficulty level (60 total) ──────────────────────
+// ── Word bank: 24 words per difficulty level (72 total) ──────────────────────
 type Difficulty = "Easy" | "Medium" | "Hard";
 
 const WORD_BANK: { word: string; phonemes: string; emoji: string; level: Difficulty; category: string }[] = [
@@ -42,6 +42,10 @@ const WORD_BANK: { word: string; phonemes: string; emoji: string; level: Difficu
   { word: "red",     phonemes: "r-ɛ-d",         emoji: "🟥", level: "Easy", category: "Colors" },
   { word: "blue",    phonemes: "b-l-uː",        emoji: "🟦", level: "Easy", category: "Colors" },
   { word: "hand",    phonemes: "h-æ-n-d",       emoji: "✋", level: "Easy", category: "Body Parts" },
+  { word: "nose",    phonemes: "n-oʊ-z",        emoji: "👃", level: "Easy", category: "Body Parts" },
+  { word: "shoe",    phonemes: "ʃ-uː",          emoji: "👟", level: "Easy", category: "Clothes" },
+  { word: "train",   phonemes: "t-r-eɪ-n",      emoji: "🚂", level: "Easy", category: "Transport" },
+  { word: "green",   phonemes: "g-r-iː-n",      emoji: "🟩", level: "Easy", category: "Colors" },
 
   // ─── MEDIUM — 2-syllable words, blends, digraphs ─────────────────────────────
   { word: "rabbit",  phonemes: "r-æ-b-ɪ-t",     emoji: "🐰", level: "Medium", category: "Animals" },
@@ -64,6 +68,10 @@ const WORD_BANK: { word: string; phonemes: string; emoji: string; level: Difficu
   { word: "pencil",  phonemes: "p-ɛ-n-s-ɪ-l",   emoji: "✏️", level: "Medium", category: "School" },
   { word: "doctor",  phonemes: "d-ɒ-k-t-ə-r",   emoji: "👨‍⚕️", level: "Medium", category: "People" },
   { word: "finger",  phonemes: "f-ɪ-ŋ-g-ə-r",   emoji: "☝️", level: "Medium", category: "Body Parts" },
+  { word: "zebra",   phonemes: "z-iː-b-r-ə",    emoji: "🦓", level: "Medium", category: "Animals" },
+  { word: "cookie",  phonemes: "k-ʊ-k-i",       emoji: "🍪", level: "Medium", category: "Food" },
+  { word: "window",  phonemes: "w-ɪ-n-d-oʊ",    emoji: "🪟", level: "Medium", category: "Home" },
+  { word: "teacher", phonemes: "t-iː-tʃ-ə-r",   emoji: "👩‍🏫", level: "Medium", category: "People" },
 
   // ─── HARD — 3+ syllable words, consonant clusters, tricky blends ─────────────
   { word: "butterfly",    phonemes: "b-ʌ-t-ə-r-f-l-aɪ",          emoji: "🦋", level: "Hard", category: "Animals" },
@@ -86,6 +94,10 @@ const WORD_BANK: { word: string; phonemes: string; emoji: string; level: Difficu
   { word: "dictionary",   phonemes: "d-ɪ-k-ʃ-ə-n-ɛ-r-i",         emoji: "📖", level: "Hard", category: "School" },
   { word: "astronaut",    phonemes: "æ-s-t-r-ə-n-ɔ-t",            emoji: "👨‍🚀", level: "Hard", category: "People" },
   { word: "thermometer",  phonemes: "θ-ə-r-m-ɒ-m-ɪ-t-ə-r",        emoji: "🌡️", level: "Hard", category: "School" },
+  { word: "octopus",      phonemes: "ɒ-k-t-ə-p-ə-s",              emoji: "🐙", level: "Hard", category: "Animals" },
+  { word: "dinosaur",     phonemes: "d-aɪ-n-ə-s-ɔ-r",             emoji: "🦖", level: "Hard", category: "Animals" },
+  { word: "playground",   phonemes: "p-l-eɪ-g-r-aʊ-n-d",          emoji: "🛝", level: "Hard", category: "Toys" },
+  { word: "binoculars",   phonemes: "b-ɪ-n-ɒ-k-j-ə-l-ə-r-z",      emoji: "🔭", level: "Hard", category: "Toys" },
 ];
 
 const DIFFICULTY_CONFIG: Record<Difficulty, { label: string; color: string; bg: string; activeBg: string; activeText: string; emoji: string }> = {
