@@ -447,6 +447,13 @@
 - [x] Add visual local milestone badges for practice-day streaks
 - [x] Add regression coverage for date streaks, badge thresholds, and local-only handling
 
+## Optional Advanced Vocabulary Streak Unlocks
+
+- [x] Audit target word-bank structure, local streak milestones, and practice-card routing
+- [x] Add optional advanced vocabulary packs unlocked at selected local practice milestones
+- [x] Show parent-visible unlock status while leaving core word practice fully available
+- [x] Add regression coverage for vocabulary unlock thresholds and child-friendly messaging
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis

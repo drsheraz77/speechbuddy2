@@ -59,6 +59,30 @@ export const TARGET_SOUNDS = ["p", "b", "t", "d", "k", "g", "f", "v", "s", "z", 
 export const targetSoundBank = targetSoundBankRaw as TargetSoundBankEntry[];
 export const LOCAL_PRACTICE_STREAK_MILESTONES = [3, 7, 14, 30, 60, 100] as const;
 
+export type AdvancedVocabularyPack = {
+  id: string;
+  title: string;
+  description: string;
+  unlockAtDays: number;
+  entries: Array<WordBankEntry & { phoneme: string; position: Exclude<WordPosition, "all"> }>;
+};
+
+/** Optional enrichment packs. Core target-sound practice remains available at every streak level. */
+export const ADVANCED_VOCABULARY_PACKS: AdvancedVocabularyPack[] = [
+  { id: "curious-creatures", title: "Curious Creatures", description: "Animal words for playful extra practice.", unlockAtDays: 3, entries: [
+    { word: "zebra", emoji: "🦓", phoneme: "z", position: "initial" }, { word: "dolphin", emoji: "🐬", phoneme: "d", position: "initial" }, { word: "penguin", emoji: "🐧", phoneme: "p", position: "initial" }, { word: "lizard", emoji: "🦎", phoneme: "l", position: "initial" }, { word: "giraffe", emoji: "🦒", phoneme: "j", position: "initial" }, { word: "kangaroo", emoji: "🦘", phoneme: "k", position: "initial" },
+  ] },
+  { id: "brave-builders", title: "Brave Builders", description: "Everyday build-and-make vocabulary for extra practice.", unlockAtDays: 7, entries: [
+    { word: "bridge", emoji: "🌉", phoneme: "b", position: "initial" }, { word: "brick", emoji: "🧱", phoneme: "b", position: "initial" }, { word: "rocket", emoji: "🚀", phoneme: "r", position: "initial" }, { word: "ladder", emoji: "🪜", phoneme: "l", position: "initial" }, { word: "crane", emoji: "🏗️", phoneme: "k", position: "initial" }, { word: "window", emoji: "🪟", phoneme: "w", position: "initial" },
+  ] },
+  { id: "story-studio", title: "Story Studio", description: "Imaginative story words for optional challenge practice.", unlockAtDays: 14, entries: [
+    { word: "treasure", emoji: "💎", phoneme: "t", position: "initial" }, { word: "castle", emoji: "🏰", phoneme: "k", position: "initial" }, { word: "rainbow", emoji: "🌈", phoneme: "r", position: "initial" }, { word: "dragon", emoji: "🐉", phoneme: "d", position: "initial" }, { word: "whisper", emoji: "🤫", phoneme: "w", position: "initial" }, { word: "magic", emoji: "🪄", phoneme: "m", position: "initial" },
+  ] },
+  { id: "science-safari", title: "Science Safari", description: "Big-curiosity words for optional enrichment practice.", unlockAtDays: 30, entries: [
+    { word: "volcano", emoji: "🌋", phoneme: "v", position: "initial" }, { word: "magnet", emoji: "🧲", phoneme: "m", position: "initial" }, { word: "galaxy", emoji: "🌌", phoneme: "g", position: "initial" }, { word: "telescope", emoji: "🔭", phoneme: "t", position: "initial" }, { word: "satellite", emoji: "🛰️", phoneme: "s", position: "initial" }, { word: "planet", emoji: "🪐", phoneme: "p", position: "initial" },
+  ] },
+];
+
 const emptyState: LocalPracticeState = { activeChildId: null, children: [], attempts: [] };
 
 export function readLocalPracticeState(): LocalPracticeState {
@@ -92,6 +116,13 @@ export function wordsForTarget(target: TargetSelection): { entries: Array<WordBa
   const entries = positions.flatMap((position) => source.positions[position].map((entry) => ({ ...entry, position })));
   const notices = positions.map((position) => source.unavailable[position]).filter(Boolean);
   return { entries, notice: notices[0] };
+}
+
+export function advancedWordsForTarget(target: TargetSelection, localStreak: number) {
+  return ADVANCED_VOCABULARY_PACKS
+    .filter((pack) => localStreak >= pack.unlockAtDays)
+    .flatMap((pack) => pack.entries.map((entry) => ({ ...entry, packTitle: pack.title })))
+    .filter((entry) => entry.phoneme === target.phoneme && (target.position === "all" || entry.position === target.position));
 }
 
 export function applyLevel(word: string, level: PracticeLevel) {
