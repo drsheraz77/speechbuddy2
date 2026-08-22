@@ -408,6 +408,12 @@
 - [x] Add visible practice-support and professional-help guidance with gentle parent-facing escalation copy
 - [x] Add focused tests, mobile accessibility checks, and a final changelog
 
+## Local Pronunciation Audio Control
+
+- [x] Audit the practice word card and select an on-device pronunciation method
+- [x] Add an accessible pronunciation button beside each target word without network audio upload
+- [x] Add unsupported-browser handling and regression coverage for the local pronunciation control
+
 ## Google Play App Icon
 
 - [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB
