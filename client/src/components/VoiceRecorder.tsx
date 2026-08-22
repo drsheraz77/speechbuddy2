@@ -6,7 +6,7 @@
  * - Stop/submit and cancel controls
  * - Returns base64-encoded audio on completion
  */
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 export type RecordingResult = {
@@ -28,6 +28,7 @@ export function VoiceRecorder({ onResult, onCancel, maxDurationMs = 10_000 }: Pr
   const [elapsed, setElapsed] = useState(0); // ms
   const [error, setError] = useState<string | null>(null);
   const [bars, setBars] = useState<number[]>(Array(12).fill(4));
+  const prefersReducedMotion = useReducedMotion();
 
   const cancelledRef = useRef(false);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
@@ -48,8 +49,8 @@ export function VoiceRecorder({ onResult, onCancel, maxDurationMs = 10_000 }: Pr
       const val = dataArray[i * step] ?? 0;
       return Math.max(4, Math.round((val / 255) * 40));
     });
-    setBars(newBars);
-    animFrameRef.current = requestAnimationFrame(animateWaveform);
+    setBars(prefersReducedMotion ? Array(12).fill(18) : newBars);
+    if (!prefersReducedMotion) animFrameRef.current = requestAnimationFrame(animateWaveform);
   };
 
   const startRecording = async () => {
@@ -104,8 +105,9 @@ export function VoiceRecorder({ onResult, onCancel, maxDurationMs = 10_000 }: Pr
         if (ms >= maxDurationMs) stopRecording();
       }, 100);
 
-      // Waveform animation
-      animFrameRef.current = requestAnimationFrame(animateWaveform);
+      // Waveform animation is visual-only. Audio remains in the local recorder.
+      if (prefersReducedMotion) setBars(Array(12).fill(18));
+      else animFrameRef.current = requestAnimationFrame(animateWaveform);
     } catch (err) {
       setError("Microphone access denied. Please allow microphone access and try again.");
     }
@@ -167,18 +169,30 @@ export function VoiceRecorder({ onResult, onCancel, maxDurationMs = 10_000 }: Pr
         </div>
       )}
 
-      {/* Waveform visualiser */}
-      <div className="flex items-end gap-1 h-12">
-        {bars.map((h, i) => (
+      {/* Recording-only visual feedback; it does not analyse or score pronunciation. */}
+      <AnimatePresence>
+        {state === "recording" && (
           <motion.div
-            key={i}
-            className={`w-2 rounded-full ${state === "recording" ? "bg-purple-500" : "bg-gray-300"}`}
-            animate={{ height: state === "recording" ? h : 4 }}
-            transition={{ duration: 0.08, ease: "easeOut" }}
-            style={{ minHeight: 4 }}
-          />
-        ))}
-      </div>
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 6 }}
+            className="flex flex-col items-center gap-2"
+          >
+            <div aria-label="Live microphone waveform" role="img" className="flex h-14 items-end gap-1 rounded-2xl border border-purple-100 bg-purple-50 px-4 py-2">
+              {bars.map((h, i) => (
+                <motion.div
+                  key={i}
+                  className="w-2 rounded-full bg-gradient-to-t from-purple-600 to-pink-400"
+                  animate={{ height: h }}
+                  transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.08, ease: "easeOut" }}
+                  style={{ minHeight: 4 }}
+                />
+              ))}
+            </div>
+            <p className="text-xs font-bold text-purple-700">Live sound activity — this does not score speech.</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Timer + progress bar */}
       <AnimatePresence>

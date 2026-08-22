@@ -427,6 +427,12 @@
 - [x] Add a parent comparison view with separate model and child playback, preserving local-only retention
 - [x] Add regression coverage for recording comparison controls and privacy safeguards
 
+## Local Recording Waveform Feedback
+
+- [x] Audit the existing local recording state and visual feedback structure
+- [x] Add an accessible animated waveform that appears only while recording
+- [x] Add reduced-motion and privacy regression coverage for the waveform feedback
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
