@@ -31,7 +31,7 @@ export default function PrivacyPolicy() {
       <main className="mx-auto max-w-3xl space-y-7 px-4 pt-7">
         <div className="rounded-3xl border border-purple-100 bg-white p-6 shadow-sm">
           <p className="text-base font-bold leading-7 text-gray-800">
-            SpeechBuddy is a practice app designed for children. We aim to collect only the information needed to provide speech-practice activities, progress tracking, and optional payments.
+            SpeechBuddy is a practice-support app designed for children. Its parent-configured target-sound practice feature keeps child recordings and progress on the device by default.
           </p>
           <p className="mt-3 text-sm leading-6 text-gray-600">
             A parent or legal guardian should review this policy and supervise a child’s use of SpeechBuddy. This page describes the current website and must be reviewed again before an Android release, especially if the Android app adds SDKs, permissions, advertising, or new features.
@@ -60,9 +60,9 @@ export default function PrivacyPolicy() {
                   <td className="px-4 py-3">When a parent saves a child profile or the child completes an activity while signed in.</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-semibold text-gray-800">Voice recordings, transcription, and feedback</td>
-                  <td className="px-4 py-3">To transcribe a practice word and generate pronunciation feedback.</td>
-                  <td className="px-4 py-3">Only after someone records and submits a voice exercise.</td>
+                  <td className="px-4 py-3 font-semibold text-gray-800">Local child practice recordings and parent marks</td>
+                  <td className="px-4 py-3">To let a parent replay an attempt and record a private practice note.</td>
+                  <td className="px-4 py-3">Only in the parent-configured practice feature; recordings remain in the browser and auto-delete after 7 days.</td>
                 </tr>
                 <tr>
                   <td className="px-4 py-3 font-semibold text-gray-800">Donation and subscription records</td>
@@ -80,24 +80,24 @@ export default function PrivacyPolicy() {
         </PolicySection>
 
         <PolicySection title="2. How we use information">
-          <p>We use information to run speech-practice activities, generate feedback, maintain account progress, prevent misuse, provide customer support, process optional payments, and understand how people use the service. We do not use children’s voice recordings or child profile information for behavioural advertising.</p>
-          <p>Guest users can try selected activities without creating an account. Guest voice attempts may still be processed to return requested transcription and feedback, but the app does not save stars, streaks, or an activity record to a guest profile.</p>
+          <p>We use information to run speech-practice activities, maintain optional account features, prevent misuse, provide customer support, process optional payments, and understand how people use the service. We do not use children’s local recordings or child practice history for behavioural advertising.</p>
+          <p>The parent-configured practice feature does not upload recordings for automated speech recognition or a pronunciation pass/fail score. A parent or therapist listens back and marks the attempt privately on the device.</p>
         </PolicySection>
 
         <PolicySection title="3. Service providers and sharing">
-          <p>We use service providers that process information for us to deliver SpeechBuddy. These currently include account and cloud infrastructure providers, secure file storage, AI transcription and feedback services, website analytics providers, and Stripe for payment processing. We share only information needed for each provider to perform its service.</p>
+          <p>We use service providers that process information for account, infrastructure, analytics, and optional payments. The parent-configured local practice feature does not send a child’s recording or local practice history to a server, AI provider, or other third party.</p>
           <p>Stripe processes payment details directly. We do not store full payment-card numbers. We may store limited payment records such as a Stripe payment identifier, donation amount, currency, payment status information, and an email address supplied through checkout.</p>
           <p>Our Sing-Along Videos feature embeds YouTube content. When a video is played, YouTube may process technical and playback information under its own policies. We use the privacy-enhanced YouTube embed domain where available.</p>
           <p>We do not sell children’s personal information. We do not provide a child social network, public chat, or child-to-child sharing feature.</p>
         </PolicySection>
 
         <PolicySection title="4. Children’s privacy and parental involvement">
-          <p>SpeechBuddy is designed for child-focused speech practice. A parent or guardian should create and manage the account, supervise voice-recording activities, and decide whether to submit a recording for feedback. Parents or guardians may request access to, correction of, or deletion of a child’s account information and saved voice-practice records.</p>
+          <p>SpeechBuddy is designed for child-focused practice support. A parent or guardian should supervise recording activities and uses the local parent controls to select targets, hear recordings, mark practice outcomes, and delete local recordings. The local feature uses a first name or nickname and an age band only; it does not require a child email or date of birth.</p>
           <p>Before an Android release directed to children, the publisher must verify that all Android SDKs, analytics settings, microphone handling, payment flows, and AI providers meet the applicable Google Play Families requirements and children’s privacy laws.</p>
         </PolicySection>
 
         <PolicySection title="5. Retention and security">
-          <p>We retain account, profile, progress, and payment records for as long as reasonably needed to provide SpeechBuddy, meet legal obligations, resolve disputes, and enforce agreements. We use technical and organizational measures intended to protect information in transit and at rest; however, no service can guarantee absolute security.</p>
+          <p>Local practice recordings auto-delete after 7 days and can be deleted immediately with the parent control. Local practice history remains on the device until the parent clears browser data. The feature does not sync local recordings or practice history; any future sync would require a separate opt-in explanation. Account and payment records are retained only where reasonably needed to provide optional account and payment features.</p>
         </PolicySection>
 
         <PolicySection title="6. Your choices and data-deletion requests">

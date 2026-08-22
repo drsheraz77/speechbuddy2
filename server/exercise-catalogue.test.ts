@@ -4,7 +4,12 @@ import { describe, expect, it } from "vitest";
 
 const root = resolve(import.meta.dirname, "..");
 const exercisesPage = readFileSync(resolve(root, "client/src/pages/Exercises.tsx"), "utf8");
-const voicePage = readFileSync(resolve(root, "client/src/pages/VoiceExercise.tsx"), "utf8");
+const localPracticeSource = readFileSync(resolve(root, "client/src/lib/localPractice.ts"), "utf8");
+const targetSoundBank = JSON.parse(readFileSync(resolve(root, "client/src/data/target-sound-word-bank.json"), "utf8")) as Array<{
+  phoneme: string;
+  positions: Record<"initial" | "medial" | "final", Array<unknown>>;
+  unavailable: Partial<Record<"initial" | "medial" | "final", string>>;
+}>;
 
 function entryCount(source: string, name: string) {
   const block = source.match(new RegExp(`const ${name}:[^=]*= \\[([\\s\\S]*?)\\n\\];`))?.[1] ?? "";
@@ -19,10 +24,13 @@ describe("expanded exercise catalogues", () => {
     expect(entryCount(exercisesPage, "PICTURES")).toBeGreaterThanOrEqual(24);
   });
 
-  it("keeps voice practice balanced at twenty-four words for each difficulty", () => {
-    expect(entryCount(voicePage, "WORD_BANK")).toBeGreaterThanOrEqual(72);
-    expect((voicePage.match(/level: "Easy"/g) ?? [])).toHaveLength(24);
-    expect((voicePage.match(/level: "Medium"/g) ?? [])).toHaveLength(24);
-    expect((voicePage.match(/level: "Hard"/g) ?? [])).toHaveLength(24);
+  it("keeps an editable local target-sound bank with clear short-list notices", () => {
+    expect(localPracticeSource).toContain("targetSoundBank");
+    expect(targetSoundBank).toHaveLength(21);
+    for (const sound of targetSoundBank) {
+      for (const position of ["initial", "medial", "final"] as const) {
+        expect(sound.positions[position].length === 0 || sound.positions[position].length >= 20 || sound.unavailable[position]).toBeTruthy();
+      }
+    }
   });
 });

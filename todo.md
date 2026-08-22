@@ -369,6 +369,45 @@
 - [x] Add a dashboard Continue Learning action for the first unfinished exercise category
 - [x] Handle the all-categories-complete fallback and add routing regression coverage
 
+## SpeechBuddy Faceless TikTok Promotion
+
+- [x] Create a 30-second vertical faceless promotional video for SpeechBuddy
+- [x] Keep speechbuddy.org visible at the bottom throughout and prominent in the final call to action
+- [x] Verify the finished video’s duration, vertical format, and branded closing frame
+
+## SpeechBuddy Feature-Showcase TikTok Promotion
+
+- [x] Create a revised 30-second faceless vertical video that shows SpeechBuddy’s key site features
+- [x] Show Voice Practice, Word Games, Lessons, Progress Dashboard, streaks, rewards, and Parent View
+- [x] Keep speechbuddy.org visible throughout and prominent in the final call to action
+- [x] Verify the finished feature-showcase video’s duration and vertical format
+
+## SpeechBuddy English-Commentary TikTok Revision
+
+- [x] Write timed English narration that explains the featured SpeechBuddy capabilities
+- [x] Generate an English voice-over and mix it with the feature-showcase TikTok
+- [x] Verify the narrated TikTok’s duration, audio, vertical format, and persistent website link
+
+## SpeechBuddy International TikTok Campaign Package
+
+- [x] Inspect the live product UI and validate all campaign statements against SpeechBuddy features
+- [x] Write a compliant 30-second English storyboard, narration, and matching SRT captions
+- [x] Capture authentic product views and create illustrated supporting scenes without outcome or medical claims
+- [x] Produce clean and burned-in-caption 1080×1920 H.264 campaign videos with background music ducked below narration
+- [x] Create an 1080×1920 thumbnail and three alternate 3-second opening-hook MP4 files
+- [x] Verify all campaign assets for duration, vertical format, captions, and URL presentation
+
+## Privacy-First Parent-Configured Speech Practice
+
+- [x] Audit existing practice, recording, child-profile, and safety flows for local-only replacements
+- [x] Add editable target-sound selection, word position, level, session length, and multi-child local profiles
+- [x] Add an editable JSON word bank with at least 20 familiar illustrated items for each phoneme-position combination
+- [x] Replace automated scoring with local playback, a visual effort meter, and parent-only correct/close/try-again marks
+- [x] Add local attempt history, 14-day practice views, target trends, and screenshot-ready weekly summaries
+- [x] Add seven-day recording cleanup, manual delete-all, offline cache, and plain-language privacy controls
+- [x] Add visible practice-support and professional-help guidance with gentle parent-facing escalation copy
+- [x] Add focused tests, mobile accessibility checks, and a final changelog
+
 ## Google Play App Icon
 
 - [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB

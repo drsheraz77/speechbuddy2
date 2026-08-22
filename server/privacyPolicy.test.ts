@@ -18,7 +18,9 @@ describe("PrivacyPolicy", () => {
     const html = renderToStaticMarkup(React.createElement(PrivacyPolicy));
 
     expect(html).toContain("Privacy Policy");
-    expect(html).toContain("Voice recordings, transcription, and feedback");
+    expect(html).toContain("Local child practice recordings and parent marks");
+    expect(html).toContain("does not upload recordings for automated speech recognition");
+    expect(html).toContain("auto-delete after 7 days");
     expect(html).toContain("Children’s privacy and parental involvement");
     expect(html).toContain("Account and data deletion requests");
     expect(html).toContain("driris@gmail.com");

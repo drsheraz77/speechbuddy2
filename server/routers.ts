@@ -213,9 +213,14 @@ export const appRouter = router({
         })
       )
       .mutation(async ({ ctx, input }) => {
+        throw new TRPCError({
+          code: "FORBIDDEN",
+          message: "Parent-configured practice keeps recordings on this device and does not use automated speech scoring.",
+        });
+
         // 1. Upload audio to S3
         const audioBuffer = Buffer.from(input.audioBase64, "base64");
-        const userId = ctx.user?.id;
+        const userId = ctx.user?.id ?? 0;
         const audioKey = `voice-attempts/${userId ?? "guest"}/${Date.now()}.webm`;
         const { url: audioUrl } = await storagePut(audioKey, audioBuffer, input.mimeType);
 
@@ -234,9 +239,9 @@ export const appRouter = router({
           });
           if ("error" in whisperResult) {
             // Whisper failed – proceed with empty transcription so LLM can still give feedback
-            console.warn("[Voice] Whisper error:", whisperResult.error);
+            console.warn("[Voice] Whisper error:", (whisperResult as { error?: unknown }).error);
           } else {
-            transcription = whisperResult.text.trim();
+            transcription = (whisperResult as { text: string }).text.trim();
           }
         } catch (e) {
           console.warn("[Voice] Transcription exception:", e);
@@ -335,7 +340,7 @@ Respond ONLY with valid JSON. No markdown, no extra text.`;
 
           const rawContent = llmResponse?.choices?.[0]?.message?.content;
           if (rawContent) {
-            const parsed = typeof rawContent === "string" ? JSON.parse(rawContent) : rawContent;
+            const parsed = JSON.parse(String(rawContent)) as typeof feedbackObj;
             feedbackObj = parsed;
             score = Math.max(0, Math.min(100, Number(parsed.score) || 50));
           }
@@ -373,7 +378,7 @@ Respond ONLY with valid JSON. No markdown, no extra text.`;
             newStreak += 1;
           } else if (profile.streakFreezeActive && lastDate) {
             const dayBeforeYesterday = getPreviousDateStr(getPreviousDateStr(todayStr));
-            if (lastDate >= dayBeforeYesterday) {
+            if ((lastDate ?? "") >= dayBeforeYesterday) {
               consumedFreeze = true;
               newStreak += 1;
             } else {
@@ -384,7 +389,7 @@ Respond ONLY with valid JSON. No markdown, no extra text.`;
           }
 
           const newLongest = Math.max(profile.longestStreak, newStreak);
-          await updateProfile(userId, {
+          await updateProfile(userId as number, {
             totalStars: profile.totalStars + starsEarned,
             currentStreak: newStreak,
             longestStreak: newLongest,
@@ -393,7 +398,7 @@ Respond ONLY with valid JSON. No markdown, no extra text.`;
             ...(consumedFreeze ? { streakFreezeActive: false } : {}),
           });
 
-          newMilestone = await checkAndAwardMilestone(userId, newStreak);
+          newMilestone = await checkAndAwardMilestone(userId as number, newStreak);
         }
 
         // 6. Return structured feedback + reward info

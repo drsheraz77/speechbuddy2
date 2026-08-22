@@ -17,6 +17,10 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import DeleteAccount from "./pages/DeleteAccount";
 import Lessons from "./pages/Lessons";
 import ProgressDashboard from "./pages/ProgressDashboard";
+import ParentPracticeSetup from "./pages/ParentPracticeSetup";
+import TargetPractice from "./pages/TargetPractice";
+import LocalPracticeProgress from "./pages/LocalPracticeProgress";
+import WhenToSeekHelp from "./pages/WhenToSeekHelp";
 
 function Router() {
   return (
@@ -25,7 +29,11 @@ function Router() {
       <Route path="/progress" component={Progress} />
       <Route path="/dashboard" component={ProgressDashboard} />
       <Route path="/voice" component={VoiceExercise} />
-      <Route path="/parent" component={ParentDashboard} />
+      <Route path="/practice" component={TargetPractice} />
+      <Route path="/parent-practice" component={ParentPracticeSetup} />
+      <Route path="/practice-progress" component={LocalPracticeProgress} />
+      <Route path="/when-to-seek-help" component={WhenToSeekHelp} />
+      <Route path="/parent" component={LocalPracticeProgress} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/donate/success" component={DonationSuccess} />
       <Route path="/donations" component={Donations} />

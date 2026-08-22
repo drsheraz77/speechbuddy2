@@ -1,0 +1,94 @@
+import { Link } from "wouter";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { VoiceRecorder, type RecordingResult } from "@/components/VoiceRecorder";
+import {
+  applyLevel,
+  createChildProfile,
+  getActiveChild,
+  readLocalPracticeState,
+  saveLocalPracticeState,
+  saveLocalRecording,
+  wordsForTarget,
+  type LocalPracticeAttempt,
+  type ParentOutcome,
+} from "@/lib/localPractice";
+
+type SessionState = "ready" | "record" | "review" | "complete";
+
+function blobFromBase64(base64: string, mimeType: string) {
+  const bytes = Uint8Array.from(atob(base64), (character) => character.charCodeAt(0));
+  return new Blob([bytes], { type: mimeType });
+}
+
+export default function TargetPractice() {
+  const [localState, setLocalState] = useState(readLocalPracticeState);
+  const child = getActiveChild(localState);
+  const [sessionState, setSessionState] = useState<SessionState>("ready");
+  const [sessionId] = useState(() => crypto.randomUUID());
+  const [cardIndex, setCardIndex] = useState(0);
+  const [recordingUrl, setRecordingUrl] = useState<string | null>(null);
+  const [recordingId, setRecordingId] = useState<string | undefined>();
+  const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const [sessionStartedAt, setSessionStartedAt] = useState<number | null>(null);
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const cards = useMemo(() => child ? child.targets.flatMap((target) => {
+    const result = wordsForTarget(target);
+    return result.entries.map((entry) => ({ ...entry, target, phrase: applyLevel(entry.word, target.level), notice: result.notice }));
+  }) : [], [child]);
+  const card = cards[cardIndex % Math.max(cards.length, 1)];
+  const sessionAttempts = localState.attempts.filter((attempt) => attempt.childId === child?.id && attempt.sessionId === sessionId);
+  const progress = Math.min(1, sessionAttempts.length / Math.max(6, Math.ceil((child?.sessionMinutes ?? 10) / 2)));
+
+  useEffect(() => () => { if (timer.current) clearInterval(timer.current); if (recordingUrl) URL.revokeObjectURL(recordingUrl); }, [recordingUrl]);
+
+  const startSession = () => {
+    setSessionStartedAt(Date.now()); setSessionState("record");
+    timer.current = setInterval(() => setSessionStartedAt((startedAt) => {
+      if (startedAt && child && Date.now() - startedAt >= child.sessionMinutes * 60_000) {
+        if (timer.current) clearInterval(timer.current); setSessionState("complete"); return startedAt;
+      }
+      return startedAt;
+    }), 1000);
+  };
+
+  const onRecording = async (result: RecordingResult) => {
+    const blob = blobFromBase64(result.audioBase64, result.mimeType);
+    const id = await saveLocalRecording(blob);
+    if (recordingUrl) URL.revokeObjectURL(recordingUrl);
+    setRecordingUrl(URL.createObjectURL(blob)); setRecordingId(id); setRecordingSeconds(Math.max(1, Math.round(result.durationMs / 1000))); setSessionState("review");
+  };
+
+  const saveOutcome = (outcome: ParentOutcome) => {
+    if (!child || !card) return;
+    const attempt: LocalPracticeAttempt = {
+      id: crypto.randomUUID(), childId: child.id, sessionId, createdAt: new Date().toISOString(), phoneme: card.target.phoneme,
+      position: card.position, word: card.word, emoji: card.emoji, level: card.target.level, outcome, recordingId,
+      durationSeconds: recordingSeconds,
+    };
+    const next = { ...localState, attempts: [...localState.attempts, attempt] };
+    setLocalState(next); saveLocalPracticeState(next); setRecordingId(undefined); setRecordingSeconds(0);
+    if (recordingUrl) URL.revokeObjectURL(recordingUrl); setRecordingUrl(null);
+    if (sessionStartedAt && child && Date.now() - sessionStartedAt >= child.sessionMinutes * 60_000) setSessionState("complete");
+    else { setCardIndex((index) => (index + 1) % cards.length); setSessionState("record"); }
+  };
+
+  if (!child || cards.length === 0) return <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 p-6"><div className="mx-auto mt-16 max-w-md rounded-3xl bg-white p-6 text-center shadow-sm"><span className="text-5xl">🦉</span><h1 className="mt-3 text-2xl font-black text-gray-800">Set up practice first</h1><p className="mt-2 text-sm text-gray-500">A parent can choose target sounds, word positions, and a practice level before starting.</p><Link href="/parent-practice" className="mt-5 inline-block rounded-2xl bg-purple-600 px-5 py-3 font-black text-white">Open parent setup</Link></div></div>;
+
+  if (sessionState === "complete") {
+    const correct = sessionAttempts.filter((attempt) => attempt.outcome === "correct").length;
+    return <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 p-6"><div className="mx-auto mt-12 max-w-md rounded-3xl bg-white p-7 text-center shadow-md"><span className="text-6xl">🎉</span><h1 className="mt-4 text-3xl font-black text-gray-800">Practice complete!</h1><p className="mt-2 text-gray-500">You reached today’s clear stopping point.</p><div className="mt-5 grid grid-cols-2 gap-3"><div className="rounded-2xl bg-purple-50 p-4"><p className="text-2xl font-black text-purple-700">{sessionAttempts.length}</p><p className="text-xs font-bold text-purple-600">attempts marked</p></div><div className="rounded-2xl bg-green-50 p-4"><p className="text-2xl font-black text-green-700">{correct}</p><p className="text-xs font-bold text-green-600">parent-marked correct</p></div></div><p className="mt-5 text-sm font-semibold text-gray-600">Great job showing up and practising!</p><div className="mt-6 grid gap-3"><Link href="/practice-progress" className="rounded-2xl bg-blue-500 px-4 py-3 font-black text-white">View parent progress</Link><Link href="/" className="rounded-2xl border border-purple-200 px-4 py-3 font-black text-purple-700">Finish for today</Link></div></div></div>;
+  }
+
+  return <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 pb-12">
+    <header className="sticky top-0 z-10 border-b border-purple-100 bg-white/85 px-4 py-3 backdrop-blur"><div className="mx-auto flex max-w-lg items-center gap-3"><Link href="/" className="text-xl text-purple-600">←</Link><div className="flex-1"><h1 className="font-black text-gray-800">🎤 Target Sound Practice</h1><p className="text-xs font-semibold text-purple-600">{child.firstName} • /{card.target.phoneme}/ • {card.position}</p></div><Link href="/parent-practice" className="text-xs font-black text-purple-700 underline">Parent settings</Link></div></header>
+    <main className="mx-auto max-w-lg space-y-5 px-4 pt-5">
+      <section className="rounded-3xl border border-purple-100 bg-white p-5 shadow-sm"><div className="flex items-center justify-between"><p className="text-sm font-black text-purple-700">Practice path</p><p className="text-xs font-bold text-gray-500">{sessionAttempts.length} moments</p></div><div className="mt-2 h-4 overflow-hidden rounded-full bg-purple-100" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100} aria-label="Session progress"><div className="h-full rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 transition-all" style={{ width: `${Math.max(6, progress * 100)}%` }} /></div><p className="mt-2 text-xs text-gray-500">The path fills as you practise. There is no countdown clock.</p></section>
+      {sessionState === "ready" ? <section className="rounded-3xl bg-white p-6 text-center shadow-sm"><span className="text-6xl">{card.emoji}</span><h2 className="mt-3 text-2xl font-black text-gray-800">Ready to practise?</h2><p className="mt-2 text-sm text-gray-500">A parent will listen back and choose a private note after each try.</p><button onClick={startSession} className="mt-5 w-full rounded-2xl bg-gradient-to-r from-purple-600 to-pink-500 py-4 font-black text-white">Start {child.sessionMinutes}-minute practice</button></section> : <>
+        <section className="rounded-3xl border border-purple-100 bg-white p-6 text-center shadow-md"><p className="text-7xl">{card.emoji}</p><p className="mt-3 text-xs font-black uppercase tracking-widest text-purple-500">{card.target.level === "words" ? "Say this word" : card.target.level === "phrases" ? "Say this short phrase" : "Say this sentence"}</p><p className="mt-2 text-3xl font-black text-gray-800">{card.phrase}</p>{card.notice && <p className="mt-3 rounded-xl bg-amber-50 p-2 text-xs text-amber-800">{card.notice}</p>}</section>
+        {sessionState === "record" && <section className="rounded-3xl border border-purple-100 bg-white px-4 py-2 shadow-sm"><p className="pt-3 text-center text-sm font-bold text-gray-600">Tap, speak, and stop when you are ready.</p><VoiceRecorder onResult={onRecording} onCancel={() => setSessionState("ready")} maxDurationMs={12_000} /></section>}
+        {sessionState === "review" && <section className="space-y-4 rounded-3xl border border-purple-100 bg-white p-5 shadow-sm"><h2 className="text-center text-lg font-black text-gray-800">Parent check-in</h2><p className="text-center text-sm text-gray-500">Play the recording, then choose a private parent mark. The child sees encouragement either way.</p>{recordingUrl && <audio controls src={recordingUrl} className="w-full" aria-label="Play this local recording" />}<div className="grid gap-3"><button onClick={() => saveOutcome("correct")} className="min-h-14 rounded-2xl bg-green-500 px-4 py-3 text-left font-black text-white"><span className="mr-2">✓</span> Correct</button><button onClick={() => saveOutcome("approximate")} className="min-h-14 rounded-2xl bg-amber-400 px-4 py-3 text-left font-black text-amber-950"><span className="mr-2">≈</span> Close</button><button onClick={() => saveOutcome("not_produced")} className="min-h-14 rounded-2xl bg-purple-600 px-4 py-3 text-left font-black text-white"><span className="mr-2">↻</span> Try again</button><button onClick={() => saveOutcome("skipped")} className="py-2 text-sm font-bold text-gray-500 underline">Skip this one</button></div><p className="rounded-2xl bg-purple-50 p-3 text-center text-sm font-bold text-purple-800">Thanks for practising, {child.firstName}! 🌟</p></section>}
+      </>}
+    </main>
+  </div>;
+}

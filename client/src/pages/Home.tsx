@@ -150,7 +150,7 @@ export default function Home() {
                   Start practising<br />right now! 🎉
                 </h2>
                 <p className="text-purple-100 text-sm mb-5">
-                  Get real AI speech feedback in seconds. Sign in later to save your progress.
+                  Parent-selected practice with local recordings and private parent check-ins.
                 </p>
 
                 {/* Primary CTA */}
@@ -160,7 +160,7 @@ export default function Home() {
                   className="flex items-center justify-center gap-2 w-full bg-white text-purple-700 font-black text-base rounded-2xl py-3.5 shadow-md hover:bg-purple-50 transition-colors"
                 >
                   <span className="text-xl">🎤</span>
-                  Try Voice Practice as Guest
+                  Set Up Local Practice
                   <span className="text-lg">→</span>
                 </motion.a>
 
@@ -261,11 +261,11 @@ export default function Home() {
               My Dashboard
             </a>
             <a
-              href="/voice"
+              href="/parent-practice"
               className="bg-gradient-to-br from-purple-500 to-pink-500 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
             >
               <div className="text-3xl mb-1">🎤</div>
-              Voice Practice
+              Parent Practice Setup
             </a>
             <a
               href="/exercises"
@@ -282,11 +282,11 @@ export default function Home() {
               New Lessons
             </a>
             <a
-              href="/parent"
+              href="/practice-progress"
               className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
             >
               <div className="text-3xl mb-1">👨‍👩‍👧</div>
-              Parent View
+              Parent Practice View
             </a>
             <a
               href="/video-modeling"
