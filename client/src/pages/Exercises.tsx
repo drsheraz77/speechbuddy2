@@ -631,6 +631,12 @@ export default function Exercises() {
                         </div>
                         <p className="text-white/80 text-sm leading-snug">{card.description}</p>
                         {completedKeys.includes(card.id) && <p className="text-white text-xs font-black mt-1">✓ Completed</p>}
+                        <div className="mt-2 flex items-center gap-2">
+                          <div className="flex-1 h-1.5 rounded-full bg-white/30 overflow-hidden">
+                            <motion.div className="h-full rounded-full bg-white" animate={{ width: completedKeys.includes(card.id) ? "100%" : "0%" }} transition={{ duration: 0.25 }} />
+                          </div>
+                          <span className="text-[10px] font-black text-white">{completedKeys.includes(card.id) ? "100%" : "0%"}</span>
+                        </div>
                       </div>
                       <span className="text-white/70 text-xl shrink-0">→</span>
                     </div>

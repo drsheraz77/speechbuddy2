@@ -64,9 +64,16 @@ function ExerciseCompletionCard() {
       <div className="grid grid-cols-2 gap-2 mt-4">
         {EXERCISE_PROGRESS_CARDS.map((item) => {
           const complete = completedKeys.includes(item.key);
-          return <div key={item.key} className={`rounded-2xl border px-3 py-2.5 flex items-center gap-2 ${complete ? "bg-green-50 border-green-200" : "bg-gray-50 border-gray-100"}`}>
-            <span className="text-xl">{item.emoji}</span>
-            <span className={`text-xs font-black leading-tight ${complete ? "text-green-700" : "text-gray-500"}`}>{complete ? "✓ " : ""}{item.label}</span>
+          const categoryPercent = complete ? 100 : 0;
+          return <div key={item.key} className={`rounded-2xl border px-3 py-2.5 ${complete ? "bg-green-50 border-green-200" : "bg-gray-50 border-gray-100"}`}>
+            <div className="flex items-center gap-2">
+              <span className="text-xl">{item.emoji}</span>
+              <span className={`flex-1 text-xs font-black leading-tight ${complete ? "text-green-700" : "text-gray-500"}`}>{complete ? "✓ " : ""}{item.label}</span>
+              <span className={`text-[10px] font-black ${complete ? "text-green-700" : "text-gray-500"}`}>{categoryPercent}%</span>
+            </div>
+            <div className={`mt-2 h-1.5 rounded-full overflow-hidden ${complete ? "bg-green-200" : "bg-gray-200"}`}>
+              <div className={`h-full rounded-full transition-all duration-300 ${complete ? "bg-green-500" : "bg-gray-300"}`} style={{ width: `${categoryPercent}%` }} />
+            </div>
           </div>;
         })}
       </div>

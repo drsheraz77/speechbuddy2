@@ -348,6 +348,14 @@
 - [x] Add regression coverage for saved completions and cross-platform progress calculations
 - [x] Package refreshed Android source without credentials or build artifacts
 
+## Category-Level Visual Progress Bars
+
+- [x] Audit web and Android exercise category completion counts and display locations
+- [x] Web: Add category-level percentage bars to the exercise and progress views
+- [x] Android: Add matching category-level percentage bars to Word Games
+- [x] Add regression coverage for category progress calculations and rendering markers
+- [x] Package refreshed Android source without credentials or build artifacts
+
 ## Google Play App Icon
 
 - [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB
