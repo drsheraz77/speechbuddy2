@@ -16,12 +16,14 @@ import VideoModeling from "./pages/VideoModeling";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import DeleteAccount from "./pages/DeleteAccount";
 import Lessons from "./pages/Lessons";
+import ProgressDashboard from "./pages/ProgressDashboard";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/progress" component={Progress} />
+      <Route path="/dashboard" component={ProgressDashboard} />
       <Route path="/voice" component={VoiceExercise} />
       <Route path="/parent" component={ParentDashboard} />
       <Route path="/pricing" component={Pricing} />

@@ -356,6 +356,13 @@
 - [x] Add regression coverage for category progress calculations and rendering markers
 - [x] Package refreshed Android source without credentials or build artifacts
 
+## Dedicated Progress Dashboard
+
+- [x] Audit existing progress data sources and dashboard navigation options
+- [x] Build a dedicated dashboard with overall completion, category bars, streak, rewards, and recent-practice summaries
+- [x] Register the dashboard route and add a clear navigation entry
+- [x] Add regression coverage for dashboard data calculations and rendering markers
+
 ## Google Play App Icon
 
 - [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB

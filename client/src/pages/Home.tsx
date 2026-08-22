@@ -254,6 +254,13 @@ export default function Home() {
               Progress & Shop
             </a>
             <a
+              href="/dashboard"
+              className="bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
+            >
+              <div className="text-3xl mb-1">📈</div>
+              My Dashboard
+            </a>
+            <a
               href="/voice"
               className="bg-gradient-to-br from-purple-500 to-pink-500 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
             >
