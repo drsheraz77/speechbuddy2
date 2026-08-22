@@ -433,6 +433,13 @@
 - [x] Add an accessible animated waveform that appears only while recording
 - [x] Add reduced-motion and privacy regression coverage for the waveform feedback
 
+## Local Pronunciation Progress History
+
+- [x] Audit local attempt history, parent outcome markers, and optional similarity-cue retention
+- [x] Add a child-specific practice history with outcome and trend visualizations
+- [x] Display optional similarity cues separately with non-diagnostic labels and local privacy context
+- [x] Add regression coverage for history calculations, trend rendering, and privacy boundaries
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis

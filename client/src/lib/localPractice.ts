@@ -38,6 +38,8 @@ export type LocalPracticeAttempt = {
   outcome: ParentOutcome;
   recordingId?: string;
   durationSeconds: number;
+  /** Parent-authorized one-time practice cue only; no child audio or transcript is retained. */
+  similarityCue?: number;
 };
 
 export type LocalPracticeState = {
@@ -101,6 +103,12 @@ export function accuracyForAttempts(attempts: LocalPracticeAttempt[]) {
   const marked = attempts.filter((attempt) => attempt.outcome !== "skipped");
   if (!marked.length) return null;
   return Math.round((marked.filter((attempt) => attempt.outcome === "correct").length / marked.length) * 100);
+}
+
+export function similarityCueForAttempts(attempts: LocalPracticeAttempt[]) {
+  const cues = attempts.flatMap((attempt) => typeof attempt.similarityCue === "number" ? [attempt.similarityCue] : []);
+  if (!cues.length) return null;
+  return Math.round(cues.reduce((sum, cue) => sum + cue, 0) / cues.length);
 }
 
 export function practiceMinutesForAttempt(attempt: LocalPracticeAttempt) {
