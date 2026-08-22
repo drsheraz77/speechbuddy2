@@ -525,6 +525,13 @@ export default function Exercises() {
   const [activeExercise, setActiveExercise] = useState<ExerciseType>("hub");
   const [guestCompletedKeys, setGuestCompletedKeys] = useState<ExerciseProgressKey[]>([]);
   const progressQuery = trpc.exerciseProgress.get.useQuery(undefined, { enabled: isAuthenticated });
+
+  useEffect(() => {
+    const requestedCategory = new URLSearchParams(window.location.search).get("category");
+    if (requestedCategory && EXERCISE_PROGRESS_KEYS.includes(requestedCategory as ExerciseProgressKey)) {
+      setActiveExercise(requestedCategory as ExerciseProgressKey);
+    }
+  }, []);
   const utils = trpc.useUtils();
   const saveCompletion = trpc.exerciseProgress.complete.useMutation({
     onSuccess: (data) => {

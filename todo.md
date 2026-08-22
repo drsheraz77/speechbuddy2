@@ -363,6 +363,12 @@
 - [x] Register the dashboard route and add a clear navigation entry
 - [x] Add regression coverage for dashboard data calculations and rendering markers
 
+## Dashboard Continue Learning
+
+- [x] Audit exercise deep-link behavior and next-category selection inputs
+- [x] Add a dashboard Continue Learning action for the first unfinished exercise category
+- [x] Handle the all-categories-complete fallback and add routing regression coverage
+
 ## Google Play App Icon
 
 - [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB

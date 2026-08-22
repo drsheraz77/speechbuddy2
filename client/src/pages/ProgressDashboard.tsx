@@ -50,6 +50,8 @@ export default function ProgressDashboard() {
   const profile = profileQuery.data;
   const recentAttempts = voiceHistoryQuery.data?.slice(0, 3) ?? [];
   const nextCategory = CATEGORY_CARDS.find((category) => !completedKeys.includes(category.key));
+  const continueHref = nextCategory ? `/exercises?category=${nextCategory.key}` : "/lessons";
+  const continueLabel = nextCategory ? `Continue Learning: ${nextCategory.label} →` : "All exercises complete — explore lessons →";
 
   if (loading || (isAuthenticated && profileQuery.isLoading)) {
     return <div className="min-h-screen bg-violet-50 flex items-center justify-center"><div className="w-10 h-10 rounded-full border-4 border-violet-500 border-t-transparent animate-spin" /></div>;
@@ -66,7 +68,7 @@ export default function ProgressDashboard() {
               <h1 className="text-3xl sm:text-4xl font-black">Progress Dashboard</h1>
               <p className="mt-1 text-sm text-violet-100">{profile?.childName ?? "My Child"}'s practice, all in one place.</p>
             </div>
-            <a href="/exercises" className="rounded-2xl bg-white px-4 py-3 text-sm font-black text-violet-700 shadow-lg transition-transform active:scale-95">Continue practice →</a>
+            <a href={continueHref} aria-label={continueLabel} className="rounded-2xl bg-white px-4 py-3 text-sm font-black text-violet-700 shadow-lg transition-transform active:scale-95">Continue Learning →</a>
           </div>
         </div>
       </header>
@@ -92,7 +94,7 @@ export default function ProgressDashboard() {
             <span className="rounded-2xl bg-violet-100 px-3 py-2 text-lg font-black text-violet-700">{overallPercent}%</span>
           </div>
           <div className="mt-4 h-4 overflow-hidden rounded-full bg-violet-100"><motion.div className="h-full rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500" initial={{ width: 0 }} animate={{ width: `${overallPercent}%` }} transition={{ duration: 0.45 }} /></div>
-          <p className="mt-3 text-sm font-semibold text-gray-600">{nextCategory ? `Next up: ${nextCategory.emoji} ${nextCategory.label}` : "Wonderful work — every exercise category is complete!"}</p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-3"><p className="text-sm font-semibold text-gray-600">{nextCategory ? `Next up: ${nextCategory.emoji} ${nextCategory.label}` : "Wonderful work — every exercise category is complete!"}</p><a href={continueHref} className="rounded-xl bg-violet-600 px-4 py-2 text-sm font-black text-white shadow-sm transition-transform active:scale-95">{nextCategory ? "Continue Learning" : "Try New Lessons"}</a></div>
         </section>
 
         <section>
