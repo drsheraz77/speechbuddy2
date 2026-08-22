@@ -30,4 +30,10 @@ describe("local pronunciation control", () => {
     expect(practiceSource).toContain('saveOutcome("correct")');
     expect(practiceSource).not.toContain("submitAttempt");
   });
+
+  it("makes remote similarity available only through a parent-enabled one-time comparison control", () => {
+    expect(practiceSource).toContain("child.remoteSimilarityOptIn");
+    expect(practiceSource).toContain("Get one-time practice cue");
+    expect(practiceSource).toContain("SpeechBuddy does not save the audio or transcript");
+  });
 });

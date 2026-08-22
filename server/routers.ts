@@ -8,7 +8,7 @@ import { notifyOwner } from "./_core/notification";
 import { systemRouter } from "./_core/systemRouter";
 import { paymentRouter } from "./paymentRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
-import { transcribeAudio } from "./_core/voiceTranscription";
+import { transcribeAudio, transcribeAudioBuffer } from "./_core/voiceTranscription";
 import { storagePut } from "./storage";
 import {
   STREAK_MILESTONES,
@@ -413,6 +413,32 @@ Respond ONLY with valid JSON. No markdown, no extra text.`;
         };
       }),
 
+    comparePronunciation: publicProcedure
+      .input(z.object({
+        targetWord: z.string().min(1).max(80),
+        audioBase64: z.string().min(1).max(7_000_000),
+        mimeType: z.string().max(100).default("audio/webm"),
+        parentConsent: z.literal(true),
+      }))
+      .mutation(async ({ input }) => {
+        const audioBuffer = Buffer.from(input.audioBase64, "base64");
+        if (audioBuffer.length > 5 * 1024 * 1024) throw new TRPCError({ code: "PAYLOAD_TOO_LARGE", message: "Please use a shorter recording for the one-time comparison." });
+        const response = await transcribeAudioBuffer({
+          audioBuffer,
+          mimeType: input.mimeType,
+          language: "en",
+          prompt: `The speaker is practising the single English word: ${input.targetWord}. Transcribe only what was said.`,
+        });
+        if ("error" in response) throw new TRPCError({ code: "BAD_REQUEST", message: "The one-time comparison could not be completed. You can still use local playback and a parent mark." });
+        const transcription = response.text.trim();
+        return {
+          transcription,
+          similarityPercent: transcriptionSimilarity(input.targetWord, transcription),
+          label: "Practice transcription similarity",
+          limitation: "This is a limited transcription-based practice cue, not a clinical assessment, diagnosis, or pass/fail score. Audio and transcript are not saved by SpeechBuddy after this response.",
+        };
+      }),
+
     /**
      * Returns aggregated voice stats: totalAttempts, averageScore, bestWord, bestScore.
      */
@@ -602,4 +628,23 @@ function getPreviousDateStr(dateStr: string): string {
   const d = new Date(dateStr + "T00:00:00Z");
   d.setUTCDate(d.getUTCDate() - 1);
   return d.toISOString().slice(0, 10);
+}
+
+function transcriptionSimilarity(target: string, transcript: string) {
+  const clean = (value: string) => value.toLowerCase().replace(/[^a-z]/g, "");
+  const expected = clean(target);
+  const heard = clean(transcript);
+  if (!expected || !heard) return 0;
+  if (heard.includes(expected) || expected.includes(heard)) return 100;
+  const row = Array.from({ length: expected.length + 1 }, (_, index) => index);
+  for (let column = 1; column <= heard.length; column++) {
+    let previous = row[0];
+    row[0] = column;
+    for (let position = 1; position <= expected.length; position++) {
+      const current = row[position];
+      row[position] = Math.min(row[position] + 1, row[position - 1] + 1, previous + (expected[position - 1] === heard[column - 1] ? 0 : 1));
+      previous = current;
+    }
+  }
+  return Math.max(0, Math.round((1 - row[expected.length] / Math.max(expected.length, heard.length)) * 100));
 }

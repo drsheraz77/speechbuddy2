@@ -421,6 +421,12 @@
 - [x] Add a parent comparison view with separate model and child playback, preserving local-only retention
 - [x] Add regression coverage for recording comparison controls and privacy safeguards
 
+## Optional Remote Pronunciation Similarity Indicator
+
+- [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
+- [x] If authorized, add a clearly limited non-diagnostic similarity indicator with explicit opt-in and deletion controls
+- [x] If authorized, add privacy, consent, and regression coverage for remote audio processing
+
 ## Google Play App Icon
 
 - [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB

@@ -65,6 +65,11 @@ export default function PrivacyPolicy() {
                   <td className="px-4 py-3">Only in the parent-configured practice feature; recordings remain in the browser and auto-delete after 7 days.</td>
                 </tr>
                 <tr>
+                  <td className="px-4 py-3 font-semibold text-gray-800">Optional one-time comparison recording</td>
+                  <td className="px-4 py-3">To return a limited transcription-based practice cue when a parent explicitly turns on and requests that feature.</td>
+                  <td className="px-4 py-3">Only for the individual recording a parent chooses to send; SpeechBuddy does not save the audio or transcript after the response.</td>
+                </tr>
+                <tr>
                   <td className="px-4 py-3 font-semibold text-gray-800">Donation and subscription records</td>
                   <td className="px-4 py-3">To process payments, maintain donation history, and manage subscription status.</td>
                   <td className="px-4 py-3">Only if an adult chooses to donate or subscribe.</td>
@@ -81,11 +86,11 @@ export default function PrivacyPolicy() {
 
         <PolicySection title="2. How we use information">
           <p>We use information to run speech-practice activities, maintain optional account features, prevent misuse, provide customer support, process optional payments, and understand how people use the service. We do not use children’s local recordings or child practice history for behavioural advertising.</p>
-          <p>The parent-configured practice feature does not upload recordings for automated speech recognition or a pronunciation pass/fail score. A parent or therapist listens back and marks the attempt privately on the device.</p>
+          <p>By default, the parent-configured practice feature does not upload recordings for automated speech recognition or a pronunciation pass/fail score. A parent or therapist listens back and marks the attempt privately on the device. A parent can separately enable and request an optional one-time remote transcription comparison; its percentage is a limited practice cue, not a diagnosis, treatment recommendation, or pass/fail score.</p>
         </PolicySection>
 
         <PolicySection title="3. Service providers and sharing">
-          <p>We use service providers that process information for account, infrastructure, analytics, and optional payments. The parent-configured local practice feature does not send a child’s recording or local practice history to a server, AI provider, or other third party.</p>
+          <p>We use service providers that process information for account, infrastructure, analytics, and optional payments. By default, the parent-configured local practice feature does not send a child’s recording or local practice history to a server, AI provider, or other third party. If a parent explicitly enables and requests optional remote comparison, the chosen recording is sent once to the transcription service to return a limited practice cue; SpeechBuddy does not save the audio or transcript after the response.</p>
           <p>Stripe processes payment details directly. We do not store full payment-card numbers. We may store limited payment records such as a Stripe payment identifier, donation amount, currency, payment status information, and an email address supplied through checkout.</p>
           <p>Our Sing-Along Videos feature embeds YouTube content. When a video is played, YouTube may process technical and playback information under its own policies. We use the privacy-enhanced YouTube embed domain where available.</p>
           <p>We do not sell children’s personal information. We do not provide a child social network, public chat, or child-to-child sharing feature.</p>

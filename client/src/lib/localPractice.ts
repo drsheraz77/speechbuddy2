@@ -21,6 +21,7 @@ export type LocalChildProfile = {
   ageBand: "under-3" | "3-4" | "5-6" | "7-8" | "9-plus";
   targets: TargetSelection[];
   sessionMinutes: 5 | 10 | 15;
+  remoteSimilarityOptIn: boolean;
   createdAt: string;
 };
 
@@ -62,7 +63,7 @@ export function readLocalPracticeState(): LocalPracticeState {
   try {
     const parsed = JSON.parse(window.localStorage.getItem(LOCAL_PRACTICE_STORAGE_KEY) ?? "null");
     if (!parsed || !Array.isArray(parsed.children) || !Array.isArray(parsed.attempts)) return emptyState;
-    return { activeChildId: parsed.activeChildId ?? null, children: parsed.children, attempts: parsed.attempts };
+    return { activeChildId: parsed.activeChildId ?? null, children: parsed.children.map((child: LocalChildProfile) => ({ ...child, remoteSimilarityOptIn: child.remoteSimilarityOptIn === true })), attempts: parsed.attempts };
   } catch {
     return emptyState;
   }
