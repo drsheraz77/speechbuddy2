@@ -460,6 +460,12 @@
 - [x] Add next-pack local streak progress calculation and an accessible visual progress bar
 - [x] Add regression coverage for unlock progress, milestone labels, and core-access messaging
 
+## Advanced Vocabulary Unlock Celebration
+
+- [ ] Audit local advanced-pack unlock state and existing celebration components
+- [ ] Add one-time local unlock detection with an accessible popup and celebratory animation
+- [ ] Add reduced-motion, core-access, and unlock-popup regression coverage
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
