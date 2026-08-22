@@ -472,6 +472,12 @@
 - [x] Add one-time local unlock detection with an accessible popup and celebratory animation
 - [x] Add reduced-motion, core-access, and unlock-popup regression coverage
 
+## Advanced Vocabulary Unlock Celebration Sound
+
+- [x] Audit local unlock-popup state and choose a browser-safe optional sound approach
+- [x] Add a gentle local celebration sound with a persisted mute preference
+- [x] Add regression coverage for sound, mute preference, and local-only behavior
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis

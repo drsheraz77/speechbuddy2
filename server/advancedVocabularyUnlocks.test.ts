@@ -1,11 +1,13 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ADVANCED_VOCABULARY_PACKS, advancedVocabularyUnlockProgress, advancedWordsForTarget, newlyUnlockedAdvancedPack, type TargetSelection } from "../client/src/lib/localPractice";
+import { CELEBRATION_SOUND_MUTED_STORAGE_KEY, readCelebrationSoundMuted, saveCelebrationSoundMuted } from "../client/src/lib/celebrationSound";
 
 const root = resolve(import.meta.dirname, "..");
 const parentSetupSource = readFileSync(resolve(root, "client/src/pages/ParentPracticeSetup.tsx"), "utf8");
 const targetPracticeSource = readFileSync(resolve(root, "client/src/pages/TargetPractice.tsx"), "utf8");
+const celebrationSoundSource = readFileSync(resolve(root, "client/src/lib/celebrationSound.ts"), "utf8");
 const target: TargetSelection = { phoneme: "r", position: "initial", level: "words" };
 
 describe("optional advanced vocabulary streak unlocks", () => {
@@ -44,5 +46,31 @@ describe("optional advanced vocabulary streak unlocks", () => {
     expect(targetPracticeSource).toContain("navigator.share");
     expect(targetPracticeSource).toContain("navigator.clipboard.writeText");
     expect(targetPracticeSource).toContain("never a child’s name, recording, or score");
+  });
+
+  it("uses an optional local browser-generated chime with a persisted parent mute preference", () => {
+    expect(CELEBRATION_SOUND_MUTED_STORAGE_KEY).toBe("speechbuddy_celebration_sound_muted_v1");
+    expect(readCelebrationSoundMuted()).toBe(false);
+    const stored = new Map<string, string>();
+    vi.stubGlobal("window", {
+      localStorage: {
+        getItem: (key: string) => stored.get(key) ?? null,
+        setItem: (key: string, value: string) => stored.set(key, value),
+      },
+    });
+    saveCelebrationSoundMuted(true);
+    expect(readCelebrationSoundMuted()).toBe(true);
+    vi.unstubAllGlobals();
+    expect(celebrationSoundSource).toContain("window.AudioContext");
+    expect(celebrationSoundSource).toContain("createOscillator");
+    expect(celebrationSoundSource).toContain("CELEBRATION_SOUND_MUTED_STORAGE_KEY");
+    expect(celebrationSoundSource).not.toMatch(/\bfetch\(/);
+    expect(celebrationSoundSource).not.toContain("storagePut");
+    expect(celebrationSoundSource).not.toContain("MediaRecorder");
+    expect(targetPracticeSource).toContain("playGentleCelebrationSound");
+    expect(targetPracticeSource).toContain("playedCelebrationPackRef");
+    expect(targetPracticeSource).toContain("Celebration sound:");
+    expect(targetPracticeSource).toContain("aria-pressed={!celebrationSoundMuted}");
+    expect(targetPracticeSource).toContain("created on your device and is never uploaded");
   });
 });
