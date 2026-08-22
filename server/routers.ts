@@ -434,8 +434,9 @@ Respond ONLY with valid JSON. No markdown, no extra text.`;
         return {
           transcription,
           similarityPercent: transcriptionSimilarity(input.targetWord, transcription),
+          syllableCues: transcriptionSyllableCues(input.targetWord, transcription),
           label: "Practice transcription similarity",
-          limitation: "This is a limited transcription-based practice cue, not a clinical assessment, diagnosis, or pass/fail score. Audio and transcript are not saved by SpeechBuddy after this response.",
+          limitation: "These are limited transcription-based syllable cues for a parent to review, not findings of a child’s mispronunciation, a clinical assessment, diagnosis, or pass/fail score. Audio and transcript are not saved by SpeechBuddy after this response.",
         };
       }),
 
@@ -647,4 +648,18 @@ function transcriptionSimilarity(target: string, transcript: string) {
     }
   }
   return Math.max(0, Math.round((1 - row[expected.length] / Math.max(expected.length, heard.length)) * 100));
+}
+
+function transcriptionSyllableCues(target: string, transcript: string) {
+  const clean = (value: string) => value.toLowerCase().replace(/[^a-z]/g, "");
+  const expected = clean(target);
+  const heard = clean(transcript);
+  const syllables = expected.match(/[^aeiouy]*[aeiouy]+(?:[^aeiouy](?![aeiouy]))?/g) ?? [expected];
+  const exact = expected === heard;
+  return syllables.filter(Boolean).map((syllable, index) => ({
+    syllable,
+    status: exact || heard.includes(syllable) ? "heard" : "review",
+    prompt: exact || heard.includes(syllable) ? `Keep practising “${syllable}” slowly.` : `Try “${syllable}” slowly with a parent listening.`,
+    order: index + 1,
+  }));
 }

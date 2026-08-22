@@ -36,4 +36,11 @@ describe("local pronunciation control", () => {
     expect(practiceSource).toContain("Get one-time practice cue");
     expect(practiceSource).toContain("SpeechBuddy does not save the audio or transcript");
   });
+
+  it("labels syllable cues as parent-guided and provides a targeted retry without clinical scoring", () => {
+    expect(practiceSource).toContain("Parent-guided syllable cues");
+    expect(practiceSource).toContain("Try this word again");
+    expect(practiceSource).toContain("remoteComparison.data.syllableCues");
+    expect(practiceSource).toContain("SpeechBuddy does not score the child");
+  });
 });

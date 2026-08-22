@@ -39,6 +39,7 @@ describe("voice.submitAttempt privacy safeguard", () => {
     await expect(caller.voice.comparePronunciation({ targetWord: "cat", audioBase64: "YXVkaW8=", mimeType: "audio/webm", parentConsent: true })).resolves.toMatchObject({
       transcription: "cat",
       similarityPercent: 100,
+      syllableCues: [{ syllable: "cat", status: "heard" }],
       label: "Practice transcription similarity",
     });
     expect(transcribeAudioBuffer).toHaveBeenCalledOnce();

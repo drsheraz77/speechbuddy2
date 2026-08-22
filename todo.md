@@ -427,6 +427,12 @@
 - [x] If authorized, add a clearly limited non-diagnostic similarity indicator with explicit opt-in and deletion controls
 - [x] If authorized, add privacy, consent, and regression coverage for remote audio processing
 
+## Parent-Authorized Targeted Syllable Practice Cues
+
+- [x] Audit the one-time transcription comparison result and select a non-diagnostic syllable-cue format
+- [x] Add limited syllable comparison cues and a parent-guided retry action to the opted-in comparison view
+- [x] Add regression coverage for syllable cues, opt-in boundaries, and non-diagnostic labels
+
 ## Google Play App Icon
 
 - [x] Create a BabblyBloom: Speech Friend app icon as a 512 × 512 PNG under 1 MB
