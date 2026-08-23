@@ -484,6 +484,12 @@
 - [x] Add an accessible, non-interactive confetti animation to the optional vocabulary unlock popup
 - [x] Add regression coverage for confetti rendering, reduced-motion behavior, and privacy boundaries
 
+## Advanced Vocabulary Unlock Popup Share and Auto-Dismiss
+
+- [x] Audit existing share action, confetti timing, and reduced-motion behavior
+- [x] Clarify the parent-facing Share Achievement action and add a smooth automatic post-confetti fade-out
+- [x] Add regression coverage for sharing, fade-out timing, reduced-motion behavior, and privacy safeguards
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis

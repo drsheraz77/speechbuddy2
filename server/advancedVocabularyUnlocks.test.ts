@@ -42,7 +42,7 @@ describe("optional advanced vocabulary streak unlocks", () => {
 
   it("renders a parent-facing celebration share action without placing child details or recordings in the share text", () => {
     expect(targetPracticeSource).toContain("Optional vocabulary ready");
-    expect(targetPracticeSource).toContain("Share achievement");
+    expect(targetPracticeSource).toContain("Share Achievement");
     expect(targetPracticeSource).toContain("navigator.share");
     expect(targetPracticeSource).toContain("navigator.clipboard.writeText");
     expect(targetPracticeSource).toContain("never a child’s name, recording, or score");
@@ -82,6 +82,19 @@ describe("optional advanced vocabulary streak unlocks", () => {
     expect(targetPracticeSource).toContain("aria-hidden=\"true\"");
     expect(targetPracticeSource).toContain("opacity: [0, 0.8, 0]");
     expect(targetPracticeSource).toContain("Core target words were available all along");
+    expect(targetPracticeSource).toContain("never a child’s name, recording, or score");
+  });
+
+  it("keeps the parent share action and fades the popup away automatically after the confetti settles", () => {
+    expect(targetPracticeSource).toContain('aria-label="Share this parent achievement"');
+    expect(targetPracticeSource).toContain("navigator.share");
+    expect(targetPracticeSource).toContain("navigator.clipboard.writeText");
+    expect(targetPracticeSource).toContain("UNLOCK_POPUP_AUTO_DISMISS_MS = 3_800");
+    expect(targetPracticeSource).toContain("window.setTimeout");
+    expect(targetPracticeSource).toContain("window.clearTimeout");
+    expect(targetPracticeSource).toContain("setUnlockCelebration(null)");
+    expect(targetPracticeSource).toContain("duration: reduceMotion ? 0 : 0.32");
+    expect(targetPracticeSource).toContain("This popup fades away after the confetti settles.");
     expect(targetPracticeSource).toContain("never a child’s name, recording, or score");
   });
 });
