@@ -534,6 +534,12 @@
 - [x] Add a narrow safeguard that suppresses only this known preview-runtime development message
 - [x] Verify application errors remain reportable and add regression coverage for the safeguard
 
+## Evidence-Informed SpeechBuddy Improvement Roadmap
+
+- [x] Gather and appraise research on child speech-practice apps, parent support, digital accessibility, privacy, and implementation evaluation
+- [x] Map research findings to current SpeechBuddy capabilities and non-diagnostic improvement gaps
+- [x] Deliver a prioritized evidence-informed improvement roadmap with citations and research limitations
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
