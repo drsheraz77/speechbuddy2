@@ -478,6 +478,12 @@
 - [x] Add a gentle local celebration sound with a persisted mute preference
 - [x] Add regression coverage for sound, mute preference, and local-only behavior
 
+## Advanced Vocabulary Unlock Celebration Confetti
+
+- [x] Audit unlock-popup animation structure and reduced-motion behavior for a subtle confetti layer
+- [x] Add an accessible, non-interactive confetti animation to the optional vocabulary unlock popup
+- [x] Add regression coverage for confetti rendering, reduced-motion behavior, and privacy boundaries
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
