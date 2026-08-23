@@ -522,6 +522,12 @@
 - [x] Apply the active-preview Vite client configuration or fallback remedy
 - [x] Verify a forced fresh preview load has no Vite WebSocket error and add regression coverage
 
+## Persistent Managed-Preview Vite WebSocket Follow-up
+
+- [x] Inspect cache headers and managed-preview injection paths affecting existing browser sessions
+- [x] Apply a cache-resilient preview remedy for the legacy Vite client connection attempt
+- [x] Verify clean browser-console behavior after an existing-session-style preview load and add regression coverage
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
