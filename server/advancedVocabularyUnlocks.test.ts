@@ -97,4 +97,16 @@ describe("optional advanced vocabulary streak unlocks", () => {
     expect(targetPracticeSource).toContain("This popup fades away after the confetti settles.");
     expect(targetPracticeSource).toContain("never a child’s name, recording, or score");
   });
+
+  it("offers accessible X/Twitter and Facebook shortcuts using the same privacy-safe milestone text", () => {
+    expect(targetPracticeSource).toContain("shareUnlockToPlatform");
+    expect(targetPracticeSource).toContain("https://twitter.com/intent/tweet");
+    expect(targetPracticeSource).toContain("https://www.facebook.com/sharer/sharer.php");
+    expect(targetPracticeSource).toContain("encodeURIComponent(text)");
+    expect(targetPracticeSource).toContain('aria-label="Share this parent achievement on X or Twitter"');
+    expect(targetPracticeSource).toContain('aria-label="Share this parent achievement on Facebook"');
+    expect(targetPracticeSource).toContain("noopener,noreferrer");
+    expect(targetPracticeSource).toContain("never a child’s name, recording, or score");
+    expect(targetPracticeSource).toContain("local practice days");
+  });
 });

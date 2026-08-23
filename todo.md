@@ -490,6 +490,12 @@
 - [x] Clarify the parent-facing Share Achievement action and add a smooth automatic post-confetti fade-out
 - [x] Add regression coverage for sharing, fade-out timing, reduced-motion behavior, and privacy safeguards
 
+## Advanced Vocabulary Unlock Social Share Shortcuts
+
+- [x] Audit parent-safe achievement text and popup layout for platform share shortcuts
+- [x] Add accessible X/Twitter and Facebook sharing shortcuts beside the generic share action
+- [x] Add regression coverage for platform share URLs, labels, and privacy-safe content
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
