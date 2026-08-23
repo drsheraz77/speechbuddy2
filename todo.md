@@ -510,6 +510,12 @@
 - [x] Add a mobile-friendly privacy summary and readable stacked collection disclosures
 - [x] Add regression coverage for removed scoring logic, error recovery, dialog accessibility, and privacy readability
 
+## Development Preview WebSocket Connection
+
+- [x] Inspect the Vite development server and proxy HMR configuration for the preview WebSocket failure
+- [x] Apply a preview-safe HMR connection fix without changing production behavior
+- [x] Verify browser-console recovery and add regression coverage for the development configuration
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis

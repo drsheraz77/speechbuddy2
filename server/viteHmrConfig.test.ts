@@ -1,0 +1,14 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const viteMiddlewareSource = readFileSync(resolve(import.meta.dirname, "_core/vite.ts"), "utf8");
+
+describe("managed preview Vite configuration", () => {
+  it("disables unsupported HMR WebSockets while retaining middleware mode", () => {
+    expect(viteMiddlewareSource).toContain("middlewareMode: true");
+    expect(viteMiddlewareSource).toContain("hmr: false");
+    expect(viteMiddlewareSource).toContain("managed preview proxies HTTP");
+    expect(viteMiddlewareSource).not.toContain("hmr: { server }");
+  });
+});

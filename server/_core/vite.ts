@@ -9,7 +9,11 @@ import viteConfig from "../../vite.config";
 export async function setupVite(app: Express, server: Server) {
   const serverOptions = {
     middlewareMode: true,
-    hmr: { server },
+    // The managed preview proxies HTTP to this Express server but does not
+    // reliably forward Vite's direct WebSocket endpoint. Disable HMR in this
+    // middleware setup so preview users do not receive repeated socket errors.
+    // File changes still refresh through the managed development-server cycle.
+    hmr: false,
     allowedHosts: true as const,
   };
 
