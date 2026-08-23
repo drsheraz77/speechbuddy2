@@ -74,10 +74,11 @@ describe("optional advanced vocabulary streak unlocks", () => {
     expect(targetPracticeSource).toContain("created on your device and is never uploaded");
   });
 
-  it("adds subtle decorative confetti only when reduced motion is not requested", () => {
+  it("adds subtle decorative confetti only when reduced motion or calm practice is not requested", () => {
     expect(targetPracticeSource).toContain("UNLOCK_CONFETTI");
     expect(targetPracticeSource).toContain('data-testid="advanced-unlock-confetti"');
-    expect(targetPracticeSource).toContain("!reduceMotion &&");
+    expect(targetPracticeSource).toContain("const shouldReduceMotion = reduceMotion || calmPractice");
+    expect(targetPracticeSource).toContain("!shouldReduceMotion &&");
     expect(targetPracticeSource).toContain("pointer-events-none");
     expect(targetPracticeSource).toContain("aria-hidden=\"true\"");
     expect(targetPracticeSource).toContain("opacity: [0, 0.8, 0]");

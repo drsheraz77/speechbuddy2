@@ -540,6 +540,13 @@
 - [x] Map research findings to current SpeechBuddy capabilities and non-diagnostic improvement gaps
 - [x] Deliver a prioritized evidence-informed improvement roadmap with citations and research limitations
 
+## Parent-Controlled Accessibility Modes
+
+- [x] Audit existing parent settings, reduced-motion handling, sound controls, and practice presentation patterns
+- [x] Add persisted parent controls for calmer practice, reduced sound, and reduced celebration/reward display
+- [x] Apply accessibility modes to key practice and unlock-celebration experiences without restricting core practice
+- [x] Add regression coverage for preference persistence, accessible settings controls, and local-only behavior
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis

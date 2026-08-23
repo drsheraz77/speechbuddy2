@@ -16,6 +16,7 @@ import {
   type TargetSelection,
   type WordPosition,
 } from "@/lib/localPractice";
+import { readCelebrationSoundMuted, saveCelebrationSoundMuted } from "@/lib/celebrationSound";
 
 const AGE_BANDS = [
   ["under-3", "Under 3"], ["3-4", "3–4"], ["5-6", "5–6"], ["7-8", "7–8"], ["9-plus", "9+"],
@@ -30,6 +31,9 @@ export default function ParentPracticeSetup() {
   const [sessionMinutes, setSessionMinutes] = useState<5 | 10 | 15>(active?.sessionMinutes ?? 10);
   const [targets, setTargets] = useState<TargetSelection[]>(active?.targets ?? []);
   const [remoteSimilarityOptIn, setRemoteSimilarityOptIn] = useState(active?.remoteSimilarityOptIn ?? false);
+  const [calmPractice, setCalmPractice] = useState(active?.calmPractice ?? false);
+  const [reducedCelebrations, setReducedCelebrations] = useState(active?.reducedCelebrations ?? false);
+  const [celebrationSoundMuted, setCelebrationSoundMuted] = useState(readCelebrationSoundMuted);
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => { void purgeExpiredLocalRecordings(); }, []);
@@ -44,8 +48,8 @@ export default function ParentPracticeSetup() {
       return;
     }
     const profile = editingId
-      ? { id: editingId, firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, createdAt: state.children.find((child) => child.id === editingId)?.createdAt ?? new Date().toISOString() }
-      : createChildProfile({ firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn });
+      ? { id: editingId, firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, calmPractice, reducedCelebrations, createdAt: state.children.find((child) => child.id === editingId)?.createdAt ?? new Date().toISOString() }
+      : createChildProfile({ firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, calmPractice, reducedCelebrations });
     const next = {
       ...state,
       activeChildId: profile.id,
@@ -62,11 +66,11 @@ export default function ParentPracticeSetup() {
     setTargets((current) => current.map((target) => target.phoneme === phoneme ? { ...target, [key]: value } : target));
 
   const selectChild = (child: LocalChildProfile) => {
-    setEditingId(child.id); setFirstName(child.firstName); setAgeBand(child.ageBand); setSessionMinutes(child.sessionMinutes); setTargets(child.targets); setRemoteSimilarityOptIn(child.remoteSimilarityOptIn ?? false);
+    setEditingId(child.id); setFirstName(child.firstName); setAgeBand(child.ageBand); setSessionMinutes(child.sessionMinutes); setTargets(child.targets); setRemoteSimilarityOptIn(child.remoteSimilarityOptIn ?? false); setCalmPractice(child.calmPractice ?? false); setReducedCelebrations(child.reducedCelebrations ?? false);
     const next = { ...state, activeChildId: child.id }; setState(next); saveLocalPracticeState(next); setNotice(null);
   };
 
-  const createAnother = () => { setEditingId(null); setFirstName(""); setAgeBand("5-6"); setSessionMinutes(10); setTargets([]); setRemoteSimilarityOptIn(false); setNotice(null); };
+  const createAnother = () => { setEditingId(null); setFirstName(""); setAgeBand("5-6"); setSessionMinutes(10); setTargets([]); setRemoteSimilarityOptIn(false); setCalmPractice(false); setReducedCelebrations(false); setNotice(null); };
 
   return <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 pb-12">
     <header className="bg-gradient-to-r from-purple-600 to-pink-500 px-4 py-5 text-white">
@@ -102,6 +106,16 @@ export default function ParentPracticeSetup() {
       <section className="rounded-3xl border border-blue-200 bg-blue-50 p-5 shadow-sm">
         <h2 className="text-lg font-black text-blue-950">Optional remote practice comparison</h2><p className="mt-1 text-sm leading-6 text-blue-900">By default, recordings stay only on this device. If you enable this optional parent setting, you can choose to send one recording at a time for a transcription-based practice similarity cue. SpeechBuddy does not save the audio or transcript after the response. It is not a clinical assessment, diagnosis, or pass/fail result.</p>
         <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border border-blue-200 bg-white p-4 text-sm font-semibold text-blue-950"><input type="checkbox" checked={remoteSimilarityOptIn} onChange={(event) => setRemoteSimilarityOptIn(event.target.checked)} className="mt-1 h-5 w-5 accent-blue-600" /><span>I am a parent or guardian and I choose to enable this optional one-time remote comparison for this child profile.</span></label>
+      </section>
+
+      <section className="rounded-3xl border border-teal-200 bg-teal-50 p-5 shadow-sm" aria-labelledby="accessibility-modes-title">
+        <h2 id="accessibility-modes-title" className="text-lg font-black text-teal-950">Accessibility modes</h2>
+        <p className="mt-1 text-sm leading-6 text-teal-900">Parent controls for a calmer, lower-sensory practice experience. They are saved only on this device and never limit core target-word practice.</p>
+        <div className="mt-4 space-y-3">
+          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-teal-200 bg-white p-4 text-sm text-teal-950"><input type="checkbox" checked={calmPractice} onChange={(event) => setCalmPractice(event.target.checked)} className="mt-1 h-5 w-5 accent-teal-700" /><span><span className="font-black">Calm practice mode</span><span className="mt-1 block leading-5">Uses calmer surfaces and reduces non-essential motion during target-sound practice. Model playback, recording, and parent marks remain available.</span></span></label>
+          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-teal-200 bg-white p-4 text-sm text-teal-950"><input type="checkbox" checked={celebrationSoundMuted} onChange={(event) => { const muted = event.target.checked; setCelebrationSoundMuted(muted); saveCelebrationSoundMuted(muted); }} className="mt-1 h-5 w-5 accent-teal-700" /><span><span className="font-black">Mute celebration sounds</span><span className="mt-1 block leading-5">Keeps the brief local unlock sound off. This browser-only preference applies to every local profile on this device.</span></span></label>
+          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-teal-200 bg-white p-4 text-sm text-teal-950"><input type="checkbox" checked={reducedCelebrations} onChange={(event) => setReducedCelebrations(event.target.checked)} className="mt-1 h-5 w-5 accent-teal-700" /><span><span className="font-black">Reduce celebration displays</span><span className="mt-1 block leading-5">Skips optional vocabulary popups and confetti. Newly available packs remain visible in these parent settings.</span></span></label>
+        </div>
       </section>
 
       {notice && <p role="status" className="rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-800">{notice}</p>}

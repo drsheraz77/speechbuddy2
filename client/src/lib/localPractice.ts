@@ -22,6 +22,9 @@ export type LocalChildProfile = {
   targets: TargetSelection[];
   sessionMinutes: 5 | 10 | 15;
   remoteSimilarityOptIn: boolean;
+  /** Parent-controlled accessibility preferences stored only in local practice state. */
+  calmPractice?: boolean;
+  reducedCelebrations?: boolean;
   celebratedAdvancedPackIds?: string[];
   createdAt: string;
 };
@@ -91,7 +94,7 @@ export function readLocalPracticeState(): LocalPracticeState {
   try {
     const parsed = JSON.parse(window.localStorage.getItem(LOCAL_PRACTICE_STORAGE_KEY) ?? "null");
     if (!parsed || !Array.isArray(parsed.children) || !Array.isArray(parsed.attempts)) return emptyState;
-    return { activeChildId: parsed.activeChildId ?? null, children: parsed.children.map((child: LocalChildProfile) => ({ ...child, remoteSimilarityOptIn: child.remoteSimilarityOptIn === true, celebratedAdvancedPackIds: Array.isArray(child.celebratedAdvancedPackIds) ? child.celebratedAdvancedPackIds : [] })), attempts: parsed.attempts };
+    return { activeChildId: parsed.activeChildId ?? null, children: parsed.children.map((child: LocalChildProfile) => ({ ...child, remoteSimilarityOptIn: child.remoteSimilarityOptIn === true, calmPractice: child.calmPractice === true, reducedCelebrations: child.reducedCelebrations === true, celebratedAdvancedPackIds: Array.isArray(child.celebratedAdvancedPackIds) ? child.celebratedAdvancedPackIds : [] })), attempts: parsed.attempts };
   } catch {
     return emptyState;
   }
