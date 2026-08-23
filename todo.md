@@ -496,6 +496,12 @@
 - [x] Add accessible X/Twitter and Facebook sharing shortcuts beside the generic share action
 - [x] Add regression coverage for platform share URLs, labels, and privacy-safe content
 
+## Neutral Application Audit and Improvement Recommendations
+
+- [x] Audit live user flows, responsive presentation, accessibility, and operational signals
+- [x] Audit code-level privacy, child-safety boundaries, and maintainability controls
+- [x] Deliver a prioritized neutral improvement recommendation report with evidence and limitations
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
