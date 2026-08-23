@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { AlertTriangle, RotateCcw } from "lucide-react";
+import { AlertTriangle, Home, RotateCcw } from "lucide-react";
 import { Component, ReactNode } from "react";
 
 interface Props {
@@ -8,50 +8,51 @@ interface Props {
 
 interface State {
   hasError: boolean;
-  error: Error | null;
 }
 
 class ErrorBoundary extends Component<Props, State> {
   constructor(props: Props) {
     super(props);
-    this.state = { hasError: false, error: null };
+    this.state = { hasError: false };
   }
 
-  static getDerivedStateFromError(error: Error): State {
-    return { hasError: true, error };
+  static getDerivedStateFromError(): State {
+    return { hasError: true };
   }
 
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex items-center justify-center min-h-screen p-8 bg-background">
-          <div className="flex flex-col items-center w-full max-w-2xl p-8">
+        <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 p-6" role="alert" aria-live="assertive">
+          <div className="flex w-full max-w-md flex-col items-center rounded-3xl border border-purple-100 bg-white p-8 text-center shadow-sm">
             <AlertTriangle
               size={48}
-              className="text-destructive mb-6 flex-shrink-0"
+              className="mb-5 shrink-0 text-amber-500"
+              aria-hidden="true"
             />
 
-            <h2 className="text-xl mb-4">An unexpected error occurred.</h2>
+            <h1 className="text-2xl font-black text-gray-900">Let’s get back to SpeechBuddy</h1>
+            <p className="mt-3 text-sm leading-6 text-gray-600">Something on this page did not load. You can safely try again, or return home and choose another activity.</p>
+            <p className="mt-3 rounded-2xl bg-purple-50 px-4 py-3 text-xs font-semibold leading-5 text-purple-900">Local practice recordings and parent notes stay in this browser unless a parent has chosen an optional one-time comparison.</p>
 
-            <div className="p-4 w-full rounded bg-muted overflow-auto mb-6">
-              <pre className="text-sm text-muted-foreground whitespace-break-spaces">
-                {this.state.error?.stack}
-              </pre>
-            </div>
-
-            <button
-              onClick={() => window.location.reload()}
-              className={cn(
-                "flex items-center gap-2 px-4 py-2 rounded-lg",
-                "bg-primary text-primary-foreground",
-                "hover:opacity-90 cursor-pointer"
-              )}
-            >
+            <div className="mt-6 grid w-full gap-3 sm:grid-cols-2">
+              <button
+                onClick={() => window.location.reload()}
+                className={cn(
+                  "flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 py-3",
+                  "bg-purple-600 font-black text-white hover:bg-purple-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700"
+                )}
+              >
               <RotateCcw size={16} />
-              Reload Page
-            </button>
+                Try again
+              </button>
+              <a href="/" className="flex min-h-12 items-center justify-center gap-2 rounded-xl border border-purple-200 bg-white px-4 py-3 font-black text-purple-800 hover:bg-purple-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700">
+                <Home size={16} aria-hidden="true" />
+                Return home
+              </a>
+            </div>
           </div>
-        </div>
+        </main>
       );
     }
 

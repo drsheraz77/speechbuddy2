@@ -85,16 +85,17 @@ describe("optional advanced vocabulary streak unlocks", () => {
     expect(targetPracticeSource).toContain("never a child’s name, recording, or score");
   });
 
-  it("keeps the parent share action and fades the popup away automatically after the confetti settles", () => {
+  it("keeps the parent share action open in an accessible dialog until a parent closes it", () => {
     expect(targetPracticeSource).toContain('aria-label="Share this parent achievement"');
     expect(targetPracticeSource).toContain("navigator.share");
     expect(targetPracticeSource).toContain("navigator.clipboard.writeText");
-    expect(targetPracticeSource).toContain("UNLOCK_POPUP_AUTO_DISMISS_MS = 3_800");
-    expect(targetPracticeSource).toContain("window.setTimeout");
-    expect(targetPracticeSource).toContain("window.clearTimeout");
-    expect(targetPracticeSource).toContain("setUnlockCelebration(null)");
-    expect(targetPracticeSource).toContain("duration: reduceMotion ? 0 : 0.32");
-    expect(targetPracticeSource).toContain("This popup fades away after the confetti settles.");
+    expect(targetPracticeSource).toContain("<Dialog open={Boolean(unlockCelebration)}");
+    expect(targetPracticeSource).toContain("<DialogContent showCloseButton");
+    expect(targetPracticeSource).toContain("<DialogClose asChild>");
+    expect(targetPracticeSource).toContain("onOpenChange={(open) => { if (!open) closeUnlockCelebration(); }}");
+    expect(targetPracticeSource).not.toContain("UNLOCK_POPUP_AUTO_DISMISS_MS");
+    expect(targetPracticeSource).not.toContain("This popup fades away after the confetti settles.");
+    expect(targetPracticeSource).toContain("Take your time to celebrate or share.");
     expect(targetPracticeSource).toContain("never a child’s name, recording, or score");
   });
 

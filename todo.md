@@ -502,6 +502,14 @@
 - [x] Audit code-level privacy, child-safety boundaries, and maintainability controls
 - [x] Deliver a prioritized neutral improvement recommendation report with evidence and limitations
 
+## Audit Remediation: Reliability, Accessibility, and Privacy Readability
+
+- [x] Remove unreachable legacy automated scoring, transcription, upload, and persistence code
+- [x] Replace the error fallback stack trace with a safe parent-friendly recovery experience
+- [x] Improve unlock-dialog focus behavior, keyboard closing, and non-timed access to sharing controls
+- [x] Add a mobile-friendly privacy summary and readable stacked collection disclosures
+- [x] Add regression coverage for removed scoring logic, error recovery, dialog accessibility, and privacy readability
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis

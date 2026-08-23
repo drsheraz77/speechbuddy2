@@ -1,9 +1,9 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import type { TrpcContext } from "./_core/context";
 
-vi.mock("./storage", () => ({ storagePut: vi.fn() }));
-vi.mock("./_core/voiceTranscription", () => ({ transcribeAudio: vi.fn(), transcribeAudioBuffer: vi.fn() }));
-vi.mock("./_core/llm", () => ({ invokeLLM: vi.fn() }));
+vi.mock("./_core/voiceTranscription", () => ({ transcribeAudioBuffer: vi.fn() }));
 
 function makeCtx(): TrpcContext {
   return {
@@ -13,21 +13,15 @@ function makeCtx(): TrpcContext {
   };
 }
 
-describe("voice.submitAttempt privacy safeguard", () => {
-  it("blocks server audio upload and automated speech scoring", async () => {
-    const { appRouter } = await import("./routers");
-    const { storagePut } = await import("./storage");
-    const { transcribeAudio } = await import("./_core/voiceTranscription");
-    const { invokeLLM } = await import("./_core/llm");
-    const caller = appRouter.createCaller(makeCtx());
+const routerSource = readFileSync(resolve(import.meta.dirname, "routers.ts"), "utf8");
 
-    await expect(caller.voice.submitAttempt({ targetWord: "cat", audioBase64: "YXVkaW8=", mimeType: "audio/webm" })).rejects.toMatchObject({
-      code: "FORBIDDEN",
-      message: expect.stringContaining("on this device"),
-    });
-    expect(storagePut).not.toHaveBeenCalled();
-    expect(transcribeAudio).not.toHaveBeenCalled();
-    expect(invokeLLM).not.toHaveBeenCalled();
+describe("voice practice privacy safeguards", () => {
+  it("removes the inactive automated scoring, upload, and persistence route", () => {
+    expect(routerSource).not.toContain("submitAttempt:");
+    expect(routerSource).not.toContain("voice-attempts/");
+    expect(routerSource).not.toContain("saveVoiceAttempt(");
+    expect(routerSource).not.toContain("invokeLLM");
+    expect(routerSource).not.toContain("transcribeAudio(");
   });
 
   it("requires parent consent and returns a non-persistent transcription similarity cue", async () => {
