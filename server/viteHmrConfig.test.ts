@@ -11,4 +11,10 @@ describe("managed preview Vite configuration", () => {
     expect(viteMiddlewareSource).toContain("managed preview proxies HTTP");
     expect(viteMiddlewareSource).not.toContain("hmr: { server }");
   });
+
+  it("removes the injected Vite client from proxied preview HTML", () => {
+    expect(viteMiddlewareSource).toContain("const transformedPage = await vite.transformIndexHtml");
+    expect(viteMiddlewareSource).toContain("src=\"/@vite/client\"");
+    expect(viteMiddlewareSource).toContain("manual refresh continue to work");
+  });
 });

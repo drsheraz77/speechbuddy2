@@ -42,7 +42,15 @@ export async function setupVite(app: Express, server: Server) {
         `src="/src/main.tsx"`,
         `src="/src/main.tsx?v=${nanoid()}"`
       );
-      const page = await vite.transformIndexHtml(url, template);
+      const transformedPage = await vite.transformIndexHtml(url, template);
+      // Vite still injects its HMR client into transformed HTML in middleware
+      // mode. The managed preview has no WebSocket proxy for that client, so
+      // omit the injected script after transformation. Module loading and
+      // manual refresh continue to work without the unavailable HMR channel.
+      const page = transformedPage.replace(
+        '<script type="module" src="/@vite/client"></script>',
+        ""
+      );
       res.status(200).set({ "Content-Type": "text/html" }).end(page);
     } catch (e) {
       vite.ssrFixStacktrace(e as Error);

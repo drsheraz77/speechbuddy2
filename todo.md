@@ -516,6 +516,12 @@
 - [x] Apply a preview-safe HMR connection fix without changing production behavior
 - [x] Verify browser-console recovery and add regression coverage for the development configuration
 
+## Active Preview Vite Client WebSocket Follow-up
+
+- [x] Inspect the Vite client code currently served to the preview and identify why it still attempts a WebSocket connection
+- [x] Apply the active-preview Vite client configuration or fallback remedy
+- [x] Verify a forced fresh preview load has no Vite WebSocket error and add regression coverage
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
