@@ -528,6 +528,12 @@
 - [x] Apply a cache-resilient preview remedy for the legacy Vite client connection attempt
 - [x] Verify clean browser-console behavior after an existing-session-style preview load and add regression coverage
 
+## Managed Preview Runtime Vite Error Reporting
+
+- [x] Inspect active preview error collection to isolate the unavailable Vite HMR connection message
+- [x] Add a narrow safeguard that suppresses only this known preview-runtime development message
+- [x] Verify application errors remain reportable and add regression coverage for the safeguard
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis

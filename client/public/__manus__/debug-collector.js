@@ -113,6 +113,19 @@
     return result;
   }
 
+  function isManagedPreviewViteHmrMessage(args) {
+    try {
+      if (location.search.indexOf("from_webdev=1") === -1) return false;
+      var message = Array.prototype.slice.call(args).map(function (arg) {
+        return arg && arg.message ? String(arg.message) : String(arg);
+      }).join(" ");
+      return message.indexOf("[vite] failed to connect to websocket.") !== -1 &&
+        message.indexOf("localhost:5173") !== -1;
+    } catch (e) {
+      return false;
+    }
+  }
+
   function pruneBuffer(buffer, maxSize) {
     if (buffer.length > maxSize) buffer.splice(0, buffer.length - maxSize);
   }
@@ -383,6 +396,11 @@
   ["log", "debug", "info", "warn", "error"].forEach(function (method) {
     console[method] = function () {
       var args = Array.prototype.slice.call(arguments);
+
+      // The managed preview intentionally has no Vite HMR WebSocket proxy.
+      // Do not surface this specific development-only connection notice as an
+      // application error; all other console errors remain visible and reported.
+      if (method === "error" && isManagedPreviewViteHmrMessage(args)) return;
 
       var entry = {
         timestamp: Date.now(),
