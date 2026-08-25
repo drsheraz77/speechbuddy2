@@ -589,6 +589,14 @@
 - [x] Add a parent-authorized clinician-review preparation handoff for uncertain AI-assisted comparisons
 - [x] Add regression coverage for explicit consent, no-retention behavior, output limitations, and safety messaging
 
+## AI Word-Match Parent Experience
+
+- [x] Audit current AI word-match state, session attempt data, animation patterns, and parent safety controls
+- [x] Add a reduced-motion-aware processing indicator while the one-time AI word-match cue is running
+- [x] Add a parent-only current-session summary of AI word-match statuses and transcriptions without persistence
+- [x] Add a dismissible parent interpretation guide with SLP escalation guidance
+- [x] Add regression coverage for processing state, session-only history, guide controls, and privacy boundaries
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
