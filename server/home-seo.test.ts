@@ -26,7 +26,7 @@ describe("homepage SEO requirements", () => {
   });
 
   it("sets the homepage document title and descriptive H2 within the requested limit", () => {
-    const h2 = "Fun speech therapy games and lessons for kids";
+    const h2 = "Four activity types, six short lessons, and parent-guided practice";
 
     expect(homePage).toContain(`document.title = HOME_DOCUMENT_TITLE`);
     expect(homePage).toContain(h2);

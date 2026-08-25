@@ -619,7 +619,7 @@ export default function Exercises() {
             <h1 className="text-lg font-black text-slate-900"><span aria-hidden="true" className="mr-1 text-violet-700">✦</span>Exercises</h1>
             <p className="text-xs text-gray-500">
               {activeExercise === "hub"
-                ? "Choose an exercise type"
+                ? "Four activity types with their own short practice paths"
                 : EXERCISE_CARDS.find((c) => c.id === activeExercise)?.title}
             </p>
           </div>

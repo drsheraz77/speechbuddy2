@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { DonationModal } from "@/components/DonationModal";
 
-const HOME_DOCUMENT_TITLE = "SpeechBuddy | Fun Speech Therapy Games and Lessons for Kids";
+const HOME_DOCUMENT_TITLE = "SpeechBuddy | Parent-Guided Speech Practice for Kids";
 
 export default function Home() {
   const { isAuthenticated, loading } = useAuth();
@@ -96,7 +96,7 @@ export default function Home() {
                   {displayName} 👋
                 </h1>
                 <h2 className="mt-1 text-sm font-bold text-purple-100">
-                  Fun speech therapy games and lessons for kids
+                  Four activity types, six short lessons, and parent-guided practice
                 </h2>
               </div>
               <motion.div

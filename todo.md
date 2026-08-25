@@ -568,6 +568,13 @@
 - [x] Add interactive range controls and responsive charts to the progress dashboard
 - [x] Add regression coverage for chart data, range controls, and accessible chart context
 
+## Public Content Accuracy and Privacy Domain Correction
+
+- [x] Audit public exercise and lesson marketing claims against delivered web content
+- [x] Replace unsupported promotional copy with verified exercise, lesson, and practice descriptions
+- [x] Replace all incorrect getspeechbuddy.com references with speechbuddy.org in public privacy content
+- [x] Add regression coverage for truthful public claims and correct privacy-policy domain references
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
