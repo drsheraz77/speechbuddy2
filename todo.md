@@ -611,6 +611,13 @@
 - [x] Add optional local sing-along recording, parent-authorized one-time AI lyric-match, and clinician-review support
 - [x] Add regression coverage for consent, no-retention behavior, output limitations, and parent guidance
 
+## Sing-Along Parent Review and Matched-Word Celebration
+
+- [x] Audit sing-along AI cue data and current local session-summary persistence boundaries
+- [x] Add parent-controlled saving of limited song-word match notes without retaining audio
+- [x] Add explicit local playback before AI submission and a reduced-motion-aware expected-word-match celebration
+- [x] Add regression coverage for saved-note limits, playback, celebration behavior, and privacy boundaries
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis

@@ -13,10 +13,11 @@ describe("local pronunciation progress history", () => {
     expect(historySource).toContain("Parent mark:");
   });
 
-  it("labels optional cues as non-diagnostic and does not render retained child audio or transcript data", () => {
+  it("labels optional cues as non-diagnostic and does not render retained child audio", () => {
     expect(historySource).toContain("not a clinical pronunciation score");
     expect(historySource).toContain("limited practice cue");
     expect(historySource).not.toContain("audioBase64");
-    expect(historySource).not.toContain("transcription");
+    expect(historySource).toContain("Saved sing-along word notes");
+    expect(historySource).toContain("audio was not saved");
   });
 });

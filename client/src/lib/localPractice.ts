@@ -20,6 +20,18 @@ export type ParentFocusWord = {
   flaggedAt: string;
 };
 
+/** Parent-saved song-word note. Audio, source recording identifiers, and scores are deliberately excluded. */
+export type ParentSongWordMatchNote = {
+  id: string;
+  songId: string;
+  songTitle: string;
+  songEmoji: string;
+  expectedWord: string;
+  transcribedWord: string;
+  wordMatchStatus: "expected_word_transcribed" | "different_or_unclear_word_transcribed" | "no_clear_word_transcribed";
+  savedAt: string;
+};
+
 export type TargetSelection = {
   phoneme: string;
   position: WordPosition;
@@ -37,6 +49,7 @@ export type LocalChildProfile = {
   calmPractice?: boolean;
   reducedCelebrations?: boolean;
   focusWords?: ParentFocusWord[];
+  songWordMatchNotes?: ParentSongWordMatchNote[];
   celebratedAdvancedPackIds?: string[];
   createdAt: string;
 };
@@ -126,7 +139,7 @@ export function readLocalPracticeState(): LocalPracticeState {
   try {
     const parsed = JSON.parse(window.localStorage.getItem(LOCAL_PRACTICE_STORAGE_KEY) ?? "null");
     if (!parsed || !Array.isArray(parsed.children) || !Array.isArray(parsed.attempts)) return emptyState;
-    return { activeChildId: parsed.activeChildId ?? null, children: parsed.children.map((child: LocalChildProfile) => ({ ...child, remoteSimilarityOptIn: child.remoteSimilarityOptIn === true, calmPractice: child.calmPractice === true, reducedCelebrations: child.reducedCelebrations === true, focusWords: Array.isArray(child.focusWords) ? child.focusWords.filter((word) => word && typeof word.word === "string" && typeof word.phoneme === "string" && typeof word.position === "string" && typeof word.level === "string").map((word) => ({ id: String(word.id), word: word.word, emoji: typeof word.emoji === "string" ? word.emoji : "⭐", phoneme: word.phoneme, position: word.position as Exclude<WordPosition, "all">, level: word.level as PracticeLevel, flaggedAt: typeof word.flaggedAt === "string" ? word.flaggedAt : new Date().toISOString() })) : [], celebratedAdvancedPackIds: Array.isArray(child.celebratedAdvancedPackIds) ? child.celebratedAdvancedPackIds : [] })), attempts: parsed.attempts };
+    return { activeChildId: parsed.activeChildId ?? null, children: parsed.children.map((child: LocalChildProfile) => ({ ...child, remoteSimilarityOptIn: child.remoteSimilarityOptIn === true, calmPractice: child.calmPractice === true, reducedCelebrations: child.reducedCelebrations === true, focusWords: Array.isArray(child.focusWords) ? child.focusWords.filter((word) => word && typeof word.word === "string" && typeof word.phoneme === "string" && typeof word.position === "string" && typeof word.level === "string").map((word) => ({ id: String(word.id), word: word.word, emoji: typeof word.emoji === "string" ? word.emoji : "⭐", phoneme: word.phoneme, position: word.position as Exclude<WordPosition, "all">, level: word.level as PracticeLevel, flaggedAt: typeof word.flaggedAt === "string" ? word.flaggedAt : new Date().toISOString() })) : [], songWordMatchNotes: Array.isArray(child.songWordMatchNotes) ? child.songWordMatchNotes.filter((note) => note && typeof note.songId === "string" && typeof note.songTitle === "string" && typeof note.expectedWord === "string" && typeof note.transcribedWord === "string" && typeof note.wordMatchStatus === "string").slice(-20).map((note) => ({ id: String(note.id), songId: note.songId, songTitle: note.songTitle, songEmoji: typeof note.songEmoji === "string" ? note.songEmoji : "🎵", expectedWord: note.expectedWord, transcribedWord: note.transcribedWord, wordMatchStatus: note.wordMatchStatus as ParentSongWordMatchNote["wordMatchStatus"], savedAt: typeof note.savedAt === "string" ? note.savedAt : new Date().toISOString() })) : [], celebratedAdvancedPackIds: Array.isArray(child.celebratedAdvancedPackIds) ? child.celebratedAdvancedPackIds : [] })), attempts: parsed.attempts };
   } catch {
     return emptyState;
   }

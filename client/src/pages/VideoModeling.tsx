@@ -15,6 +15,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
 import { VoiceRecorder, type RecordingResult } from "@/components/VoiceRecorder";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { getActiveChild, readLocalPracticeState, saveLocalPracticeState } from "@/lib/localPractice";
 import { trpc } from "@/lib/trpc";
 
 // ── Playlist ──────────────────────────────────────────────────────────────────
@@ -296,7 +297,12 @@ export default function VideoModeling() {
   const [singAlongRecording, setSingAlongRecording] = useState<RecordingResult | null>(null);
   const [parentApprovedLyricCue, setParentApprovedLyricCue] = useState(false);
   const [lyricGuideOpen, setLyricGuideOpen] = useState(false);
+  const [songWordCelebration, setSongWordCelebration] = useState(false);
+  const [songNoteMessage, setSongNoteMessage] = useState<string | null>(null);
+  const [songNoteSaved, setSongNoteSaved] = useState(false);
   const elapsedTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const songWordCelebrationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const localSongAudioRef = useRef<HTMLAudioElement>(null);
   const lyricMatch = trpc.voice.comparePronunciation.useMutation();
 
   const CATEGORIES: ("All" | SongCategory)[] = ["All", "Nursery Rhymes", "Animal Sounds", "Action Songs", "Counting Songs"];
@@ -373,6 +379,7 @@ export default function VideoModeling() {
   useEffect(() => () => {
     if (celebrateTimerRef.current) clearTimeout(celebrateTimerRef.current);
     if (elapsedTimerRef.current) clearInterval(elapsedTimerRef.current);
+    if (songWordCelebrationTimerRef.current) clearTimeout(songWordCelebrationTimerRef.current);
   }, []);
 
   const handlePickVideo = (idx: number) => {
@@ -380,6 +387,9 @@ export default function VideoModeling() {
     lyricMatch.reset();
     setSingAlongRecording(null);
     setParentApprovedLyricCue(false);
+    setSongWordCelebration(false);
+    setSongNoteMessage(null);
+    setSongNoteSaved(false);
     setActiveIdx(idx);
     setPageState("watching");
     setNoteKey((k) => k + 1);
@@ -390,12 +400,38 @@ export default function VideoModeling() {
     lyricMatch.reset();
     setSingAlongRecording(null);
     setParentApprovedLyricCue(false);
+    setSongWordCelebration(false);
+    setSongNoteMessage(null);
+    setSongNoteSaved(false);
     setPageState("playlist");
   };
 
   const requestLyricMatch = () => {
     if (!singAlongRecording || !parentApprovedLyricCue) return;
-    lyricMatch.mutate({ targetWord: activeCueWord, audioBase64: singAlongRecording.audioBase64, mimeType: singAlongRecording.mimeType, parentConsent: true });
+    setSongNoteMessage(null);
+    setSongNoteSaved(false);
+    lyricMatch.mutate({ targetWord: activeCueWord, audioBase64: singAlongRecording.audioBase64, mimeType: singAlongRecording.mimeType, parentConsent: true }, {
+      onSuccess: (data) => {
+        if (data.wordMatchStatus !== "expected_word_transcribed") return;
+        setSongWordCelebration(true);
+        if (!prefersReducedMotion) fireConfetti();
+        if (songWordCelebrationTimerRef.current) clearTimeout(songWordCelebrationTimerRef.current);
+        songWordCelebrationTimerRef.current = setTimeout(() => setSongWordCelebration(false), 2800);
+      },
+    });
+  };
+
+  const saveSongWordMatchNote = () => {
+    if (!lyricMatch.data || songNoteSaved) return;
+    const state = readLocalPracticeState();
+    const child = getActiveChild(state);
+    if (!child) { setSongNoteMessage("Set up a parent profile first to save a local song-word note."); return; }
+    const note = { id: crypto.randomUUID(), songId: activeVideo.id, songTitle: activeVideo.title, songEmoji: activeVideo.emoji, expectedWord: activeCueWord, transcribedWord: lyricMatch.data.transcription, wordMatchStatus: lyricMatch.data.wordMatchStatus as "expected_word_transcribed" | "different_or_unclear_word_transcribed" | "no_clear_word_transcribed", savedAt: new Date().toISOString() };
+    const existing = child.songWordMatchNotes ?? [];
+    const next = { ...state, children: state.children.map((profile) => profile.id === child.id ? { ...profile, songWordMatchNotes: [...existing, note].slice(-20) } : profile) };
+    saveLocalPracticeState(next);
+    setSongNoteSaved(true);
+    setSongNoteMessage("Saved this limited song-word note locally for parent review. Audio was not saved.");
   };
 
   // YouTube embed URL with autoplay + JS API enabled
@@ -619,14 +655,16 @@ export default function VideoModeling() {
                   <button type="button" onClick={() => setLyricGuideOpen(true)} className="rounded-xl border border-blue-300 bg-white px-3 py-2 text-xs font-black text-blue-800">How to use this</button>
                 </div>
 
-                {!singAlongRecording ? <VoiceRecorder onResult={(result) => { lyricMatch.reset(); setSingAlongRecording(result); }} onCancel={() => setSingAlongRecording(null)} maxDurationMs={8_000} /> : <div className="mt-4 space-y-3 rounded-2xl bg-white p-3">
+                {!singAlongRecording ? <VoiceRecorder onResult={(result) => { lyricMatch.reset(); setSongNoteMessage(null); setSongNoteSaved(false); setSingAlongRecording(result); }} onCancel={() => setSingAlongRecording(null)} maxDurationMs={8_000} /> : <div className="mt-4 space-y-3 rounded-2xl bg-white p-3">
                   <p className="font-black text-blue-950">Local song-word recording ready</p>
-                  <audio controls src={`data:${singAlongRecording.mimeType};base64,${singAlongRecording.audioBase64}`} className="w-full" aria-label="Play local sing-along recording" />
+                  <audio ref={localSongAudioRef} controls src={`data:${singAlongRecording.mimeType};base64,${singAlongRecording.audioBase64}`} className="w-full" aria-label="Play local sing-along recording" />
+                  <button type="button" onClick={() => { void localSongAudioRef.current?.play(); }} className="w-full rounded-xl border border-blue-300 px-4 py-3 text-sm font-black text-blue-800">▶ Play recording before AI submission</button>
                   <label className="flex items-start gap-3 text-sm leading-5 text-blue-950"><input type="checkbox" checked={parentApprovedLyricCue} onChange={(event) => setParentApprovedLyricCue(event.target.checked)} className="mt-1 h-5 w-5 accent-blue-700"/><span>I am a parent or guardian. I choose to send this one recording for a one-time AI song-word transcription cue. I understand it is not a singing or pronunciation grade and the recording/transcript are not retained after the response.</span></label>
-                  <div className="grid gap-2 sm:grid-cols-2"><button type="button" onClick={requestLyricMatch} disabled={!parentApprovedLyricCue || lyricMatch.isPending} className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-black text-white disabled:opacity-50">{lyricMatch.isPending ? "Checking song word…" : "Run one-time AI word-match"}</button><button type="button" onClick={() => { lyricMatch.reset(); setSingAlongRecording(null); setParentApprovedLyricCue(false); }} className="rounded-xl border border-blue-300 px-4 py-3 text-sm font-black text-blue-800">Record again</button></div>
+                  <div className="grid gap-2 sm:grid-cols-2"><button type="button" onClick={requestLyricMatch} disabled={!parentApprovedLyricCue || lyricMatch.isPending} className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-black text-white disabled:opacity-50">{lyricMatch.isPending ? "Checking song word…" : "Run one-time AI word-match"}</button><button type="button" onClick={() => { lyricMatch.reset(); setSongNoteMessage(null); setSongNoteSaved(false); setSingAlongRecording(null); setParentApprovedLyricCue(false); }} className="rounded-xl border border-blue-300 px-4 py-3 text-sm font-black text-blue-800">Record again</button></div>
                 </div>}
                 {lyricMatch.isPending && <div role="status" aria-live="polite" className="mt-3 flex items-center gap-3 rounded-2xl bg-white p-3 text-sm font-bold text-blue-950"><motion.span aria-hidden="true" animate={prefersReducedMotion ? {} : { scale: [1, 1.16, 1], opacity: [0.72, 1, 0.72] }} transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }} className="grid h-10 w-10 place-items-center rounded-full bg-blue-600 text-xl text-white">🎤</motion.span><span>AI is checking one song word. This is not a singing grade.</span></div>}
-                {lyricMatch.data && <div role="status" className="mt-3 rounded-2xl bg-white p-3 text-sm text-blue-950"><p className="font-black">{lyricMatch.data.label}</p><p className="mt-1">Expected song word: “{activeCueWord}”</p><p className="mt-1">AI transcribed: “{lyricMatch.data.transcription || "No clear word detected"}”</p><p className="mt-2 text-xs leading-5 text-blue-800">{lyricMatch.data.reviewMessage}</p><p className="mt-2 text-xs leading-5 text-blue-800">{lyricMatch.data.limitation}</p><Link href="/parent-practice" className="mt-3 inline-block text-xs font-black text-blue-800 underline">Prepare a clinician review note if a trained listener is needed →</Link></div>}
+                {lyricMatch.data && <div role="status" className="mt-3 rounded-2xl bg-white p-3 text-sm text-blue-950"><p className="font-black">{lyricMatch.data.label}</p><p className="mt-1">Expected song word: “{activeCueWord}”</p><p className="mt-1">AI transcribed: “{lyricMatch.data.transcription || "No clear word detected"}”</p><p className="mt-2 text-xs leading-5 text-blue-800">{lyricMatch.data.reviewMessage}</p><p className="mt-2 text-xs leading-5 text-blue-800">{lyricMatch.data.limitation}</p><button type="button" onClick={saveSongWordMatchNote} disabled={songNoteSaved} className="mt-3 w-full rounded-xl border border-blue-300 px-4 py-3 text-sm font-black text-blue-800 disabled:cursor-not-allowed disabled:opacity-60">{songNoteSaved ? "Limited note saved for parent review" : "Save limited note for parent review"}</button>{songNoteMessage && <p role="status" className="mt-2 rounded-xl bg-sky-50 p-3 text-xs font-bold text-sky-900">{songNoteMessage}</p>}<Link href="/parent-practice" className="mt-3 inline-block text-xs font-black text-blue-800 underline">Prepare a clinician review note if a trained listener is needed →</Link></div>}
+                <AnimatePresence>{songWordCelebration && <motion.div data-testid="song-word-match-celebration" role="status" aria-live="polite" initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94, y: 10 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: prefersReducedMotion ? 0 : 0.25 }} className="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-center text-emerald-950"><p aria-hidden="true" className="text-4xl">🎉 🐻 🎵</p><p className="mt-1 font-black">The AI transcribed the expected song word!</p><p className="mt-1 text-xs leading-5">Celebrate taking part. This does not rate singing quality or confirm sound accuracy.</p></motion.div>}</AnimatePresence>
                 {lyricMatch.error && <p role="alert" className="mt-3 text-sm font-semibold text-red-700">{lyricMatch.error.message}</p>}
                 <p className="mt-3 text-xs leading-5 text-blue-800">This recording stays in this page until you leave or record again. It is not added to song progress or saved in practice history.</p>
                 <Dialog open={lyricGuideOpen} onOpenChange={setLyricGuideOpen}><DialogContent className="max-w-md rounded-3xl"><DialogTitle>How to use the AI song-word cue</DialogTitle><DialogDescription className="mt-3 space-y-3 text-sm leading-6 text-slate-700"><p>This optional tool checks whether AI transcribed one expected song word. It does not assess singing quality, pitch, rhythm, effort, a child’s communication ability, or whether a sound is clinically accurate.</p><p>Celebrate participation regardless of the cue. If you are unsure about a target sound, pause repeated drill practice and ask a qualified speech-language professional to listen and model it.</p><p>The recording and transcript are used only for the one-time response and are not retained by SpeechBuddy.</p></DialogDescription><DialogClose asChild><button type="button" className="mt-5 w-full rounded-2xl bg-blue-700 px-4 py-3 font-black text-white">I understand</button></DialogClose></DialogContent></Dialog>

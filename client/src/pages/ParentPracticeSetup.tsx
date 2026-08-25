@@ -14,6 +14,7 @@ import {
   saveLocalPracticeState,
   type LocalChildProfile,
   type ParentFocusWord,
+  type ParentSongWordMatchNote,
   type PracticeLevel,
   type TargetSelection,
   type WordPosition,
@@ -36,6 +37,7 @@ export default function ParentPracticeSetup() {
   const [calmPractice, setCalmPractice] = useState(active?.calmPractice ?? false);
   const [reducedCelebrations, setReducedCelebrations] = useState(active?.reducedCelebrations ?? false);
   const [focusWords, setFocusWords] = useState<ParentFocusWord[]>(active?.focusWords ?? []);
+  const [songWordMatchNotes, setSongWordMatchNotes] = useState<ParentSongWordMatchNote[]>(active?.songWordMatchNotes ?? []);
   const [celebrationSoundMuted, setCelebrationSoundMuted] = useState(readCelebrationSoundMuted);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -51,8 +53,8 @@ export default function ParentPracticeSetup() {
       return;
     }
     const profile = editingId
-      ? { id: editingId, firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, calmPractice, reducedCelebrations, focusWords, createdAt: state.children.find((child) => child.id === editingId)?.createdAt ?? new Date().toISOString() }
-      : createChildProfile({ firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, calmPractice, reducedCelebrations, focusWords });
+      ? { id: editingId, firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, calmPractice, reducedCelebrations, focusWords, songWordMatchNotes, createdAt: state.children.find((child) => child.id === editingId)?.createdAt ?? new Date().toISOString() }
+      : createChildProfile({ firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, calmPractice, reducedCelebrations, focusWords, songWordMatchNotes });
     const next = {
       ...state,
       activeChildId: profile.id,
@@ -69,13 +71,14 @@ export default function ParentPracticeSetup() {
     setTargets((current) => current.map((target) => target.phoneme === phoneme ? { ...target, [key]: value } : target));
 
   const selectChild = (child: LocalChildProfile) => {
-    setEditingId(child.id); setFirstName(child.firstName); setAgeBand(child.ageBand); setSessionMinutes(child.sessionMinutes); setTargets(child.targets); setRemoteSimilarityOptIn(child.remoteSimilarityOptIn ?? false); setCalmPractice(child.calmPractice ?? false); setReducedCelebrations(child.reducedCelebrations ?? false); setFocusWords(child.focusWords ?? []);
+    setEditingId(child.id); setFirstName(child.firstName); setAgeBand(child.ageBand); setSessionMinutes(child.sessionMinutes); setTargets(child.targets); setRemoteSimilarityOptIn(child.remoteSimilarityOptIn ?? false); setCalmPractice(child.calmPractice ?? false); setReducedCelebrations(child.reducedCelebrations ?? false); setFocusWords(child.focusWords ?? []); setSongWordMatchNotes(child.songWordMatchNotes ?? []);
     const next = { ...state, activeChildId: child.id }; setState(next); saveLocalPracticeState(next); setNotice(null);
   };
 
-  const createAnother = () => { setEditingId(null); setFirstName(""); setAgeBand("5-6"); setSessionMinutes(10); setTargets([]); setRemoteSimilarityOptIn(false); setCalmPractice(false); setReducedCelebrations(false); setFocusWords([]); setNotice(null); };
+  const createAnother = () => { setEditingId(null); setFirstName(""); setAgeBand("5-6"); setSessionMinutes(10); setTargets([]); setRemoteSimilarityOptIn(false); setCalmPractice(false); setReducedCelebrations(false); setFocusWords([]); setSongWordMatchNotes([]); setNotice(null); };
 
   const removeFocusWord = (focusId: string) => setFocusWords((current) => current.filter((focus) => focus.id !== focusId));
+  const removeSongWordMatchNote = (noteId: string) => setSongWordMatchNotes((current) => current.filter((note) => note.id !== noteId));
 
   const copyClinicianReviewNote = async () => {
     const profile = editingChild ?? active;
@@ -111,6 +114,8 @@ export default function ParentPracticeSetup() {
       </section>
 
       {focusWords.length > 0 && <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 shadow-sm" aria-labelledby="focus-words-title"><h2 id="focus-words-title" className="text-lg font-black text-amber-950">Starred focus words</h2><p className="mt-1 text-sm leading-6 text-amber-900">These parent-starred words appear first in future local practice. A star means “focus here next,” not that AI found an error.</p><div className="mt-4 space-y-2">{focusWords.map((focus) => <div key={focus.id} className="flex items-center justify-between gap-3 rounded-2xl bg-white p-3"><p className="font-black text-gray-800">⭐ {focus.emoji} {focus.word} <span className="text-xs font-semibold text-gray-500">/{focus.phoneme}/ · {focus.position}</span></p><button type="button" onClick={() => removeFocusWord(focus.id)} className="rounded-lg border border-amber-300 px-3 py-2 text-xs font-black text-amber-900">Remove</button></div>)}</div><p className="mt-3 text-xs leading-5 text-amber-900">Stars are saved only in this local profile. They do not retain audio, AI transcription, or an accuracy judgment.</p></section>}
+
+      {songWordMatchNotes.length > 0 && <section className="rounded-3xl border border-sky-200 bg-sky-50 p-5 shadow-sm" aria-labelledby="song-word-notes-title"><h2 id="song-word-notes-title" className="text-lg font-black text-sky-950">Saved song-word notes</h2><p className="mt-1 text-sm leading-6 text-sky-900">These are parent-saved AI transcription notes for later review. They do not rate singing or pronunciation and do not contain audio.</p><div className="mt-4 space-y-2">{songWordMatchNotes.slice().reverse().map((note) => <div key={note.id} className="flex items-center justify-between gap-3 rounded-2xl bg-white p-3"><div><p className="font-black text-gray-800">{note.songEmoji} {note.songTitle}</p><p className="text-xs text-gray-600">Expected “{note.expectedWord}” · AI transcribed “{note.transcribedWord || "No clear word"}”</p></div><button type="button" onClick={() => removeSongWordMatchNote(note.id)} className="rounded-lg border border-sky-300 px-3 py-2 text-xs font-black text-sky-900">Remove</button></div>)}</div><p className="mt-3 text-xs leading-5 text-sky-900">Save parent settings after removing a note. SpeechBuddy stores up to 20 notes per local profile and never stores the song audio.</p></section>}
 
       <section className="rounded-3xl border border-purple-100 bg-white p-5 shadow-sm">
         <h2 className="text-lg font-black text-gray-800">Session length</h2><p className="mt-1 text-sm text-gray-500">A clear stopping point helps practice stay manageable.</p><div className="mt-4 grid grid-cols-3 gap-3">{([5, 10, 15] as const).map((minutes) => <button key={minutes} onClick={() => setSessionMinutes(minutes)} className={`rounded-2xl py-4 font-black ${sessionMinutes === minutes ? "bg-gradient-to-br from-purple-600 to-pink-500 text-white" : "bg-purple-50 text-purple-700"}`}>{minutes} min</button>)}</div>
