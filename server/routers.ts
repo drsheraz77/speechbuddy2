@@ -17,6 +17,7 @@ import {
   getAllRewardItems,
   getEarnedMilestones,
   getExerciseCompletionKeys,
+  getExerciseCompletionTimeline,
   getFullProfile,
   getPendingAccountDeletionRequest,
   getOrCreateProfile,
@@ -147,8 +148,11 @@ export const appRouter = router({
   // ─── Exercise Completion Progress ───────────────────────────────────────────
   exerciseProgress: router({
     get: protectedProcedure.query(async ({ ctx }) => {
-      const completedKeys = await getExerciseCompletionKeys(ctx.user.id);
-      return { completedKeys };
+      const [completedKeys, completions] = await Promise.all([
+        getExerciseCompletionKeys(ctx.user.id),
+        getExerciseCompletionTimeline(ctx.user.id),
+      ]);
+      return { completedKeys, completions };
     }),
 
     complete: protectedProcedure
@@ -159,8 +163,11 @@ export const appRouter = router({
       )
       .mutation(async ({ ctx, input }) => {
         const result = await recordExerciseCompletion(ctx.user.id, input.exerciseKey);
-        const completedKeys = await getExerciseCompletionKeys(ctx.user.id);
-        return { ...result, completedKeys };
+        const [completedKeys, completions] = await Promise.all([
+          getExerciseCompletionKeys(ctx.user.id),
+          getExerciseCompletionTimeline(ctx.user.id),
+        ]);
+        return { ...result, completedKeys, completions };
       }),
   }),
 

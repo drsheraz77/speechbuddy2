@@ -149,6 +149,16 @@ export async function getExerciseCompletionKeys(userId: number): Promise<string[
   return rows.map((row) => row.exerciseKey);
 }
 
+/** Returns the same durable completion records with their original timestamps for progress-over-time displays. */
+export async function getExerciseCompletionTimeline(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db
+    .select({ exerciseKey: exerciseCompletions.exerciseKey, completedAt: exerciseCompletions.completedAt })
+    .from(exerciseCompletions)
+    .where(eq(exerciseCompletions.userId, userId));
+}
+
 /**
  * Adds a section completion only once. Replaying an exercise keeps the original
  * completion date and avoids duplicate progress rows.

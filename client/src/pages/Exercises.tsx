@@ -571,7 +571,7 @@ export default function Exercises() {
   const utils = trpc.useUtils();
   const saveCompletion = trpc.exerciseProgress.complete.useMutation({
     onSuccess: (data) => {
-      utils.exerciseProgress.get.setData(undefined, { completedKeys: data.completedKeys });
+      utils.exerciseProgress.get.setData(undefined, { completedKeys: data.completedKeys, completions: data.completions });
     },
   });
 

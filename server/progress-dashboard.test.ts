@@ -42,4 +42,16 @@ describe("dedicated progress dashboard", () => {
     expect(dashboard).toContain("does not diagnose, score speech ability");
     expect(dashboard).toContain('href={`/exercises?category=${category.key}`}');
   });
+
+  it("adds interactive, accessible time-range charts using real completion timestamps and local practice activity", () => {
+    expect(dashboard).toContain("CHART_RANGE_OPTIONS = [7, 14, 30]");
+    expect(dashboard).toContain("setChartRange(range)");
+    expect(dashboard).toContain("aria-pressed={chartRange === range}");
+    expect(dashboard).toContain("exerciseProgressQuery.data?.completions");
+    expect(dashboard).toContain("dateKey(completion.completedAt) <= day");
+    expect(dashboard).toContain('data-testid="local-practice-trend-chart"');
+    expect(dashboard).toContain('data-testid="completion-timeline-chart"');
+    expect(dashboard).toContain("not speech performance");
+    expect(dashboard).toContain("Local practice stays on this device");
+  });
 });

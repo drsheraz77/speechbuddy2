@@ -7,6 +7,7 @@ vi.mock("./db", async (importOriginal) => {
   return {
     ...actual,
     getExerciseCompletionKeys: vi.fn(),
+    getExerciseCompletionTimeline: vi.fn(),
     recordExerciseCompletion: vi.fn(),
   };
 });
@@ -34,6 +35,10 @@ describe("exerciseProgress", () => {
     vi.clearAllMocks();
     const db = await import("./db");
     vi.mocked(db.getExerciseCompletionKeys).mockResolvedValue(["rhyming", "pictures"]);
+    vi.mocked(db.getExerciseCompletionTimeline).mockResolvedValue([
+      { exerciseKey: "rhyming", completedAt: new Date("2026-08-20T00:00:00.000Z") },
+      { exerciseKey: "pictures", completedAt: new Date("2026-08-21T00:00:00.000Z") },
+    ]);
     vi.mocked(db.recordExerciseCompletion).mockResolvedValue({ created: true });
   });
 
@@ -43,8 +48,13 @@ describe("exerciseProgress", () => {
 
     await expect(caller.exerciseProgress.get()).resolves.toEqual({
       completedKeys: ["rhyming", "pictures"],
+      completions: [
+        { exerciseKey: "rhyming", completedAt: new Date("2026-08-20T00:00:00.000Z") },
+        { exerciseKey: "pictures", completedAt: new Date("2026-08-21T00:00:00.000Z") },
+      ],
     });
     expect(db.getExerciseCompletionKeys).toHaveBeenCalledWith(41);
+    expect(db.getExerciseCompletionTimeline).toHaveBeenCalledWith(41);
   });
 
   it("records a valid section once and returns the refreshed completion checklist", async () => {
@@ -58,6 +68,10 @@ describe("exerciseProgress", () => {
     expect(result).toEqual({
       created: true,
       completedKeys: ["rhyming", "pictures"],
+      completions: [
+        { exerciseKey: "rhyming", completedAt: new Date("2026-08-20T00:00:00.000Z") },
+        { exerciseKey: "pictures", completedAt: new Date("2026-08-21T00:00:00.000Z") },
+      ],
     });
   });
 

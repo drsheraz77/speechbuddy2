@@ -561,6 +561,13 @@
 - [x] Implement dashboard summaries, category statuses, recent activity, and accessible next actions
 - [x] Add regression coverage for dashboard calculations, guest behavior, and accessible progress presentation
 
+## Dashboard Interactive Progress Charts
+
+- [x] Audit available completion timestamps, local practice activity, and existing chart components
+- [x] Design non-diagnostic completion and practice-activity chart metrics with accessible summaries
+- [x] Add interactive range controls and responsive charts to the progress dashboard
+- [x] Add regression coverage for chart data, range controls, and accessible chart context
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
