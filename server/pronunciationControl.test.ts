@@ -38,10 +38,10 @@ describe("local pronunciation control", () => {
     expect(practiceSource).not.toContain("submitAttempt");
   });
 
-  it("makes remote similarity available only through a parent-enabled one-time comparison control", () => {
+  it("makes the AI-assisted word-match cue available only through a parent-enabled one-time comparison control", () => {
     expect(practiceSource).toContain("child.remoteSimilarityOptIn");
-    expect(practiceSource).toContain("Get one-time practice cue");
-    expect(practiceSource).toContain("SpeechBuddy does not save the audio or transcript");
+    expect(practiceSource).toContain("Run one-time AI word-match cue");
+    expect(practiceSource).toContain("does not judge articulation accuracy or replace a trained listener");
   });
 
   it("labels syllable cues as parent-guided and provides a targeted retry without clinical scoring", () => {

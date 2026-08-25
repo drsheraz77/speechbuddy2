@@ -33,7 +33,7 @@ describe("audited exercise flows", () => {
     expect(targetPracticeSource).toContain("Finish session");
     expect(targetPracticeSource).toContain("SpeechBuddy does not score the child");
     expect(targetPracticeSource).toContain("saveLocalRecording");
-    expect(targetPracticeSource).toContain("Remote comparison is off for this profile");
+    expect(targetPracticeSource).toContain("AI word-match cue is off for this profile");
   });
 
   it("uses a clearer, keyboard-labelled hub design for each exercise entry", () => {

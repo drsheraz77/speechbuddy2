@@ -24,7 +24,7 @@ describe("voice practice privacy safeguards", () => {
     expect(routerSource).not.toContain("transcribeAudio(");
   });
 
-  it("requires parent consent and returns a non-persistent transcription similarity cue", async () => {
+  it("requires parent consent and returns a non-persistent AI word-match cue without an articulation verdict", async () => {
     const { appRouter } = await import("./routers");
     const { transcribeAudioBuffer } = await import("./_core/voiceTranscription");
     vi.mocked(transcribeAudioBuffer).mockResolvedValue({ task: "transcribe", text: "cat", language: "en", duration: 0.4, segments: [] });
@@ -33,10 +33,14 @@ describe("voice practice privacy safeguards", () => {
     await expect(caller.voice.comparePronunciation({ targetWord: "cat", audioBase64: "YXVkaW8=", mimeType: "audio/webm", parentConsent: true })).resolves.toMatchObject({
       transcription: "cat",
       similarityPercent: 100,
+      wordMatchStatus: "expected_word_transcribed",
       syllableCues: [{ syllable: "cat", status: "heard" }],
-      label: "Practice transcription similarity",
+      label: "AI-assisted word-match cue",
     });
     expect(transcribeAudioBuffer).toHaveBeenCalledOnce();
+    const result = await caller.voice.comparePronunciation({ targetWord: "cat", audioBase64: "YXVkaW8=", mimeType: "audio/webm", parentConsent: true });
+    expect(result.reviewMessage).toContain("not confirmation that the target sound was accurate");
+    expect(result.limitation).toContain("not an articulation-accuracy judgment");
   });
 
   it("does not expose the remote comparison without an explicit parent consent literal", async () => {

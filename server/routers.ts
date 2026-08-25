@@ -218,12 +218,22 @@ export const appRouter = router({
         });
         if ("error" in response) throw new TRPCError({ code: "BAD_REQUEST", message: "The one-time comparison could not be completed. You can still use local playback and a parent mark." });
         const transcription = response.text.trim();
+        const similarityPercent = transcriptionSimilarity(input.targetWord, transcription);
+        const wordMatchStatus = similarityPercent === 100
+          ? "expected_word_transcribed"
+          : transcription
+            ? "different_or_unclear_word_transcribed"
+            : "no_clear_word_transcribed";
         return {
           transcription,
-          similarityPercent: transcriptionSimilarity(input.targetWord, transcription),
+          similarityPercent,
+          wordMatchStatus,
           syllableCues: transcriptionSyllableCues(input.targetWord, transcription),
-          label: "Practice transcription similarity",
-          limitation: "These are limited transcription-based syllable cues for a parent to review, not findings of a child’s mispronunciation, a clinical assessment, diagnosis, or pass/fail score. Audio and transcript are not saved by SpeechBuddy after this response.",
+          label: "AI-assisted word-match cue",
+          reviewMessage: wordMatchStatus === "expected_word_transcribed"
+            ? "The AI transcription matched the expected word. This is not confirmation that the target sound was accurate or undistorted."
+            : "The AI transcription did not clearly match the expected word. This does not identify which sound was different or establish that the child produced it incorrectly.",
+          limitation: "This one-time AI transcription cue is not an articulation-accuracy judgment, a clinical assessment, diagnosis, or pass/fail score. A qualified speech-language professional should listen and guide practice when a parent is uncertain. Audio and transcript are not saved by SpeechBuddy after this response.",
         };
       }),
 

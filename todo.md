@@ -582,6 +582,13 @@
 - [x] Add a privacy-preserving clinician-review preparation pathway without audio upload, automated scoring, or diagnostic claims
 - [x] Add regression coverage for accuracy guidance, local-only boundaries, and clinician-review controls
 
+## Parent-Authorized AI-Assisted Pronunciation Comparison
+
+- [x] Audit the existing optional remote comparison contract, consent gate, and retained data boundaries
+- [x] Define a limited AI-assisted comparison output that does not label a child correct/incorrect or make clinical decisions
+- [x] Add a parent-authorized clinician-review preparation handoff for uncertain AI-assisted comparisons
+- [x] Add regression coverage for explicit consent, no-retention behavior, output limitations, and safety messaging
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
