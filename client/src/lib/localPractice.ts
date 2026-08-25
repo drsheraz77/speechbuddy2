@@ -9,6 +9,17 @@ export type WordPosition = "initial" | "medial" | "final" | "all";
 export type PracticeLevel = "words" | "phrases" | "sentences";
 export type ParentOutcome = "correct" | "approximate" | "not_produced" | "skipped";
 
+/** Parent-selected future-practice word. This deliberately excludes recordings, transcripts, AI outputs, and scores. */
+export type ParentFocusWord = {
+  id: string;
+  word: string;
+  emoji: string;
+  phoneme: string;
+  position: Exclude<WordPosition, "all">;
+  level: PracticeLevel;
+  flaggedAt: string;
+};
+
 export type TargetSelection = {
   phoneme: string;
   position: WordPosition;
@@ -25,6 +36,7 @@ export type LocalChildProfile = {
   /** Parent-controlled accessibility preferences stored only in local practice state. */
   calmPractice?: boolean;
   reducedCelebrations?: boolean;
+  focusWords?: ParentFocusWord[];
   celebratedAdvancedPackIds?: string[];
   createdAt: string;
 };
@@ -114,7 +126,7 @@ export function readLocalPracticeState(): LocalPracticeState {
   try {
     const parsed = JSON.parse(window.localStorage.getItem(LOCAL_PRACTICE_STORAGE_KEY) ?? "null");
     if (!parsed || !Array.isArray(parsed.children) || !Array.isArray(parsed.attempts)) return emptyState;
-    return { activeChildId: parsed.activeChildId ?? null, children: parsed.children.map((child: LocalChildProfile) => ({ ...child, remoteSimilarityOptIn: child.remoteSimilarityOptIn === true, calmPractice: child.calmPractice === true, reducedCelebrations: child.reducedCelebrations === true, celebratedAdvancedPackIds: Array.isArray(child.celebratedAdvancedPackIds) ? child.celebratedAdvancedPackIds : [] })), attempts: parsed.attempts };
+    return { activeChildId: parsed.activeChildId ?? null, children: parsed.children.map((child: LocalChildProfile) => ({ ...child, remoteSimilarityOptIn: child.remoteSimilarityOptIn === true, calmPractice: child.calmPractice === true, reducedCelebrations: child.reducedCelebrations === true, focusWords: Array.isArray(child.focusWords) ? child.focusWords.filter((word) => word && typeof word.word === "string" && typeof word.phoneme === "string" && typeof word.position === "string" && typeof word.level === "string").map((word) => ({ id: String(word.id), word: word.word, emoji: typeof word.emoji === "string" ? word.emoji : "⭐", phoneme: word.phoneme, position: word.position as Exclude<WordPosition, "all">, level: word.level as PracticeLevel, flaggedAt: typeof word.flaggedAt === "string" ? word.flaggedAt : new Date().toISOString() })) : [], celebratedAdvancedPackIds: Array.isArray(child.celebratedAdvancedPackIds) ? child.celebratedAdvancedPackIds : [] })), attempts: parsed.attempts };
   } catch {
     return emptyState;
   }
@@ -140,6 +152,12 @@ export function wordsForTarget(target: TargetSelection): { entries: Array<WordBa
   const entries = positions.flatMap((position) => source.positions[position].map((entry) => ({ ...entry, position })));
   const notices = positions.map((position) => source.unavailable[position]).filter(Boolean);
   return { entries, notice: notices[0] };
+}
+
+/** Moves parent-starred local focus words to the start of compatible practice sets without changing content availability. */
+export function prioritizeFocusWords<T extends { word: string; phoneme?: string; position: Exclude<WordPosition, "all"> }>(entries: T[], focusWords: ParentFocusWord[] = []) {
+  const isFocus = (entry: T) => focusWords.some((focus) => focus.word === entry.word && focus.position === entry.position && (!entry.phoneme || focus.phoneme === entry.phoneme));
+  return [...entries].sort((left, right) => Number(isFocus(right)) - Number(isFocus(left)));
 }
 
 export function advancedWordsForTarget(target: TargetSelection, localStreak: number) {

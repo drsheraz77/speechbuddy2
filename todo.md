@@ -597,6 +597,13 @@
 - [x] Add a dismissible parent interpretation guide with SLP escalation guidance
 - [x] Add regression coverage for processing state, session-only history, guide controls, and privacy boundaries
 
+## Parent AI Word-Match Focus Words
+
+- [x] Audit local profile persistence and current AI word-match session-summary state
+- [x] Add parent-controlled local focus-word flags without persisting audio, transcription, or AI verdicts
+- [x] Prioritize flagged focus words in future parent-guided local practice and provide removal controls
+- [x] Add regression coverage for focus-word persistence, practice routing, parent controls, and privacy boundaries
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis

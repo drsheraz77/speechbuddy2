@@ -13,6 +13,7 @@ import {
   readLocalPracticeState,
   saveLocalPracticeState,
   type LocalChildProfile,
+  type ParentFocusWord,
   type PracticeLevel,
   type TargetSelection,
   type WordPosition,
@@ -34,6 +35,7 @@ export default function ParentPracticeSetup() {
   const [remoteSimilarityOptIn, setRemoteSimilarityOptIn] = useState(active?.remoteSimilarityOptIn ?? false);
   const [calmPractice, setCalmPractice] = useState(active?.calmPractice ?? false);
   const [reducedCelebrations, setReducedCelebrations] = useState(active?.reducedCelebrations ?? false);
+  const [focusWords, setFocusWords] = useState<ParentFocusWord[]>(active?.focusWords ?? []);
   const [celebrationSoundMuted, setCelebrationSoundMuted] = useState(readCelebrationSoundMuted);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -49,8 +51,8 @@ export default function ParentPracticeSetup() {
       return;
     }
     const profile = editingId
-      ? { id: editingId, firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, calmPractice, reducedCelebrations, createdAt: state.children.find((child) => child.id === editingId)?.createdAt ?? new Date().toISOString() }
-      : createChildProfile({ firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, calmPractice, reducedCelebrations });
+      ? { id: editingId, firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, calmPractice, reducedCelebrations, focusWords, createdAt: state.children.find((child) => child.id === editingId)?.createdAt ?? new Date().toISOString() }
+      : createChildProfile({ firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, calmPractice, reducedCelebrations, focusWords });
     const next = {
       ...state,
       activeChildId: profile.id,
@@ -67,11 +69,13 @@ export default function ParentPracticeSetup() {
     setTargets((current) => current.map((target) => target.phoneme === phoneme ? { ...target, [key]: value } : target));
 
   const selectChild = (child: LocalChildProfile) => {
-    setEditingId(child.id); setFirstName(child.firstName); setAgeBand(child.ageBand); setSessionMinutes(child.sessionMinutes); setTargets(child.targets); setRemoteSimilarityOptIn(child.remoteSimilarityOptIn ?? false); setCalmPractice(child.calmPractice ?? false); setReducedCelebrations(child.reducedCelebrations ?? false);
+    setEditingId(child.id); setFirstName(child.firstName); setAgeBand(child.ageBand); setSessionMinutes(child.sessionMinutes); setTargets(child.targets); setRemoteSimilarityOptIn(child.remoteSimilarityOptIn ?? false); setCalmPractice(child.calmPractice ?? false); setReducedCelebrations(child.reducedCelebrations ?? false); setFocusWords(child.focusWords ?? []);
     const next = { ...state, activeChildId: child.id }; setState(next); saveLocalPracticeState(next); setNotice(null);
   };
 
-  const createAnother = () => { setEditingId(null); setFirstName(""); setAgeBand("5-6"); setSessionMinutes(10); setTargets([]); setRemoteSimilarityOptIn(false); setCalmPractice(false); setReducedCelebrations(false); setNotice(null); };
+  const createAnother = () => { setEditingId(null); setFirstName(""); setAgeBand("5-6"); setSessionMinutes(10); setTargets([]); setRemoteSimilarityOptIn(false); setCalmPractice(false); setReducedCelebrations(false); setFocusWords([]); setNotice(null); };
+
+  const removeFocusWord = (focusId: string) => setFocusWords((current) => current.filter((focus) => focus.id !== focusId));
 
   const copyClinicianReviewNote = async () => {
     const profile = editingChild ?? active;
@@ -105,6 +109,8 @@ export default function ParentPracticeSetup() {
         <div className="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-7">{TARGET_SOUNDS.map((phoneme) => <button key={phoneme} onClick={() => toggleSound(phoneme)} aria-pressed={targetSet.has(phoneme)} className={`min-h-12 rounded-xl border text-base font-black transition-transform active:scale-95 ${targetSet.has(phoneme) ? "border-purple-600 bg-purple-600 text-white" : "border-gray-200 bg-gray-50 text-gray-700"}`}>/{phoneme}/</button>)}</div>
         {targets.length > 0 && <div className="mt-5 space-y-3 border-t border-gray-100 pt-4">{targets.map((target) => <div key={target.phoneme} className="rounded-2xl bg-purple-50 p-3"><div className="flex items-center justify-between"><p className="font-black text-purple-800">/{target.phoneme}/</p><button onClick={() => toggleSound(target.phoneme)} className="text-xs font-bold text-purple-700 underline">Remove</button></div><div className="mt-2 grid grid-cols-2 gap-2"><label className="text-xs font-bold text-gray-600">Word position<select value={target.position} onChange={(event) => updateTarget(target.phoneme, "position", event.target.value as WordPosition)} className="mt-1 w-full rounded-lg border border-purple-100 bg-white px-2 py-2 text-sm"><option value="initial">Initial</option><option value="medial">Medial</option><option value="final">Final</option><option value="all">All positions</option></select></label><label className="text-xs font-bold text-gray-600">Practice level<select value={target.level} onChange={(event) => updateTarget(target.phoneme, "level", event.target.value as PracticeLevel)} className="mt-1 w-full rounded-lg border border-purple-100 bg-white px-2 py-2 text-sm"><option value="words">Single words</option><option value="phrases">Short phrases</option><option value="sentences">Sentences</option></select></label></div></div>)}</div>}
       </section>
+
+      {focusWords.length > 0 && <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 shadow-sm" aria-labelledby="focus-words-title"><h2 id="focus-words-title" className="text-lg font-black text-amber-950">Starred focus words</h2><p className="mt-1 text-sm leading-6 text-amber-900">These parent-starred words appear first in future local practice. A star means “focus here next,” not that AI found an error.</p><div className="mt-4 space-y-2">{focusWords.map((focus) => <div key={focus.id} className="flex items-center justify-between gap-3 rounded-2xl bg-white p-3"><p className="font-black text-gray-800">⭐ {focus.emoji} {focus.word} <span className="text-xs font-semibold text-gray-500">/{focus.phoneme}/ · {focus.position}</span></p><button type="button" onClick={() => removeFocusWord(focus.id)} className="rounded-lg border border-amber-300 px-3 py-2 text-xs font-black text-amber-900">Remove</button></div>)}</div><p className="mt-3 text-xs leading-5 text-amber-900">Stars are saved only in this local profile. They do not retain audio, AI transcription, or an accuracy judgment.</p></section>}
 
       <section className="rounded-3xl border border-purple-100 bg-white p-5 shadow-sm">
         <h2 className="text-lg font-black text-gray-800">Session length</h2><p className="mt-1 text-sm text-gray-500">A clear stopping point helps practice stay manageable.</p><div className="mt-4 grid grid-cols-3 gap-3">{([5, 10, 15] as const).map((minutes) => <button key={minutes} onClick={() => setSessionMinutes(minutes)} className={`rounded-2xl py-4 font-black ${sessionMinutes === minutes ? "bg-gradient-to-br from-purple-600 to-pink-500 text-white" : "bg-purple-50 text-purple-700"}`}>{minutes} min</button>)}</div>
