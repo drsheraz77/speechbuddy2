@@ -9,10 +9,13 @@
  */
 import { useEffect, useRef, useState, useCallback } from "react";
 import { Link } from "wouter";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import confetti from "canvas-confetti";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
+import { VoiceRecorder, type RecordingResult } from "@/components/VoiceRecorder";
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { trpc } from "@/lib/trpc";
 
 // ── Playlist ──────────────────────────────────────────────────────────────────
 // Using YouTube nocookie embeds so no tracking cookies are set.
@@ -275,8 +278,13 @@ type PageState = "playlist" | "watching" | "celebrate";
 // Typical nursery rhyme video duration used for simulated progress (seconds)
 const SIMULATED_DURATION_S = 150;
 
+function songCueWord(title: string) {
+  return title.replace(/[^A-Za-z ]/g, "").trim().split(/\s+/)[0] || "song";
+}
+
 export default function VideoModeling() {
   const { isAuthenticated } = useAuth();
+  const prefersReducedMotion = useReducedMotion();
   const [pageState, setPageState] = useState<PageState>("playlist");
   const [activeIdx, setActiveIdx] = useState(0);
   const [noteKey, setNoteKey] = useState(0);
@@ -285,7 +293,11 @@ export default function VideoModeling() {
   const [elapsed, setElapsed] = useState(0);
   // Set of PLAYLIST indices the user has watched
   const [watchedIds, setWatchedIds] = useState<Set<number>>(new Set());
+  const [singAlongRecording, setSingAlongRecording] = useState<RecordingResult | null>(null);
+  const [parentApprovedLyricCue, setParentApprovedLyricCue] = useState(false);
+  const [lyricGuideOpen, setLyricGuideOpen] = useState(false);
   const elapsedTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const lyricMatch = trpc.voice.comparePronunciation.useMutation();
 
   const CATEGORIES: ("All" | SongCategory)[] = ["All", "Nursery Rhymes", "Animal Sounds", "Action Songs", "Counting Songs"];
   const CATEGORY_EMOJIS: Record<string, string> = {
@@ -303,6 +315,7 @@ export default function VideoModeling() {
   const completedVideoIdRef = useRef<string | null>(null);
 
   const activeVideo = PLAYLIST[activeIdx]!;
+  const activeCueWord = songCueWord(activeVideo.title);
 
   const handleVideoEnd = useCallback(() => {
     if (completedVideoIdRef.current === activeVideo.id) return;
@@ -364,6 +377,9 @@ export default function VideoModeling() {
 
   const handlePickVideo = (idx: number) => {
     completedVideoIdRef.current = null;
+    lyricMatch.reset();
+    setSingAlongRecording(null);
+    setParentApprovedLyricCue(false);
     setActiveIdx(idx);
     setPageState("watching");
     setNoteKey((k) => k + 1);
@@ -371,7 +387,15 @@ export default function VideoModeling() {
 
   const handleBackToPlaylist = () => {
     if (celebrateTimerRef.current) clearTimeout(celebrateTimerRef.current);
+    lyricMatch.reset();
+    setSingAlongRecording(null);
+    setParentApprovedLyricCue(false);
     setPageState("playlist");
+  };
+
+  const requestLyricMatch = () => {
+    if (!singAlongRecording || !parentApprovedLyricCue) return;
+    lyricMatch.mutate({ targetWord: activeCueWord, audioBase64: singAlongRecording.audioBase64, mimeType: singAlongRecording.mimeType, parentConsent: true });
   };
 
   // YouTube embed URL with autoplay + JS API enabled
@@ -584,6 +608,29 @@ export default function VideoModeling() {
                 <span className="text-3xl">{activeVideo.emoji}</span>
                 <p className="text-white font-black text-sm leading-snug flex-1">{activeVideo.tip}</p>
               </motion.div>
+
+              <section className="rounded-3xl border border-blue-200 bg-blue-50 p-4" aria-labelledby="sing-along-cue-title">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-black uppercase tracking-wide text-blue-700">Optional parent control</p>
+                    <h2 id="sing-along-cue-title" className="text-lg font-black text-blue-950">Record one song word</h2>
+                    <p className="mt-1 text-sm leading-6 text-blue-900">After singing, a parent can record a short try of “{activeCueWord}”. AI can report whether it transcribed that song word. It does not grade singing, pitch, rhythm, pronunciation, effort, or ability.</p>
+                  </div>
+                  <button type="button" onClick={() => setLyricGuideOpen(true)} className="rounded-xl border border-blue-300 bg-white px-3 py-2 text-xs font-black text-blue-800">How to use this</button>
+                </div>
+
+                {!singAlongRecording ? <VoiceRecorder onResult={(result) => { lyricMatch.reset(); setSingAlongRecording(result); }} onCancel={() => setSingAlongRecording(null)} maxDurationMs={8_000} /> : <div className="mt-4 space-y-3 rounded-2xl bg-white p-3">
+                  <p className="font-black text-blue-950">Local song-word recording ready</p>
+                  <audio controls src={`data:${singAlongRecording.mimeType};base64,${singAlongRecording.audioBase64}`} className="w-full" aria-label="Play local sing-along recording" />
+                  <label className="flex items-start gap-3 text-sm leading-5 text-blue-950"><input type="checkbox" checked={parentApprovedLyricCue} onChange={(event) => setParentApprovedLyricCue(event.target.checked)} className="mt-1 h-5 w-5 accent-blue-700"/><span>I am a parent or guardian. I choose to send this one recording for a one-time AI song-word transcription cue. I understand it is not a singing or pronunciation grade and the recording/transcript are not retained after the response.</span></label>
+                  <div className="grid gap-2 sm:grid-cols-2"><button type="button" onClick={requestLyricMatch} disabled={!parentApprovedLyricCue || lyricMatch.isPending} className="rounded-xl bg-blue-700 px-4 py-3 text-sm font-black text-white disabled:opacity-50">{lyricMatch.isPending ? "Checking song word…" : "Run one-time AI word-match"}</button><button type="button" onClick={() => { lyricMatch.reset(); setSingAlongRecording(null); setParentApprovedLyricCue(false); }} className="rounded-xl border border-blue-300 px-4 py-3 text-sm font-black text-blue-800">Record again</button></div>
+                </div>}
+                {lyricMatch.isPending && <div role="status" aria-live="polite" className="mt-3 flex items-center gap-3 rounded-2xl bg-white p-3 text-sm font-bold text-blue-950"><motion.span aria-hidden="true" animate={prefersReducedMotion ? {} : { scale: [1, 1.16, 1], opacity: [0.72, 1, 0.72] }} transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }} className="grid h-10 w-10 place-items-center rounded-full bg-blue-600 text-xl text-white">🎤</motion.span><span>AI is checking one song word. This is not a singing grade.</span></div>}
+                {lyricMatch.data && <div role="status" className="mt-3 rounded-2xl bg-white p-3 text-sm text-blue-950"><p className="font-black">{lyricMatch.data.label}</p><p className="mt-1">Expected song word: “{activeCueWord}”</p><p className="mt-1">AI transcribed: “{lyricMatch.data.transcription || "No clear word detected"}”</p><p className="mt-2 text-xs leading-5 text-blue-800">{lyricMatch.data.reviewMessage}</p><p className="mt-2 text-xs leading-5 text-blue-800">{lyricMatch.data.limitation}</p><Link href="/parent-practice" className="mt-3 inline-block text-xs font-black text-blue-800 underline">Prepare a clinician review note if a trained listener is needed →</Link></div>}
+                {lyricMatch.error && <p role="alert" className="mt-3 text-sm font-semibold text-red-700">{lyricMatch.error.message}</p>}
+                <p className="mt-3 text-xs leading-5 text-blue-800">This recording stays in this page until you leave or record again. It is not added to song progress or saved in practice history.</p>
+                <Dialog open={lyricGuideOpen} onOpenChange={setLyricGuideOpen}><DialogContent className="max-w-md rounded-3xl"><DialogTitle>How to use the AI song-word cue</DialogTitle><DialogDescription className="mt-3 space-y-3 text-sm leading-6 text-slate-700"><p>This optional tool checks whether AI transcribed one expected song word. It does not assess singing quality, pitch, rhythm, effort, a child’s communication ability, or whether a sound is clinically accurate.</p><p>Celebrate participation regardless of the cue. If you are unsure about a target sound, pause repeated drill practice and ask a qualified speech-language professional to listen and model it.</p><p>The recording and transcript are used only for the one-time response and are not retained by SpeechBuddy.</p></DialogDescription><DialogClose asChild><button type="button" className="mt-5 w-full rounded-2xl bg-blue-700 px-4 py-3 font-black text-white">I understand</button></DialogClose></DialogContent></Dialog>
+              </section>
 
               {/* Manual "I'm done!" button */}
               <button

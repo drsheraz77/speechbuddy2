@@ -604,6 +604,13 @@
 - [x] Prioritize flagged focus words in future parent-guided local practice and provide removal controls
 - [x] Add regression coverage for focus-word persistence, practice routing, parent controls, and privacy boundaries
 
+## Parent-Authorized Sing-Along Recording and AI Lyric-Match Cue
+
+- [x] Audit sing-along video completion, recording components, parent consent controls, and privacy boundaries
+- [x] Define a limited lyric/word-match cue that never grades singing quality, pitch, rhythm, pronunciation, or ability
+- [x] Add optional local sing-along recording, parent-authorized one-time AI lyric-match, and clinician-review support
+- [x] Add regression coverage for consent, no-retention behavior, output limitations, and parent guidance
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
