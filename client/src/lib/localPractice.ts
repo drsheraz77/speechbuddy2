@@ -46,6 +46,26 @@ export type LocalPracticeAttempt = {
   similarityCue?: number;
 };
 
+/** Builds a parent-controlled note for a clinician without child names, recordings, transcripts, or automated scores. */
+export function buildClinicianReviewNote(targets: TargetSelection[], attempts: LocalPracticeAttempt[]) {
+  const targetSummary = targets.length
+    ? targets.map((target) => `/${target.phoneme}/ (${target.position}, ${target.level})`).join(", ")
+    : "No target sounds selected";
+  const parentMarks = attempts.reduce<Record<ParentOutcome, number>>((totals, attempt) => {
+    totals[attempt.outcome] += 1;
+    return totals;
+  }, { correct: 0, approximate: 0, not_produced: 0, skipped: 0 });
+  const dates = Array.from(new Set(attempts.map((attempt) => dateKey(attempt.createdAt)))).sort();
+  return [
+    "SpeechBuddy parent-prepared practice note",
+    "This note describes local practice only. It contains no recording, transcript, automated score, diagnosis, or child name.",
+    `Selected targets: ${targetSummary}.`,
+    `Parent-marked practice moments: ${attempts.length} across ${dates.length} local practice day${dates.length === 1 ? "" : "s"}.`,
+    `Parent marks (not verified by SpeechBuddy): sounds right to me ${parentMarks.correct}; close ${parentMarks.approximate}; try again ${parentMarks.not_produced}; skipped ${parentMarks.skipped}.`,
+    "Clinician review request: Please listen in person or to parent-controlled device playback, confirm the intended target and model, and advise the family before additional drill practice if accuracy is uncertain.",
+  ].join("\n");
+}
+
 export type LocalPracticeState = {
   activeChildId: string | null;
   children: LocalChildProfile[];

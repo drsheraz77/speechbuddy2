@@ -575,6 +575,13 @@
 - [x] Replace all incorrect getspeechbuddy.com references with speechbuddy.org in public privacy content
 - [x] Add regression coverage for truthful public claims and correct privacy-policy domain references
 
+## Parent Sound-Accuracy Guidance and Clinician Review
+
+- [x] Audit parent practice guidance, local recording controls, and professional-support pathways
+- [x] Add visible parent guidance that the app does not verify sound accuracy and repeated unconfirmed practice should pause for professional input
+- [x] Add a privacy-preserving clinician-review preparation pathway without audio upload, automated scoring, or diagnostic claims
+- [x] Add regression coverage for accuracy guidance, local-only boundaries, and clinician-review controls
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis

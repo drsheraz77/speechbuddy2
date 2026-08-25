@@ -4,6 +4,7 @@ import {
   ADVANCED_VOCABULARY_PACKS,
   TARGET_SOUNDS,
   advancedVocabularyUnlockProgress,
+  buildClinicianReviewNote,
   createChildProfile,
   deleteAllLocalRecordings,
   getActiveChild,
@@ -72,6 +73,18 @@ export default function ParentPracticeSetup() {
 
   const createAnother = () => { setEditingId(null); setFirstName(""); setAgeBand("5-6"); setSessionMinutes(10); setTargets([]); setRemoteSimilarityOptIn(false); setCalmPractice(false); setReducedCelebrations(false); setNotice(null); };
 
+  const copyClinicianReviewNote = async () => {
+    const profile = editingChild ?? active;
+    if (!profile) { setNotice("Save a child profile first so you can prepare a clinician review note."); return; }
+    const note = buildClinicianReviewNote(profile.targets, state.attempts.filter((attempt) => attempt.childId === profile.id));
+    try {
+      await navigator.clipboard.writeText(note);
+      setNotice("Clinician review note copied. No recording was shared. Bring this device to the clinician to play any local recording only if you choose.");
+    } catch {
+      setNotice("Your browser could not copy the note. You can still bring this device to a speech-language professional to review local recordings together.");
+    }
+  };
+
   return <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 pb-12">
     <header className="bg-gradient-to-r from-purple-600 to-pink-500 px-4 py-5 text-white">
       <div className="mx-auto max-w-xl flex items-center gap-3"><Link href="/" className="text-2xl" aria-label="Back to home">←</Link><div><h1 className="text-2xl font-black">Parent Practice Setup</h1><p className="text-sm text-purple-100">Choose practice targets. Everything stays on this device.</p></div></div>
@@ -106,6 +119,14 @@ export default function ParentPracticeSetup() {
       <section className="rounded-3xl border border-blue-200 bg-blue-50 p-5 shadow-sm">
         <h2 className="text-lg font-black text-blue-950">Optional remote practice comparison</h2><p className="mt-1 text-sm leading-6 text-blue-900">By default, recordings stay only on this device. If you enable this optional parent setting, you can choose to send one recording at a time for a transcription-based practice similarity cue. SpeechBuddy does not save the audio or transcript after the response. It is not a clinical assessment, diagnosis, or pass/fail result.</p>
         <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border border-blue-200 bg-white p-4 text-sm font-semibold text-blue-950"><input type="checkbox" checked={remoteSimilarityOptIn} onChange={(event) => setRemoteSimilarityOptIn(event.target.checked)} className="mt-1 h-5 w-5 accent-blue-600" /><span>I am a parent or guardian and I choose to enable this optional one-time remote comparison for this child profile.</span></label>
+      </section>
+
+      <section className="rounded-3xl border border-rose-200 bg-rose-50 p-5 shadow-sm" aria-labelledby="sound-accuracy-title">
+        <h2 id="sound-accuracy-title" className="text-lg font-black text-rose-950">Check sound accuracy with a trained listener</h2>
+        <p className="mt-1 text-sm leading-6 text-rose-950">SpeechBuddy can model a word, save a local recording, and let a parent add a private mark. It does not verify whether a sound such as /r/ is accurate, distorted, or ready for more drill practice.</p>
+        <p className="mt-3 rounded-2xl border border-rose-200 bg-white p-3 text-sm font-semibold leading-6 text-rose-950">If you are not confident that you can hear the intended sound, pause repeated drill practice and ask a qualified speech-language professional to listen, model the target, and guide the next steps.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2"><button type="button" onClick={copyClinicianReviewNote} className="rounded-2xl bg-rose-700 px-4 py-3 text-sm font-black text-white">Copy clinician review note</button><Link href="/when-to-seek-help" className="rounded-2xl border border-rose-300 bg-white px-4 py-3 text-center text-sm font-black text-rose-800">Professional support guidance</Link></div>
+        <p className="mt-3 text-xs leading-5 text-rose-900">The copied note contains target settings and parent marks only. It does not upload or attach audio. A parent can choose to play local recordings directly from this device during an in-person or clinician-approved review.</p>
       </section>
 
       <section className="rounded-3xl border border-teal-200 bg-teal-50 p-5 shadow-sm" aria-labelledby="accessibility-modes-title">
