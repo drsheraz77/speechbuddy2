@@ -1,0 +1,45 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const root = resolve(import.meta.dirname, "..");
+const exercisesSource = readFileSync(resolve(root, "client/src/pages/Exercises.tsx"), "utf8");
+const targetPracticeSource = readFileSync(resolve(root, "client/src/pages/TargetPractice.tsx"), "utf8");
+const pronunciationSource = readFileSync(resolve(root, "client/src/components/PronunciationButton.tsx"), "utf8");
+
+describe("audited exercise flows", () => {
+  it("keeps a clear, finite five-item completion path for every non-rhyming activity", () => {
+    expect(exercisesSource).toContain("const EXERCISE_SESSION_ITEMS = 5");
+    expect(exercisesSource).toContain("function ExerciseFinish");
+    expect(exercisesSource).toContain("if (idx + 1 >= sessionTotal) { onComplete(); setFinished(true); return; }");
+    expect(exercisesSource).toContain("Finish this set");
+    expect(exercisesSource).toContain("Practise another set");
+    expect(exercisesSource).not.toContain("onComplete(); setIdx((i) => (i + 1) % twisters.length)");
+    expect(exercisesSource).not.toContain("onComplete();\n    setIdx((i) => (i + 1) % PICTURES.length)");
+  });
+
+  it("provides browser-local model playback and accessible state updates for guided exercises", () => {
+    expect(exercisesSource).toContain('<PronunciationButton word={current.sentence} contentType="sentence"');
+    expect(exercisesSource).toContain('<PronunciationButton word={current.text} contentType="phrase"');
+    expect(exercisesSource).toContain('<PronunciationButton word={current.word} className="mt-0"');
+    expect(exercisesSource).toContain('aria-live="polite"');
+    expect(exercisesSource).toContain("aria-pressed={levelFilter === lv}");
+    expect(pronunciationSource).toContain('contentType?: "word" | "phrase" | "sentence"');
+    expect(pronunciationSource).toContain("nothing is recorded or uploaded");
+  });
+
+  it("keeps target practice parent-guided and allows an earlier gentle stopping point", () => {
+    expect(targetPracticeSource).toContain("const finishSessionNow");
+    expect(targetPracticeSource).toContain("Finish session");
+    expect(targetPracticeSource).toContain("SpeechBuddy does not score the child");
+    expect(targetPracticeSource).toContain("saveLocalRecording");
+    expect(targetPracticeSource).toContain("Remote comparison is off for this profile");
+  });
+
+  it("uses a clearer, keyboard-labelled hub design for each exercise entry", () => {
+    expect(exercisesSource).toContain('aria-label={`Start ${card.title}`}');
+    expect(exercisesSource).toContain("Your practice path");
+    expect(exercisesSource).toContain("Choose a short practice set to begin");
+    expect(exercisesSource).toContain("Parent-guided target practice");
+  });
+});

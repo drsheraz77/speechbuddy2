@@ -4,6 +4,7 @@
  * Each exercise type is fully self-contained in this file.
  */
 import { useAuth } from "@/_core/hooks/useAuth";
+import { PronunciationButton } from "@/components/PronunciationButton";
 import { getLoginUrl } from "@/const";
 import { trackEvent } from "@/lib/analytics";
 import { trpc } from "@/lib/trpc";
@@ -17,6 +18,7 @@ type ExerciseType = "hub" | "rhyming" | "sentences" | "twisters" | "pictures";
 const EXERCISE_PROGRESS_KEYS = ["rhyming", "sentences", "twisters", "pictures"] as const;
 type ExerciseProgressKey = (typeof EXERCISE_PROGRESS_KEYS)[number];
 const GUEST_EXERCISE_PROGRESS_KEY = "speechbuddy_guest_exercise_completions";
+const EXERCISE_SESSION_ITEMS = 5;
 
 // ── Rhyming Pairs data ────────────────────────────────────────────────────────
 const RHYMING_ROUNDS: { word: string; emoji: string; choices: { word: string; emoji: string; correct: boolean }[] }[] = [
@@ -315,41 +317,54 @@ function RhymingExercise({ onBack, onComplete }: { onBack: () => void; onComplet
   );
 }
 
+function ExerciseFinish({ title, detail, onRestart, onBack }: { title: string; detail: string; onRestart: () => void; onBack: () => void }) {
+  return <div className="rounded-[28px] border border-violet-100 bg-white px-6 py-10 text-center shadow-[0_14px_36px_rgba(91,72,155,0.10)]"><span aria-hidden="true" className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-amber-50 text-4xl">✨</span><p className="mt-5 text-xs font-black uppercase tracking-[0.16em] text-violet-600">Practice complete</p><h2 className="mt-2 text-2xl font-black text-slate-900">{title}</h2><p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-slate-600">{detail}</p><div className="mt-6 grid gap-3 sm:grid-cols-2"><button type="button" onClick={onRestart} className="min-h-12 rounded-2xl border-2 border-violet-200 bg-violet-50 px-4 font-black text-violet-800 transition-transform active:scale-95">Practise another set</button><button type="button" onClick={onBack} className="min-h-12 rounded-2xl bg-violet-700 px-4 font-black text-white shadow-sm transition-transform active:scale-95">Choose another activity</button></div></div>;
+}
+
+function SessionProgress({ current, total, accent = "bg-violet-600" }: { current: number; total: number; accent?: string }) {
+  return <div className="flex items-center gap-3" aria-label={`Practice item ${current} of ${total}`}><div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100"><div className={`h-full rounded-full transition-[width] duration-200 ${accent}`} style={{ width: `${(current / total) * 100}%` }} /></div><span className="shrink-0 text-xs font-black tabular-nums text-slate-500">{current}/{total}</span></div>;
+}
+
 function SentenceExercise({ onBack, onComplete }: { onBack: () => void; onComplete: () => void }) {
   const [levelFilter, setLevelFilter] = useState<"Easy" | "Medium" | "Hard">("Easy");
   const sentences = SENTENCES.filter((s) => s.level === levelFilter);
   const [idx, setIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [finished, setFinished] = useState(false);
 
-  const current = sentences[idx % sentences.length]!;
+  const sessionTotal = Math.min(EXERCISE_SESSION_ITEMS, sentences.length);
+  const current = sentences[idx]!;
 
   const handleNext = () => {
-    onComplete();
-    setIdx((i) => (i + 1) % sentences.length);
-    setRevealed(false);
+    if (idx + 1 >= sessionTotal) { onComplete(); setFinished(true); return; }
+    setIdx((i) => i + 1); setRevealed(false);
   };
+
+  const restart = () => { setIdx(0); setRevealed(false); setFinished(false); };
+
+  if (finished) return <ExerciseFinish title="A thoughtful sentence set!" detail={`You explored ${sessionTotal} ${levelFilter.toLowerCase()} sentences. This practice is about trying together, not being scored.`} onRestart={restart} onBack={onBack} />;
 
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <button onClick={onBack} className="text-purple-500 font-bold text-sm">← Back</button>
-        <span className="text-sm font-bold text-gray-500">{idx + 1}/{sentences.length}</span>
+        <button type="button" onClick={onBack} className="text-violet-700 font-black text-sm">← Back</button>
+        <SessionProgress current={idx + 1} total={sessionTotal} />
       </div>
       {/* Level tabs */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-1.5 flex gap-1">
+      <div className="bg-white rounded-2xl border border-violet-100 shadow-sm p-1.5 flex gap-1" role="group" aria-label="Sentence difficulty">
         {(["Easy", "Medium", "Hard"] as const).map((lv) => (
-          <button key={lv} onClick={() => { setLevelFilter(lv); setIdx(0); setRevealed(false); }}
-            className={`flex-1 py-2 text-sm font-black rounded-xl transition-all ${levelFilter === lv ? "bg-purple-600 text-white shadow-sm" : "text-gray-500 hover:bg-gray-50"}`}>
+          <button type="button" key={lv} onClick={() => { setLevelFilter(lv); setIdx(0); setRevealed(false); setFinished(false); }} aria-pressed={levelFilter === lv}
+            className={`flex-1 py-2 text-sm font-black rounded-xl transition-all ${levelFilter === lv ? "bg-violet-700 text-white shadow-sm" : "text-slate-500 hover:bg-violet-50"}`}>
             {lv}
           </button>
         ))}
       </div>
-      <div className="bg-white rounded-3xl shadow-md border border-purple-100 p-6 text-center space-y-4">
-        <p className="text-xs font-bold text-purple-500 uppercase tracking-widest">Listen, then repeat!</p>
-        <p className="text-5xl">{current.emoji}</p>
+      <div className="bg-white rounded-[28px] shadow-[0_14px_36px_rgba(91,72,155,0.10)] border border-violet-100 p-6 text-center space-y-4">
+        <p className="text-xs font-black text-violet-600 uppercase tracking-[0.16em]">Hear, then say it together</p>
+        <p aria-hidden="true" className="text-5xl">{current.emoji}</p>
         <AnimatePresence mode="wait">
           {revealed ? (
-            <motion.p key="sentence" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+            <motion.p key="sentence" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} aria-live="polite"
               className="text-xl font-black text-gray-800 leading-snug">
               "{current.sentence}"
             </motion.p>
@@ -361,18 +376,19 @@ function SentenceExercise({ onBack, onComplete }: { onBack: () => void; onComple
           )}
         </AnimatePresence>
         {!revealed && (
-          <button onClick={() => setRevealed(true)}
-            className="bg-purple-600 text-white font-black px-6 py-3 rounded-2xl active:scale-95 transition-transform">
-            👁️ Reveal Sentence
+          <button type="button" onClick={() => setRevealed(true)}
+            className="bg-violet-700 text-white font-black px-6 py-3 rounded-2xl active:scale-95 transition-transform">
+            Reveal sentence
           </button>
         )}
       </div>
       {revealed && (
-        <div className="space-y-3">
-          <p className="text-center text-sm text-gray-500 font-semibold">Say it out loud, then move on!</p>
-          <button onClick={handleNext}
-            className="w-full bg-green-500 text-white font-black py-3.5 rounded-2xl active:scale-95 transition-all">
-            Next Sentence →
+        <div className="space-y-3 rounded-3xl border border-violet-100 bg-violet-50/60 p-4">
+          <PronunciationButton word={current.sentence} contentType="sentence" className="mt-0" />
+          <p className="text-center text-sm text-slate-600 font-semibold">Try it in a comfortable way, then move on when you are ready.</p>
+          <button type="button" onClick={handleNext}
+            className="w-full bg-teal-600 text-white font-black py-3.5 rounded-2xl active:scale-95 transition-all">
+            {idx + 1 >= sessionTotal ? "Finish this set" : "Next sentence →"}
           </button>
         </div>
       )}
@@ -385,46 +401,49 @@ function TwisterExercise({ onBack, onComplete }: { onBack: () => void; onComplet
   const twisters = TWISTERS.filter((t) => t.level === levelFilter);
   const [idx, setIdx] = useState(0);
   const [showTip, setShowTip] = useState(false);
+  const [finished, setFinished] = useState(false);
 
-  const current = twisters[idx % twisters.length]!;
+  const sessionTotal = Math.min(EXERCISE_SESSION_ITEMS, twisters.length);
+  const current = twisters[idx]!;
+  const next = () => { if (idx + 1 >= sessionTotal) { onComplete(); setFinished(true); return; } setIdx((i) => i + 1); setShowTip(false); };
+  const restart = () => { setIdx(0); setShowTip(false); setFinished(false); };
+
+  if (finished) return <ExerciseFinish title="Twister time complete!" detail={`You explored ${sessionTotal} ${levelFilter.toLowerCase()} twisters. Pausing or practising slowly still counts as a good session.`} onRestart={restart} onBack={onBack} />;
 
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <button onClick={onBack} className="text-purple-500 font-bold text-sm">← Back</button>
-        <span className="text-sm font-bold text-gray-500">{idx + 1}/{twisters.length}</span>
+        <button type="button" onClick={onBack} className="text-violet-700 font-black text-sm">← Back</button>
+        <SessionProgress current={idx + 1} total={sessionTotal} accent="bg-orange-500" />
       </div>
       {/* Level tabs */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-1.5 flex gap-1">
+      <div className="bg-white rounded-2xl border border-orange-100 shadow-sm p-1.5 flex gap-1" role="group" aria-label="Tongue twister difficulty">
         {(["Easy", "Medium", "Hard"] as const).map((lv) => (
-          <button key={lv} onClick={() => { setLevelFilter(lv); setIdx(0); setShowTip(false); }}
-            className={`flex-1 py-2 text-sm font-black rounded-xl transition-all ${levelFilter === lv ? "bg-orange-500 text-white shadow-sm" : "text-gray-500 hover:bg-gray-50"}`}>
+          <button type="button" key={lv} onClick={() => { setLevelFilter(lv); setIdx(0); setShowTip(false); setFinished(false); }} aria-pressed={levelFilter === lv}
+            className={`flex-1 py-2 text-sm font-black rounded-xl transition-all ${levelFilter === lv ? "bg-orange-500 text-white shadow-sm" : "text-slate-500 hover:bg-orange-50"}`}>
             {lv}
           </button>
         ))}
       </div>
-      <motion.div key={current.text} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-        className="bg-white rounded-3xl shadow-md border border-orange-100 p-6 text-center space-y-4">
-        <p className="text-xs font-bold text-orange-500 uppercase tracking-widest">🌀 Tongue Twister</p>
-        <p className="text-5xl">{current.emoji}</p>
+      <motion.div key={current.text} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} aria-live="polite"
+        className="bg-white rounded-[28px] shadow-[0_14px_36px_rgba(146,87,26,0.10)] border border-orange-100 p-6 text-center space-y-4">
+        <p className="text-xs font-black text-orange-600 uppercase tracking-[0.16em]">Tongue twister</p>
+        <p aria-hidden="true" className="text-5xl">{current.emoji}</p>
         <p className="text-xl font-black text-gray-800 leading-snug">"{current.text}"</p>
-        <p className="text-xs text-gray-400">Say it 3 times fast!</p>
+        <p className="text-xs text-slate-500">Start slowly and keep it playful.</p>
         {showTip ? (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
             className="bg-orange-50 border border-orange-200 rounded-2xl px-4 py-3">
             <p className="text-sm text-orange-700 font-semibold">💡 {current.tip}</p>
           </motion.div>
         ) : (
-          <button onClick={() => setShowTip(true)}
+          <button type="button" onClick={() => setShowTip(true)}
             className="text-orange-500 text-xs font-bold underline underline-offset-2">
             Show tip
           </button>
         )}
       </motion.div>
-      <button onClick={() => { onComplete(); setIdx((i) => (i + 1) % twisters.length); setShowTip(false); }}
-        className="w-full bg-orange-500 text-white font-black py-3.5 rounded-2xl active:scale-95 transition-all">
-        Next Twister →
-      </button>
+      <div className="rounded-3xl border border-orange-100 bg-orange-50/70 p-4"><PronunciationButton word={current.text} contentType="phrase" className="mt-0" /><button type="button" onClick={next} className="mt-3 w-full bg-orange-500 text-white font-black py-3.5 rounded-2xl active:scale-95 transition-all">{idx + 1 >= sessionTotal ? "Finish this set" : "Next twister →"}</button></div>
     </div>
   );
 }
@@ -432,50 +451,55 @@ function TwisterExercise({ onBack, onComplete }: { onBack: () => void; onComplet
 function PictureExercise({ onBack, onComplete }: { onBack: () => void; onComplete: () => void }) {
   const [idx, setIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [finished, setFinished] = useState(false);
 
   const current = PICTURES[idx]!;
+  const sessionTotal = Math.min(EXERCISE_SESSION_ITEMS, PICTURES.length);
 
   const handleNext = () => {
-    onComplete();
-    setIdx((i) => (i + 1) % PICTURES.length);
-    setRevealed(false);
+    if (idx + 1 >= sessionTotal) { onComplete(); setFinished(true); return; }
+    setIdx((i) => i + 1); setRevealed(false);
   };
+  const restart = () => { setIdx(0); setRevealed(false); setFinished(false); };
+
+  if (finished) return <ExerciseFinish title="Picture explorers finished!" detail={`You named ${sessionTotal} pictures. Talking, pointing, or listening with a parent are all good ways to practise.`} onRestart={restart} onBack={onBack} />;
 
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <button onClick={onBack} className="text-purple-500 font-bold text-sm">← Back</button>
-        <span className="text-sm font-bold text-gray-500">{idx + 1}/{PICTURES.length}</span>
+        <button type="button" onClick={onBack} className="text-violet-700 font-black text-sm">← Back</button>
+        <SessionProgress current={idx + 1} total={sessionTotal} accent="bg-teal-600" />
       </div>
       <motion.div key={current.word} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-        className="bg-white rounded-3xl shadow-md border border-purple-100 p-8 text-center space-y-4">
-        <p className="text-xs font-bold text-purple-500 uppercase tracking-widest">What is this?</p>
-        <p className="text-8xl">{current.emoji}</p>
+        className="bg-white rounded-[28px] shadow-[0_14px_36px_rgba(37,137,121,0.10)] border border-teal-100 p-8 text-center space-y-4">
+        <p className="text-xs font-black text-teal-700 uppercase tracking-[0.16em]">What is this?</p>
+        <p aria-hidden="true" className="text-8xl">{current.emoji}</p>
         <p className="text-sm text-gray-500 italic">"{current.hint}"</p>
         <AnimatePresence mode="wait">
           {revealed ? (
-            <motion.div key="word" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-1">
-              <p className="text-3xl font-black text-purple-700">{current.word}</p>
-              <span className="inline-block bg-purple-100 text-purple-600 text-xs font-bold px-3 py-1 rounded-full">
+            <motion.div key="word" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} aria-live="polite" className="space-y-1">
+              <p className="text-3xl font-black text-teal-700">{current.word}</p>
+              <span className="inline-block bg-teal-50 text-teal-700 text-xs font-bold px-3 py-1 rounded-full">
                 {current.category}
               </span>
             </motion.div>
           ) : (
             <motion.div key="hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-              <button onClick={() => setRevealed(true)}
-                className="bg-purple-600 text-white font-black px-6 py-3 rounded-2xl active:scale-95 transition-transform">
-                🔍 Reveal Word
+              <button type="button" onClick={() => setRevealed(true)}
+                className="bg-teal-600 text-white font-black px-6 py-3 rounded-2xl active:scale-95 transition-transform">
+                Reveal word
               </button>
             </motion.div>
           )}
         </AnimatePresence>
       </motion.div>
       {revealed && (
-        <div className="space-y-3">
-          <p className="text-center text-sm text-gray-500 font-semibold">Say it out loud, then try the next one!</p>
-          <button onClick={handleNext}
-            className="w-full bg-green-500 text-white font-black py-3.5 rounded-2xl active:scale-95 transition-all">
-            Next Picture →
+        <div className="space-y-3 rounded-3xl border border-teal-100 bg-teal-50/60 p-4">
+          <PronunciationButton word={current.word} className="mt-0" />
+          <p className="text-center text-sm text-slate-600 font-semibold">Say it, point to it, or listen with a parent—then try the next one.</p>
+          <button type="button" onClick={handleNext}
+            className="w-full bg-teal-600 text-white font-black py-3.5 rounded-2xl active:scale-95 transition-all">
+            {idx + 1 >= sessionTotal ? "Finish this set" : "Next picture →"}
           </button>
         </div>
       )}
@@ -490,32 +514,44 @@ const EXERCISE_CARDS = [
     title: "Rhyming Pairs",
     emoji: "🎵",
     description: "Tap all the words that rhyme with the target word.",
-    color: "from-pink-400 to-rose-500",
-    badge: `${RHYMING_ROUNDS.length} rounds`,
+    accent: "border-violet-200 hover:border-violet-400",
+    iconSurface: "bg-violet-50",
+    iconColor: "text-violet-700",
+    badgeClass: "bg-violet-50 text-violet-700",
+    count: `${RHYMING_ROUNDS.length} rounds`,
   },
   {
     id: "sentences" as ExerciseType,
     title: "Sentence Repetition",
     emoji: "💬",
     description: "Read a sentence out loud and practise saying it clearly.",
-    color: "from-blue-400 to-indigo-500",
-    badge: `${SENTENCES.length} sentences`,
+    accent: "border-blue-200 hover:border-blue-400",
+    iconSurface: "bg-blue-50",
+    iconColor: "text-blue-700",
+    badgeClass: "bg-blue-50 text-blue-700",
+    count: `${SENTENCES.length} sentences`,
   },
   {
     id: "twisters" as ExerciseType,
     title: "Tongue Twisters",
     emoji: "🌀",
     description: "Say the tricky phrase 3 times fast without stumbling!",
-    color: "from-orange-400 to-amber-500",
-    badge: `${TWISTERS.length} twisters`,
+    accent: "border-orange-200 hover:border-orange-400",
+    iconSurface: "bg-orange-50",
+    iconColor: "text-orange-700",
+    badgeClass: "bg-orange-50 text-orange-700",
+    count: `${TWISTERS.length} twisters`,
   },
   {
     id: "pictures" as ExerciseType,
     title: "Picture Naming",
     emoji: "🖼️",
     description: "Look at the picture, guess the word, then say it aloud.",
-    color: "from-green-400 to-teal-500",
-    badge: `${PICTURES.length} pictures`,
+    accent: "border-teal-200 hover:border-teal-400",
+    iconSurface: "bg-teal-50",
+    iconColor: "text-teal-700",
+    badgeClass: "bg-teal-50 text-teal-700",
+    count: `${PICTURES.length} pictures`,
   },
 ];
 
@@ -570,9 +606,9 @@ export default function Exercises() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 pb-20">
+    <div className="min-h-screen bg-[#fcfbff] pb-20">
       {/* Header */}
-      <div className="bg-white/80 backdrop-blur-sm border-b border-purple-100 sticky top-0 z-10">
+      <div className="border-b border-violet-100 bg-white/95 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
           {activeExercise === "hub" ? (
             <Link href="/" className="text-purple-500 hover:text-purple-700 transition-colors text-xl">←</Link>
@@ -580,7 +616,7 @@ export default function Exercises() {
             <button onClick={() => setActiveExercise("hub")} className="text-purple-500 hover:text-purple-700 transition-colors text-xl">←</button>
           )}
           <div className="flex-1">
-            <h1 className="text-lg font-black text-gray-800">🎯 Exercises</h1>
+            <h1 className="text-lg font-black text-slate-900"><span aria-hidden="true" className="mr-1 text-violet-700">✦</span>Exercises</h1>
             <p className="text-xs text-gray-500">
               {activeExercise === "hub"
                 ? "Choose an exercise type"
@@ -605,19 +641,19 @@ export default function Exercises() {
         <AnimatePresence mode="wait">
           {activeExercise === "hub" && (
             <motion.div key="hub" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-4">
-              <div className="bg-white rounded-3xl border border-purple-100 shadow-sm p-4">
+              <div className="rounded-[28px] border border-violet-100 bg-white p-5 shadow-[0_14px_36px_rgba(91,72,155,0.08)]">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <p className="font-black text-gray-800">🌟 Your exercise journey</p>
-                    <p className="text-xs text-gray-500 mt-0.5">{completedCount} of {EXERCISE_PROGRESS_KEYS.length} activity types completed</p>
+                    <p className="font-black text-slate-900">Your practice path</p>
+                    <p className="text-xs text-slate-500 mt-0.5">{completedCount} of {EXERCISE_PROGRESS_KEYS.length} activity sets completed</p>
                   </div>
-                  <span className="text-sm font-black text-purple-700 bg-purple-50 px-3 py-1.5 rounded-xl">{Math.round((completedCount / EXERCISE_PROGRESS_KEYS.length) * 100)}%</span>
+                  <span className="text-sm font-black text-violet-700 bg-violet-50 px-3 py-1.5 rounded-xl">{Math.round((completedCount / EXERCISE_PROGRESS_KEYS.length) * 100)}%</span>
                 </div>
-                <div className="mt-3 h-2.5 rounded-full bg-purple-100 overflow-hidden">
-                  <motion.div className="h-full rounded-full bg-gradient-to-r from-purple-500 to-pink-500" animate={{ width: `${(completedCount / EXERCISE_PROGRESS_KEYS.length) * 100}%` }} transition={{ duration: 0.25 }} />
+                <div className="mt-3 h-2.5 rounded-full bg-violet-100 overflow-hidden">
+                  <motion.div className="h-full rounded-full bg-violet-600" animate={{ width: `${(completedCount / EXERCISE_PROGRESS_KEYS.length) * 100}%` }} transition={{ duration: 0.25 }} />
                 </div>
               </div>
-              <p className="text-center text-gray-500 text-sm font-semibold">Pick an exercise to get started:</p>
+              <p className="text-center text-slate-500 text-sm font-semibold">Choose a short practice set to begin:</p>
               <div className="grid grid-cols-1 gap-4">
                 {EXERCISE_CARDS.map((card, i) => (
                   <motion.button
@@ -626,26 +662,26 @@ export default function Exercises() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: i * 0.07 }}
                     onClick={() => setActiveExercise(card.id)}
-                    className={`relative overflow-hidden bg-gradient-to-r ${card.color} rounded-3xl p-5 text-left shadow-md active:scale-[0.98] transition-transform`}
+                    aria-label={`Start ${card.title}`}
+                    className={`group relative overflow-hidden rounded-[28px] border-2 bg-white p-5 text-left shadow-[0_12px_28px_rgba(41,34,76,0.08)] transition-all active:scale-[0.98] ${card.accent}`}
                   >
-                    <div className="absolute -top-4 -right-4 w-24 h-24 bg-white/10 rounded-full" />
                     <div className="relative z-10 flex items-center gap-4">
-                      <span className="text-5xl">{card.emoji}</span>
+                      <span aria-hidden="true" className={`grid h-16 w-16 shrink-0 place-items-center rounded-3xl text-4xl ${card.iconSurface} ${card.iconColor}`}>{card.emoji}</span>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-0.5">
-                          <p className="text-white font-black text-lg leading-tight">{card.title}</p>
-                          <span className="bg-white/25 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">{card.badge}</span>
+                          <p className="text-slate-900 font-black text-lg leading-tight">{card.title}</p>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${card.badgeClass}`}>{card.count}</span>
                         </div>
-                        <p className="text-white/80 text-sm leading-snug">{card.description}</p>
-                        {completedKeys.includes(card.id) && <p className="text-white text-xs font-black mt-1">✓ Completed</p>}
-                        <div className="mt-2 flex items-center gap-2">
-                          <div className="flex-1 h-1.5 rounded-full bg-white/30 overflow-hidden">
-                            <motion.div className="h-full rounded-full bg-white" animate={{ width: completedKeys.includes(card.id) ? "100%" : "0%" }} transition={{ duration: 0.25 }} />
+                        <p className="text-slate-600 text-sm leading-snug">{card.description}</p>
+                        {completedKeys.includes(card.id) && <p className="text-teal-700 text-xs font-black mt-2">✓ Completed</p>}
+                        <div className="mt-3 flex items-center gap-2" aria-label={`${card.title} completion`}>
+                          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
+                            <motion.div className="h-full rounded-full bg-teal-500" animate={{ width: completedKeys.includes(card.id) ? "100%" : "0%" }} transition={{ duration: 0.25 }} />
                           </div>
-                          <span className="text-[10px] font-black text-white">{completedKeys.includes(card.id) ? "100%" : "0%"}</span>
+                          <span className="text-[10px] font-black text-slate-500">{completedKeys.includes(card.id) ? "100%" : "0%"}</span>
                         </div>
                       </div>
-                      <span className="text-white/70 text-xl shrink-0">→</span>
+                      <span aria-hidden="true" className={`text-xl shrink-0 transition-transform group-hover:translate-x-0.5 ${card.iconColor}`}>→</span>
                     </div>
                   </motion.button>
                 ))}
@@ -655,8 +691,8 @@ export default function Exercises() {
               <div className="bg-white rounded-2xl border border-purple-100 shadow-sm p-4 flex items-center gap-3">
                 <span className="text-3xl">🎤</span>
                 <div className="flex-1">
-                  <p className="font-black text-gray-800 text-sm">Voice Practice</p>
-                  <p className="text-xs text-gray-500">Record yourself saying words and get AI feedback</p>
+                  <p className="font-black text-gray-800 text-sm">Parent-guided target practice</p>
+                  <p className="text-xs text-gray-500">Hear a model, practise locally, and let a parent choose a private note.</p>
                 </div>
                 <Link href="/voice" className="bg-purple-600 text-white text-xs font-black px-4 py-2 rounded-xl active:scale-95 transition-transform">
                   Go →

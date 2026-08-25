@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 
 type PronunciationButtonProps = {
   word: string;
+  contentType?: "word" | "phrase" | "sentence";
   className?: string;
 };
 
-export function PronunciationButton({ word, className = "" }: PronunciationButtonProps) {
+export function PronunciationButton({ word, contentType = "word", className = "" }: PronunciationButtonProps) {
   const [supported, setSupported] = useState(false);
   const [speaking, setSpeaking] = useState(false);
   const [speed, setSpeed] = useState<"normal" | "slow" | null>(null);
@@ -36,7 +37,7 @@ export function PronunciationButton({ word, className = "" }: PronunciationButto
     <div className="flex flex-wrap justify-center gap-2">
       <button type="button" onClick={() => speak("normal")} aria-pressed={speaking && speed === "normal"} aria-label={`Hear the pronunciation of ${word}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-purple-200 bg-purple-50 px-4 py-3 font-black text-purple-800 transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600">
         <span aria-hidden="true" className="text-xl">{speaking && speed === "normal" ? "🔊" : "🔈"}</span>
-        {speaking && speed === "normal" ? "Playing model…" : "Hear the word"}
+        {speaking && speed === "normal" ? "Playing model…" : `Hear the ${contentType}`}
       </button>
       <button type="button" onClick={() => speak("slow")} aria-pressed={speaking && speed === "slow"} aria-label={`Hear ${word} slowly, syllable by syllable`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-blue-200 bg-blue-50 px-4 py-3 font-black text-blue-800 transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
         <span aria-hidden="true" className="text-xl">🐢</span>

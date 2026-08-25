@@ -300,12 +300,26 @@ export default function VideoModeling() {
     : PLAYLIST.filter((v) => v.category === activeCategory);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const celebrateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const completedVideoIdRef = useRef<string | null>(null);
 
   const activeVideo = PLAYLIST[activeIdx]!;
+
+  const handleVideoEnd = useCallback(() => {
+    if (completedVideoIdRef.current === activeVideo.id) return;
+    completedVideoIdRef.current = activeVideo.id;
+    setWatchedIds((prev) => new Set(Array.from(prev).concat(activeIdx)));
+    setPageState("celebrate");
+    fireConfetti();
+    celebrateTimerRef.current = setTimeout(() => {
+      setActiveIdx((i) => (i + 1) % PLAYLIST.length);
+      setPageState("playlist");
+    }, 4000);
+  }, [activeIdx, activeVideo.id]);
 
   // Listen for YouTube iframe API messages to detect video end
   useEffect(() => {
     const handleMessage = (e: MessageEvent) => {
+      if (e.origin !== "https://www.youtube-nocookie.com" && e.origin !== "https://www.youtube.com") return;
       try {
         const data = typeof e.data === "string" ? JSON.parse(e.data) : e.data;
         // YouTube sends {event:"onStateChange", info: 0} when video ends
@@ -318,7 +332,7 @@ export default function VideoModeling() {
     };
     window.addEventListener("message", handleMessage);
     return () => window.removeEventListener("message", handleMessage);
-  }, []);
+  }, [handleVideoEnd]);
 
   // Spawn floating notes every 3 seconds while watching
   useEffect(() => {
@@ -348,18 +362,8 @@ export default function VideoModeling() {
     if (elapsedTimerRef.current) clearInterval(elapsedTimerRef.current);
   }, []);
 
-  const handleVideoEnd = useCallback(() => {
-    setWatchedIds((prev) => new Set(Array.from(prev).concat(activeIdx)));
-    setPageState("celebrate");
-    fireConfetti();
-    // Auto-advance after 4 seconds
-    celebrateTimerRef.current = setTimeout(() => {
-      setActiveIdx((i) => (i + 1) % PLAYLIST.length);
-      setPageState("playlist");
-    }, 4000);
-  }, [activeIdx]);
-
   const handlePickVideo = (idx: number) => {
+    completedVideoIdRef.current = null;
     setActiveIdx(idx);
     setPageState("watching");
     setNoteKey((k) => k + 1);

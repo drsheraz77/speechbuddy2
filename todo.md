@@ -547,6 +547,13 @@
 - [x] Apply accessibility modes to key practice and unlock-celebration experiences without restricting core practice
 - [x] Add regression coverage for preference persistence, accessible settings controls, and local-only behavior
 
+## Exercise Functionality Audit and Design Improvement
+
+- [x] Inventory all web exercise routes, catalogues, completion paths, and existing regression coverage
+- [x] Verify representative exercise interactions and completion paths for every exercise category
+- [x] Fix any confirmed exercise-flow defects and improve the exercise interface hierarchy, feedback, and navigation
+- [x] Add or update regression coverage for all audited exercise categories and completion paths
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis
