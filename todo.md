@@ -554,6 +554,13 @@
 - [x] Fix any confirmed exercise-flow defects and improve the exercise interface hierarchy, feedback, and navigation
 - [x] Add or update regression coverage for all audited exercise categories and completion paths
 
+## Consolidated User Progress Dashboard
+
+- [x] Audit existing dashboard, exercise completion, local practice history, and guest-progress data sources
+- [x] Design a non-diagnostic dashboard view for completion, practice activity, and next-step guidance
+- [x] Implement dashboard summaries, category statuses, recent activity, and accessible next actions
+- [x] Add regression coverage for dashboard calculations, guest behavior, and accessible progress presentation
+
 ## Optional Remote Pronunciation Similarity Indicator
 
 - [x] Obtain parent authorization to change from local-only recordings to optional remote AI audio analysis

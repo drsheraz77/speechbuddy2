@@ -16,13 +16,14 @@ describe("dedicated progress dashboard", () => {
     expect(home).toContain("My Dashboard");
   });
 
-  it("renders at-a-glance overall, category, streak, reward, and recent-practice summaries", () => {
-    expect(dashboard).toContain("OVERALL EXERCISE JOURNEY");
-    expect(dashboard).toContain("Category progress");
-    expect(dashboard).toContain("STREAK MOMENTUM");
-    expect(dashboard).toContain("Rewards unlocked");
-    expect(dashboard).toContain("RECENT VOICE PRACTICE");
+  it("renders at-a-glance overall, category, local-practice, and recent-activity summaries", () => {
+    expect(dashboard).toContain("ACTIVITY SETS");
+    expect(dashboard).toContain("Exercise status");
+    expect(dashboard).toContain("PARENT-GUIDED PRACTICE");
+    expect(dashboard).toContain("RECENT LOCAL ACTIVITY");
     expect(dashboard).toContain("exerciseProgress.get");
+    expect(dashboard).toContain("readLocalPracticeState");
+    expect(dashboard).toContain("localPracticeStreak");
   });
 
   it("routes Continue Learning to the first unfinished category and falls back to lessons", () => {
@@ -32,5 +33,13 @@ describe("dedicated progress dashboard", () => {
     expect(dashboard).toContain("Continue Learning");
     expect(exercises).toContain('new URLSearchParams(window.location.search).get("category")');
     expect(exercises).toContain("setActiveExercise(requestedCategory as ExerciseProgressKey)");
+  });
+
+  it("keeps completion and local practice data non-diagnostic and usable for guests", () => {
+    expect(dashboard).toContain("Guest progress stays on this device");
+    expect(dashboard).toContain("Completion is about finishing a practice set, not speech ability.");
+    expect(dashboard).toContain("These are private practice notes, not an assessment.");
+    expect(dashboard).toContain("does not diagnose, score speech ability");
+    expect(dashboard).toContain('href={`/exercises?category=${category.key}`}');
   });
 });
