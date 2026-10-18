@@ -15,6 +15,14 @@
 - [x] Analytics: track routine start, step completion, pause, and routine completion without child recordings
 - [x] Vitest: cover routine composition, timer helpers, persistence keys, and completion boundaries
 
+## Word-to-Sentence Progression and Themed Packs
+- [x] Data: define themed packs with word, phrase, and sentence practice levels
+- [x] Frontend: add parent-selectable progression cards with listen, repeat, and completion controls
+- [x] Persistence: save pack and level completion locally without audio or diagnostic scores
+- [x] Navigation: register `/word-paths` and link it from Home and Lessons
+- [x] Analytics: track pack starts, level completion, and item completion
+- [x] Vitest: cover pack structure, progression order, persistence keys, and route links
+
 ## Database Schema
 - [x] Add `streakMilestones` table (userId, milestone, awardedAt)
 - [x] Add `rewardItems` table (id, name, type, cost, emoji/theme data)
