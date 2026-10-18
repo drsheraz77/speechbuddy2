@@ -22,6 +22,7 @@ import TargetPractice from "./pages/TargetPractice";
 import LocalPracticeProgress from "./pages/LocalPracticeProgress";
 import WhenToSeekHelp from "./pages/WhenToSeekHelp";
 import StoryMode from "./pages/StoryMode";
+import DailyPractice from "./pages/DailyPractice";
 
 function Router() {
   return (
@@ -41,6 +42,7 @@ function Router() {
       <Route path="/exercises" component={Exercises} />
       <Route path="/lessons" component={Lessons} />
       <Route path="/stories" component={StoryMode} />
+      <Route path="/daily-practice" component={DailyPractice} />
       <Route path="/video-modeling" component={VideoModeling} />
       <Route path="/privacy" component={PrivacyPolicy} />
       <Route path="/delete-account" component={DeleteAccount} />

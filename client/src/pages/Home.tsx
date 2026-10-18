@@ -219,6 +219,9 @@ export default function Home() {
                 {isAuthenticated ? "Saving…" : "Nice work! ✨"}
               </p>
             )}
+            <a href="/daily-practice" className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-purple-600 to-pink-500 py-3 text-sm font-black text-white shadow-sm active:scale-95 transition-transform">
+              <span aria-hidden="true">🗓️</span> Start a guided routine
+            </a>
           </div>
 
           {/* ── Milestone badges earned (logged-in only) ── */}

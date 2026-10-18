@@ -119,6 +119,7 @@ export default function ParentPracticeSetup() {
 
       <section className="rounded-3xl border border-purple-100 bg-white p-5 shadow-sm">
         <h2 className="text-lg font-black text-gray-800">Session length</h2><p className="mt-1 text-sm text-gray-500">A clear stopping point helps practice stay manageable.</p><div className="mt-4 grid grid-cols-3 gap-3">{([5, 10, 15] as const).map((minutes) => <button key={minutes} onClick={() => setSessionMinutes(minutes)} className={`rounded-2xl py-4 font-black ${sessionMinutes === minutes ? "bg-gradient-to-br from-purple-600 to-pink-500 text-white" : "bg-purple-50 text-purple-700"}`}>{minutes} min</button>)}</div>
+        <Link href="/daily-practice" className="mt-4 block rounded-2xl bg-purple-50 px-4 py-3 text-center text-sm font-black text-purple-700">Preview this guided routine →</Link>
       </section>
 
       <section className="rounded-3xl border border-orange-200 bg-orange-50 p-5 shadow-sm">

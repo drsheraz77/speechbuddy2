@@ -7,6 +7,14 @@
 - [x] Analytics: track story start, step completion, and story completion without recording child audio
 - [x] Vitest: cover story data, route registration, answer handling, and completion behavior
 
+## Daily Guided Practice
+- [x] Data: define age-friendly routine activities for 5-, 10-, and 15-minute sessions
+- [x] Frontend: add a timed routine with pause, resume, step navigation, and finish-for-today controls
+- [x] Persistence: save local session completion and last routine state without storing audio
+- [x] Navigation: register `/daily-practice` and link it from Home and Parent Practice Setup
+- [x] Analytics: track routine start, step completion, pause, and routine completion without child recordings
+- [x] Vitest: cover routine composition, timer helpers, persistence keys, and completion boundaries
+
 ## Database Schema
 - [x] Add `streakMilestones` table (userId, milestone, awardedAt)
 - [x] Add `rewardItems` table (id, name, type, cost, emoji/theme data)
