@@ -1,5 +1,12 @@
 # SpeechBuddy – Streak & Motivation Enhancement TODO
 
+## Story Mode
+- [x] Data: add short interactive stories with target words, pictures, repetition prompts, and comprehension choices
+- [x] Frontend: create a child-friendly Story Mode page with step progress, audio playback, and accessible answer feedback
+- [x] Navigation: register `/stories` and link Story Mode from the home and lessons surfaces
+- [x] Analytics: track story start, step completion, and story completion without recording child audio
+- [x] Vitest: cover story data, route registration, answer handling, and completion behavior
+
 ## Database Schema
 - [x] Add `streakMilestones` table (userId, milestone, awardedAt)
 - [x] Add `rewardItems` table (id, name, type, cost, emoji/theme data)

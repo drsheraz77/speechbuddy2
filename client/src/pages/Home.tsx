@@ -282,6 +282,13 @@ export default function Home() {
               New Lessons
             </a>
             <a
+              href="/stories"
+              className="bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
+            >
+              <div className="text-3xl mb-1">📚</div>
+              Story Mode
+            </a>
+            <a
               href="/practice-progress"
               className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
             >

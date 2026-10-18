@@ -16,15 +16,16 @@
   ],
   "git_remote": {
     "repo_url": "s3://vida-prod-gitrepo/webdev-git/112821719/MZdFn79QRTvpmHq6jUmFb6",
-    "access_key_id": "ASIAZV3A2ECZMTOHVKPI",
-    "secret_access_key": "7qBIYc/szrE6LF5vp/9oChAcVb4WvR3A7mxF1CCW",
-    "session_token": "IQoJb3JpZ2luX2VjEJb//////////wEaCXVzLWVhc3QtMSJHMEUCIQCZPMoBlRLeHAkqbswdGAIgHNsHq1dRYqXgqf+lD9A04AIgbxGJ57aoHxmY9Sf9JpbnTq7DWOQdv31/i1xn8CKbapIq5AMIXxAEGgw2NjUzODYwOTg4NjYiDPpQxOiUUdauTMiniSrBA5vlJ3fQOU/ZN2EI+dLfhzeVMHTu2B8wyGKwRG67eg3loxlwM7pCM3BVD4V0Z2unN+QtJDYmyEHRQVHy9rI8yGzasdqhJITpxThkFSJB1N0g6SRYxulx+xY4gt4e9MpLgZNbrBG/y842VW/mgubkSiAIUQXC9mmZl6HXzSUwYfaJ9eALAyCDlMiitdaNyGgP7GrQEv/3FIA7onDlD5qOi9i7L8dyoXidnssVgP7uoysIANjoIHjRwEorVqh1hB+R9Za0E2XWlPp9jA/vmvTXvTz/UD89rOrs0foydRXwaHJV1rPQSWuiF/gvvrnLQesDIZ9jy2a4rWyy72lwhc9QdrG8LTYaj4RKiNhAjVfH6q+5wZCMQQh0YEthtFF50ITIhLcCxA4ZUkPDxCeFGE3msORuLZmigg8RMr2nlVYpacz37Pd1UcB/fGvnSF65GU3x+ZRkEtDybDJQFMFJIMhtJ5H4eYvf4KNNUUTbAJgn+kCDWOinE8/W2gsg+CvhjbpsyOft5OASpvVRT/FN5qSneuXA0SQd1qi4E3tFEA/Zhzc2yINUzw6TvRBsDbYEzCayB2Wdliw23h4WFRS1kQ2CxO2PMPvEkdQGOp0BvOU+5/2WdOngni49y0x1q2Ub3LK7UrwE6qj4bU+C/rV2kiU3/PxDLXv4x/0zz9+sFMus9IfNX1Lbcl8hR4wSbr9354tzXBzDicaqtQQ5qqcP/pb36pTjT8k/7Pw8tFpY/m3neSLlj1i+x6azAy2XsUo3xLW0zwV05yhWpX9qBp4tx0Oc4D3yGrDjY8/i2itVUIlf7K2OT8yJwHPzOQ==",
-    "expiration": "2026-08-19T01:47:39.000Z",
+    "access_key_id": "ASIAZV3A2ECZN5C7MHUW",
+    "secret_access_key": "9fD03yb78cgkMLO18xg6srF71S89TISrBOkHgVq+",
+    "session_token": "IQoJb3JpZ2luX2VjEG4aCXVzLWVhc3QtMSJHMEUCIBd0T+clZAfnfIYfMOU99bdOyDukPM+j4oWMcE34FzBuAiEA502k1gXPo8EhuxgwwAtZKD9BQz/DM7MamWjZFsBwJg4q5AMINhAEGgw2NjUzODYwOTg4NjYiDJ9Ms8BWITtpJZtP1irBA6HtEr67qbLlBh5yl95sT7CpzKho5a3bJgu8TaUZMO9wtckoZT5yKNogUaZ8htU8GomptiZ2ZnRUdNuZ+A7SVQ/EAKDmiq0tBmCnmgmLF9Un4IBBkXd8wZk/T7WHDvXzGYP0hhHvsMtxDRc7ztl9vR5pBs7CdXy2sRwjkPpQAaOrITnT0Ci7+2nbgKQOc8GtTL9Y2WiFI9uo6RvZHjkfVaafOG9t/6m5hFmtaf9lwWHKxGNed54253IlQUBnJAqlpCftnZAUCnQZtTE+sJA/fSeO+Ngm/7jEBoMNmQ0Ctpd9bP+8237aiVIXk98ecbXYmP3JV18XGiZki1lguX4qpAfUbAYjBTb3rFPhkCgZ14YZfNMY28gI3imIqFj5rNb8p9b+hlhyCZ08NNpCN172X/qr27iIlqA4ZUOFcoO21AtRqkjj4tZkQZCQKO1/5fjuM6pWjoWAffbe0PDXpVgNLfxXjedcGOmiNyIxOSe7cmOnsUul55Pok/ZCmHxwSTaYuNaDLxxbosbOQrIioyDS5QIwoVR/QCPPjDZclNHcKROEaVioqPhMf5T9D7pZTUCDCDHJ4U5qJTtRnUDI9ft5ERhYMJjsodYGOp0BZNIsVtnEagKDqdFqWFJ1W0716b4BQY1wjWiNY5RmzpDeXYA38IGAw9EJJX8o1f1z3kkSzMQwVzy5RtmOUtK8tcdOxmf6j0J8sATslDRTFHIXrtfTgFmO4wz+hi9ce4gFuv3U0rYfaVpRBe3bZq65b+b6NBAQflhWWACyCHIc03I/dLGu4SmNFM7pAxHb/KkqT10+jq/8V/XQYeZx4w==",
+    "expiration": "2026-10-09T17:05:28.000Z",
     "backend": "GIT_BACKEND_S3"
   },
   "name": "speechbuddy",
   "path": "/home/ubuntu/speechbuddy",
   "port": 3000,
+  "runtime_endpoints": null,
   "secrets": {
     "BUILT_IN_FORGE_API_KEY": "ThjvKzpssSJFmPpeejgrh2",
     "BUILT_IN_FORGE_API_URL": "https://forge.manus.ai",
