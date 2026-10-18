@@ -11,10 +11,10 @@ const privacy = readFileSync(resolve(root, "client/src/pages/PrivacyPolicy.tsx")
 
 describe("public content accuracy", () => {
   it("describes the delivered exercise and lesson scope without unsupported catalogue claims", () => {
-    expect(indexHtml).toContain("four interactive activity types, six short guided lessons");
-    expect(home).toContain("Four activity types, six short lessons, and parent-guided practice");
+    expect(indexHtml).toContain("four interactive activity types, twelve short guided lessons");
+    expect(home).toContain("Four activities, twelve lessons, themed Word Paths, and parent-guided practice");
     expect(exercises).toContain("Four activity types with their own short practice paths");
-    expect(lessons).toContain("Six short lessons. Three steps each.");
+    expect(lessons).toContain("Twelve short lessons. Three steps each.");
     expect(indexHtml).not.toMatch(/50\+\s+interactive exercises/i);
     expect(indexHtml).not.toMatch(/10\s+topics/i);
   });

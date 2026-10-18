@@ -96,7 +96,7 @@ export default function Home() {
                   {displayName} 👋
                 </h1>
                 <h2 className="mt-1 text-sm font-bold text-purple-100">
-                  Four activity types, six short lessons, and parent-guided practice
+                  Four activities, twelve lessons, themed Word Paths, and parent-guided practice
                 </h2>
               </div>
               <motion.div

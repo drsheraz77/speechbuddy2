@@ -23,6 +23,11 @@
 - [x] Analytics: track pack starts, level completion, and item completion
 - [x] Vitest: cover pack structure, progression order, persistence keys, and route links
 
+## Expanded Lesson Library
+- [x] Add six additional three-step lessons covering concepts, questions, verbs, helpers, and describing
+- [x] Update the lesson-library copy and progress count for twelve lessons
+- [x] Extend regression coverage for the expanded lesson catalogue and answer consistency
+
 ## Database Schema
 - [x] Add `streakMilestones` table (userId, milestone, awardedAt)
 - [x] Add `rewardItems` table (id, name, type, cost, emoji/theme data)

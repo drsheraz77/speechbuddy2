@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { LESSONS } from "../client/src/data/lessons";
 
 describe("lesson library", () => {
-  it("offers six distinct, short guided lessons", () => {
-    expect(LESSONS).toHaveLength(6);
+  it("offers twelve distinct, short guided lessons", () => {
+    expect(LESSONS).toHaveLength(12);
     expect(new Set(LESSONS.map((lesson) => lesson.id)).size).toBe(LESSONS.length);
     expect(LESSONS.every((lesson) => lesson.steps.length === 3)).toBe(true);
   });
