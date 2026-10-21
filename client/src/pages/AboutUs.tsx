@@ -1,0 +1,21 @@
+import { Link } from "wouter";
+
+const PRINCIPLES = [
+  { icon: "👨‍👩‍👧", title: "Parents stay in control", text: "Adults choose practice targets, supervise recordings, and decide what is useful for their child." },
+  { icon: "🌱", title: "Small steps feel achievable", text: "Short activities, stories, songs, and word paths make practice easier to repeat without turning it into a test." },
+  { icon: "🔒", title: "Privacy is part of the design", text: "Local practice features keep recordings and parent notes in the browser by default." },
+  { icon: "🤝", title: "Professionals remain important", text: "SpeechBuddy supports home practice; it does not replace assessment or guidance from a qualified professional." },
+];
+
+export default function AboutUs() {
+  return <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 pb-14">
+    <header className="sticky top-0 z-20 border-b border-purple-100 bg-white/90 backdrop-blur-sm"><div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3"><Link href="/" className="text-xl text-purple-600 transition-colors hover:text-purple-800" aria-label="Back to home">←</Link><div><h1 className="text-lg font-black text-gray-900">About SpeechBuddy</h1><p className="text-xs font-medium text-gray-500">Our purpose and approach</p></div></div></header>
+    <main className="mx-auto max-w-3xl space-y-7 px-4 pt-7">
+      <section className="rounded-3xl bg-gradient-to-br from-purple-700 to-pink-600 p-6 text-white shadow-sm"><span className="text-5xl" aria-hidden="true">🦉</span><h2 className="mt-4 text-3xl font-black">Practice that feels friendly, not clinical</h2><p className="mt-3 text-sm leading-6 text-purple-100">SpeechBuddy is a child-focused, parent-guided practice app for short language and speech activities at home. It helps families find a simple next step while keeping the adult—not an algorithm—in charge of the practice plan.</p></section>
+      <section className="rounded-3xl border border-purple-100 bg-white p-6 shadow-sm"><h2 className="text-xl font-black text-gray-900">What SpeechBuddy is for</h2><p className="mt-3 text-sm leading-6 text-gray-600">Families can use SpeechBuddy for playful repetition, listening, target-word practice, stories, songs, and parent-led review. The app is designed for children roughly ages 2–8, with flexible activities that can be adapted to a child’s interests and attention on a given day.</p><p className="mt-3 text-sm leading-6 text-gray-600">Every child is different. A parent or caregiver should choose suitable activities, stop when a child is tired or frustrated, and ask a qualified speech-language professional for individualized advice.</p></section>
+      <section aria-labelledby="principles-heading"><h2 id="principles-heading" className="mb-3 text-xl font-black text-gray-900">The principles behind the app</h2><div className="grid gap-3 sm:grid-cols-2">{PRINCIPLES.map((principle) => <article key={principle.title} className="rounded-2xl border border-purple-100 bg-white p-4 shadow-sm"><span className="text-3xl" aria-hidden="true">{principle.icon}</span><h3 className="mt-2 font-black text-gray-900">{principle.title}</h3><p className="mt-1 text-sm leading-6 text-gray-600">{principle.text}</p></article>)}</div></section>
+      <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5"><h2 className="text-xl font-black text-amber-950">About the AI features</h2><p className="mt-2 text-sm leading-6 text-amber-900">Some optional features can use AI to transcribe a parent-selected recording and return a limited word-match practice cue. This is not a score of singing, pronunciation, intelligence, effort, or ability. Read the full <Link href="/ai-disclaimer" className="font-black underline underline-offset-2">AI Disclaimer</Link> before using those features.</p></section>
+      <footer className="flex flex-wrap justify-center gap-4 pb-3 text-center text-xs font-bold text-purple-700"><Link href="/" className="hover:text-purple-900">Return home</Link><Link href="/privacy" className="hover:text-purple-900">Privacy Policy</Link><Link href="/ai-disclaimer" className="hover:text-purple-900">AI Disclaimer</Link></footer>
+    </main>
+  </div>;
+}

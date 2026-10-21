@@ -586,6 +586,12 @@
 - [x] Suppress only the managed-preview Vite “WebSocket closed without opened” message
 - [x] Verify TypeScript, focused HMR tests, and the full regression suite
 
+## Public Information Pages
+- [x] Add a clear About Us page explaining SpeechBuddy’s purpose and parent-guided design
+- [x] Add an AI Disclaimer page explaining limits, consent, privacy, and professional-support boundaries
+- [x] Register both routes and link them from Parent & Help navigation
+- [x] Add regression coverage for routes and non-diagnostic AI wording
+
 ## Evidence-Informed SpeechBuddy Improvement Roadmap
 
 - [x] Gather and appraise research on child speech-practice apps, parent support, digital accessibility, privacy, and implementation evaluation

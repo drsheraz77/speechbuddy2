@@ -24,6 +24,8 @@ import WhenToSeekHelp from "./pages/WhenToSeekHelp";
 import StoryMode from "./pages/StoryMode";
 import DailyPractice from "./pages/DailyPractice";
 import WordPaths from "./pages/WordPaths";
+import AboutUs from "./pages/AboutUs";
+import AiDisclaimer from "./pages/AiDisclaimer";
 import { applyAccessibilityPreferences } from "@/lib/localPractice";
 import { useEffect } from "react";
 
@@ -38,6 +40,8 @@ function Router() {
       <Route path="/parent-practice" component={ParentPracticeSetup} />
       <Route path="/practice-progress" component={LocalPracticeProgress} />
       <Route path="/when-to-seek-help" component={WhenToSeekHelp} />
+      <Route path="/about" component={AboutUs} />
+      <Route path="/ai-disclaimer" component={AiDisclaimer} />
       <Route path="/parent" component={LocalPracticeProgress} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/donate/success" component={DonationSuccess} />
