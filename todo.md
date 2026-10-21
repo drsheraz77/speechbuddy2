@@ -28,6 +28,14 @@
 - [x] Update the lesson-library copy and progress count for twelve lessons
 - [x] Extend regression coverage for the expanded lesson catalogue and answer consistency
 
+## Parent Dashboard and Offline Lesson Support
+- [x] Dashboard: add a seven-day parent review calendar and practice-time summary
+- [x] Dashboard: add a copy/downloadable clinician review note using local parent marks only
+- [x] Offline: cache lesson, Story Mode, Word Path, and Daily Practice routes for offline shell loading
+- [x] Offline: show clear online/offline status and preserve the existing no-audio-upload boundary
+- [x] Analytics: track dashboard review-note export and offline lesson entry
+- [x] Vitest: cover dashboard summary/export boundaries and service-worker offline routes
+
 ## Database Schema
 - [x] Add `streakMilestones` table (userId, milestone, awardedAt)
 - [x] Add `rewardItems` table (id, name, type, cost, emoji/theme data)

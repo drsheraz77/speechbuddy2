@@ -6,14 +6,22 @@ const serviceWorkerSource = readFileSync(resolve(import.meta.dirname, "../client
 
 describe("preview service-worker cache safety", () => {
   it("uses a new cache version and clears legacy SpeechBuddy caches on activation", () => {
-    expect(serviceWorkerSource).toContain('CACHE_NAME = "speechbuddy-practice-v2"');
+    expect(serviceWorkerSource).toContain('CACHE_NAME = "speechbuddy-practice-v3"');
     expect(serviceWorkerSource).toContain('key.startsWith("speechbuddy-practice-") && key !== CACHE_NAME');
     expect(serviceWorkerSource).toContain("caches.delete(key)");
     expect(serviceWorkerSource).toContain("self.clients.claim()");
   });
 
-  it("does not cache navigation pages or Vite development client modules", () => {
-    expect(serviceWorkerSource).toContain('request.mode === "navigate"');
+  it("caches lesson routes and falls back to the cached shell when offline", () => {
+    expect(serviceWorkerSource).toContain('"/lessons"');
+    expect(serviceWorkerSource).toContain('"/stories"');
+    expect(serviceWorkerSource).toContain('"/word-paths"');
+    expect(serviceWorkerSource).toContain('"/daily-practice"');
+    expect(serviceWorkerSource).toContain('event.request.mode === "navigate"');
+    expect(serviceWorkerSource).toContain('caches.match(event.request)');
+  });
+
+  it("does not cache Vite development client modules", () => {
     expect(serviceWorkerSource).toContain('url.pathname === "/@vite/client"');
     expect(serviceWorkerSource).toContain('url.pathname.startsWith("/@fs/")');
     expect(serviceWorkerSource).toContain('url.pathname.startsWith("/src/")');

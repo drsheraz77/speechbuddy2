@@ -1,8 +1,7 @@
-const CACHE_NAME = "speechbuddy-practice-v2";
-const CORE_PATHS = ["/", "/practice", "/parent-practice", "/practice-progress", "/when-to-seek-help"];
+const CACHE_NAME = "speechbuddy-practice-v3";
+const CORE_PATHS = ["/", "/lessons", "/stories", "/word-paths", "/daily-practice", "/practice", "/parent-practice", "/practice-progress", "/when-to-seek-help"];
 
 const shouldAlwaysUseNetwork = (request, url) =>
-  request.mode === "navigate" ||
   url.pathname === "/@vite/client" ||
   url.pathname.startsWith("/@fs/") ||
   url.pathname.startsWith("/src/") ||
@@ -23,6 +22,15 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
   const url = new URL(event.request.url);
+
+  if (event.request.mode === "navigate") {
+    event.respondWith(fetch(event.request).then((response) => {
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+      return response;
+    }).catch(() => caches.match(event.request).then((cached) => cached || caches.match("/"))));
+    return;
+  }
 
   if (shouldAlwaysUseNetwork(event.request, url)) {
     event.respondWith(fetch(event.request).catch(() => caches.match("/")));

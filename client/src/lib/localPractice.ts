@@ -220,6 +220,17 @@ export function practiceMinutesForAttempt(attempt: LocalPracticeAttempt) {
   return Math.max(1, Math.ceil(attempt.durationSeconds / 60));
 }
 
+export function weeklyPracticeSummary(attempts: LocalPracticeAttempt[], days = lastNDays(7)) {
+  return days.map((day) => {
+    const dayAttempts = attempts.filter((attempt) => dateKey(attempt.createdAt) === day);
+    return {
+      day,
+      attempts: dayAttempts.length,
+      minutes: dayAttempts.reduce((total, attempt) => total + practiceMinutesForAttempt(attempt), 0),
+    };
+  });
+}
+
 export function dateKey(date: Date | string) {
   return new Date(date).toISOString().slice(0, 10);
 }
