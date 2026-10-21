@@ -42,6 +42,11 @@
 - [x] Persist simple-language mode per local child profile and provide shorter parent-facing guidance
 - [x] Add regression coverage for the three accessibility modes and local-only behavior
 
+## Priority Navigation
+- [x] Group home links into Start, Practice, Learn, Progress, and Parent & Help
+- [x] Keep the primary child action first and make groups keyboard-accessible
+- [x] Preserve all existing destinations and add navigation regression coverage
+
 ## Database Schema
 - [x] Add `streakMilestones` table (userId, milestone, awardedAt)
 - [x] Add `rewardItems` table (id, name, type, cost, emoji/theme data)

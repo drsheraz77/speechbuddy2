@@ -7,6 +7,7 @@ import { trpc } from "@/lib/trpc";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { DonationModal } from "@/components/DonationModal";
+import PriorityNavigation from "@/components/PriorityNavigation";
 
 const HOME_DOCUMENT_TITLE = "SpeechBuddy | Parent-Guided Speech Practice for Kids";
 
@@ -247,75 +248,8 @@ export default function Home() {
             </div>
           )}
 
-          {/* ── Navigation links ── */}
-          <div className="grid grid-cols-2 gap-3 pb-3">
-            <a
-              href="/progress"
-              className="bg-gradient-to-br from-green-400 to-teal-500 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
-            >
-              <div className="text-3xl mb-1">📊</div>
-              Progress & Shop
-            </a>
-            <a
-              href="/dashboard"
-              className="bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
-            >
-              <div className="text-3xl mb-1">📈</div>
-              My Dashboard
-            </a>
-            <a
-              href="/parent-practice"
-              className="bg-gradient-to-br from-purple-500 to-pink-500 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
-            >
-              <div className="text-3xl mb-1">🎤</div>
-              Parent Practice Setup
-            </a>
-            <a
-              href="/exercises"
-              className="bg-gradient-to-br from-purple-400 to-purple-600 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
-            >
-              <div className="text-3xl mb-1">🎯</div>
-              Exercises
-            </a>
-            <a
-              href="/lessons"
-              className="bg-gradient-to-br from-pink-400 to-rose-500 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
-            >
-              <div className="text-3xl mb-1">📘</div>
-              New Lessons
-            </a>
-            <a
-              href="/stories"
-              className="bg-gradient-to-br from-indigo-500 to-violet-600 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
-            >
-              <div className="text-3xl mb-1">📚</div>
-              Story Mode
-            </a>
-            <a
-              href="/word-paths"
-              className="bg-gradient-to-br from-fuchsia-500 to-purple-600 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
-            >
-              <div className="text-3xl mb-1">🧩</div>
-              Word Path
-            </a>
-            <a
-              href="/practice-progress"
-              className="bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform"
-            >
-              <div className="text-3xl mb-1">👨‍👩‍👧</div>
-              Parent Practice View
-            </a>
-            <a
-              href="/video-modeling"
-              className="col-span-2 bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-black rounded-2xl p-4 text-center shadow-md active:scale-95 transition-transform flex items-center justify-center gap-3"
-            >
-              <span className="text-3xl">🎬</span>
-              <div>
-                <div className="text-base">Sing-Along Videos</div>
-                <div className="text-xs font-semibold opacity-80">Watch &amp; imitate nursery rhymes</div>
-              </div>
-            </a>
-          </div>
+          {/* ── Priority navigation ── */}
+          <PriorityNavigation />
 
           {/* ── Donate button ── */}
           <button

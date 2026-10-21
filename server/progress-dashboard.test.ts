@@ -6,14 +6,16 @@ const root = resolve(import.meta.dirname, "..");
 const dashboard = readFileSync(resolve(root, "client/src/pages/ProgressDashboard.tsx"), "utf8");
 const app = readFileSync(resolve(root, "client/src/App.tsx"), "utf8");
 const home = readFileSync(resolve(root, "client/src/pages/Home.tsx"), "utf8");
+const navigation = readFileSync(resolve(root, "client/src/components/PriorityNavigation.tsx"), "utf8");
 const exercises = readFileSync(resolve(root, "client/src/pages/Exercises.tsx"), "utf8");
 
 describe("dedicated progress dashboard", () => {
   it("exposes a dashboard route and Home navigation entry", () => {
     expect(app).toContain('path="/dashboard"');
     expect(app).toContain("ProgressDashboard");
-    expect(home).toContain('href="/dashboard"');
-    expect(home).toContain("My Dashboard");
+    expect(home).toContain("PriorityNavigation");
+    expect(navigation).toContain('href: "/dashboard"');
+    expect(navigation).toContain("My Dashboard");
   });
 
   it("renders at-a-glance overall, category, local-practice, and recent-activity summaries", () => {

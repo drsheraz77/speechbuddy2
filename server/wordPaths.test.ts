@@ -28,9 +28,11 @@ describe("Word-to-sentence progression", () => {
   it("registers and links the Word Path page", () => {
     const app = readFileSync(resolve(process.cwd(), "client/src/App.tsx"), "utf8");
     const home = readFileSync(resolve(process.cwd(), "client/src/pages/Home.tsx"), "utf8");
+    const navigation = readFileSync(resolve(process.cwd(), "client/src/components/PriorityNavigation.tsx"), "utf8");
     const lessons = readFileSync(resolve(process.cwd(), "client/src/pages/Lessons.tsx"), "utf8");
     expect(app).toContain('<Route path="/word-paths" component={WordPaths} />');
-    expect(home).toContain('href="/word-paths"');
+    expect(home).toContain("PriorityNavigation");
+    expect(navigation).toContain('href: "/word-paths"');
     expect(lessons).toContain('href="/word-paths"');
   });
 

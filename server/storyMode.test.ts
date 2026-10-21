@@ -33,9 +33,11 @@ describe("Story Mode", () => {
   it("registers and links the Story Mode route", () => {
     const app = readFileSync(resolve(process.cwd(), "client/src/App.tsx"), "utf8");
     const home = readFileSync(resolve(process.cwd(), "client/src/pages/Home.tsx"), "utf8");
+    const navigation = readFileSync(resolve(process.cwd(), "client/src/components/PriorityNavigation.tsx"), "utf8");
     const lessons = readFileSync(resolve(process.cwd(), "client/src/pages/Lessons.tsx"), "utf8");
     expect(app).toContain('<Route path="/stories" component={StoryMode} />');
-    expect(home).toContain('href="/stories"');
+    expect(home).toContain("PriorityNavigation");
+    expect(navigation).toContain('href: "/stories"');
     expect(lessons).toContain('href="/stories"');
   });
 });
