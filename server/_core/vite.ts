@@ -28,7 +28,27 @@ export async function setupVite(app: Express, server: Server) {
   // client module even with HMR disabled, so return a harmless module before
   // Vite middleware can expose a reconnecting WebSocket client.
   app.use("/@vite/client", (_req, res) => {
-    res.status(200).type("application/javascript").send("// Managed preview HMR disabled; refresh manually.\n");
+    res.status(200).type("application/javascript").send(`
+      // Managed preview HMR disabled; refresh manually.
+      const noop = () => {};
+      export function updateStyle(id, css) {
+        let style = document.querySelector('style[data-vite-dev-id="' + id + '"]');
+        if (!style) {
+          style = document.createElement('style');
+          style.setAttribute('data-vite-dev-id', id);
+          document.head.appendChild(style);
+        }
+        style.textContent = css;
+      }
+      export function removeStyle(id) {
+        document.querySelector('style[data-vite-dev-id="' + id + '"]')?.remove();
+      }
+      export function createHotContext() {
+        return { accept: noop, dispose: noop, prune: noop, on: noop, off: noop, send: noop, invalidate: noop };
+      }
+      globalThis.__vite__updateStyle = updateStyle;
+      globalThis.__vite__removeStyle = removeStyle;
+    `);
   });
   app.use(vite.middlewares);
   app.use("*", async (req, res, next) => {

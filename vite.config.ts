@@ -150,7 +150,21 @@ function vitePluginManusDebugCollector(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector()];
+function vitePluginManagedPreviewCssCompat(): Plugin {
+  return {
+    name: "managed-preview-css-compat",
+    enforce: "post",
+    transform(code, id) {
+      if (!id.endsWith(".css")) return null;
+      return {
+        code: code.replace(/import\.meta\.hot\.accept\(\);?/g, "void 0;"),
+        map: null,
+      };
+    },
+  };
+}
+
+const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginManagedPreviewCssCompat()];
 
 export default defineConfig({
   plugins,
