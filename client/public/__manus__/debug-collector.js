@@ -119,8 +119,10 @@
       var message = Array.prototype.slice.call(args).map(function (arg) {
         return arg && arg.message ? String(arg.message) : String(arg);
       }).join(" ");
-      return message.indexOf("[vite] failed to connect to websocket.") !== -1 &&
-        message.indexOf("localhost:5173") !== -1;
+      var lowerMessage = message.toLowerCase();
+      return lowerMessage.indexOf("[vite]") !== -1 &&
+        lowerMessage.indexOf("websocket") !== -1 &&
+        (lowerMessage.indexOf("localhost:5173") !== -1 || lowerMessage.indexOf("closed without opened") !== -1);
     } catch (e) {
       return false;
     }

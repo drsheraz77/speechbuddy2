@@ -8,6 +8,8 @@ describe("managed preview Vite configuration", () => {
   it("disables unsupported HMR WebSockets while retaining middleware mode", () => {
     expect(viteMiddlewareSource).toContain("middlewareMode: true");
     expect(viteMiddlewareSource).toContain("hmr: false");
+    expect(viteMiddlewareSource).toContain('app.use("/@vite/client"');
+    expect(viteMiddlewareSource).toContain("Managed preview HMR disabled");
     expect(viteMiddlewareSource).toContain("managed preview proxies HTTP");
     expect(viteMiddlewareSource).not.toContain("hmr: { server }");
   });

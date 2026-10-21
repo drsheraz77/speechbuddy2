@@ -8,8 +8,9 @@ describe("managed preview debug reporting", () => {
   it("suppresses only the unavailable Vite HMR message for managed preview URLs", () => {
     expect(collectorSource).toContain("isManagedPreviewViteHmrMessage");
     expect(collectorSource).toContain('location.search.indexOf("from_webdev=1")');
-    expect(collectorSource).toContain('message.indexOf("[vite] failed to connect to websocket.")');
-    expect(collectorSource).toContain('message.indexOf("localhost:5173")');
+    expect(collectorSource).toContain('lowerMessage.indexOf("[vite]")');
+    expect(collectorSource).toContain('lowerMessage.indexOf("websocket")');
+    expect(collectorSource).toContain('lowerMessage.indexOf("closed without opened")');
     expect(collectorSource).toContain('method === "error" && isManagedPreviewViteHmrMessage(args)');
   });
 

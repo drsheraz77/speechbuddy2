@@ -24,6 +24,12 @@ export async function setupVite(app: Express, server: Server) {
     appType: "custom",
   });
 
+  // The managed preview has no WebSocket proxy. Vite may still serve its
+  // client module even with HMR disabled, so return a harmless module before
+  // Vite middleware can expose a reconnecting WebSocket client.
+  app.use("/@vite/client", (_req, res) => {
+    res.status(200).type("application/javascript").send("// Managed preview HMR disabled; refresh manually.\n");
+  });
   app.use(vite.middlewares);
   app.use("*", async (req, res, next) => {
     const url = req.originalUrl;

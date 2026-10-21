@@ -581,6 +581,11 @@
 - [x] Add a narrow safeguard that suppresses only this known preview-runtime development message
 - [x] Verify application errors remain reportable and add regression coverage for the safeguard
 
+## Managed Preview Vite Client Socket-Close Fix
+- [x] Block the unsupported `/@vite/client` module before Vite middleware serves it
+- [x] Suppress only the managed-preview Vite “WebSocket closed without opened” message
+- [x] Verify TypeScript, focused HMR tests, and the full regression suite
+
 ## Evidence-Informed SpeechBuddy Improvement Roadmap
 
 - [x] Gather and appraise research on child speech-practice apps, parent support, digital accessibility, privacy, and implementation evaluation
