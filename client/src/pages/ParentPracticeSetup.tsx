@@ -9,6 +9,7 @@ import {
   deleteAllLocalRecordings,
   getActiveChild,
   localPracticeStreak,
+  applyAccessibilityPreferences,
   purgeExpiredLocalRecordings,
   readLocalPracticeState,
   saveLocalPracticeState,
@@ -36,6 +37,9 @@ export default function ParentPracticeSetup() {
   const [remoteSimilarityOptIn, setRemoteSimilarityOptIn] = useState(active?.remoteSimilarityOptIn ?? false);
   const [calmPractice, setCalmPractice] = useState(active?.calmPractice ?? false);
   const [reducedCelebrations, setReducedCelebrations] = useState(active?.reducedCelebrations ?? false);
+  const [largeText, setLargeText] = useState(active?.largeText ?? false);
+  const [highContrast, setHighContrast] = useState(active?.highContrast ?? false);
+  const [simpleLanguage, setSimpleLanguage] = useState(active?.simpleLanguage ?? false);
   const [focusWords, setFocusWords] = useState<ParentFocusWord[]>(active?.focusWords ?? []);
   const [songWordMatchNotes, setSongWordMatchNotes] = useState<ParentSongWordMatchNote[]>(active?.songWordMatchNotes ?? []);
   const [celebrationSoundMuted, setCelebrationSoundMuted] = useState(readCelebrationSoundMuted);
@@ -53,14 +57,14 @@ export default function ParentPracticeSetup() {
       return;
     }
     const profile = editingId
-      ? { id: editingId, firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, calmPractice, reducedCelebrations, focusWords, songWordMatchNotes, createdAt: state.children.find((child) => child.id === editingId)?.createdAt ?? new Date().toISOString() }
-      : createChildProfile({ firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, calmPractice, reducedCelebrations, focusWords, songWordMatchNotes });
+      ? { id: editingId, firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, calmPractice, reducedCelebrations, largeText, highContrast, simpleLanguage, focusWords, songWordMatchNotes, createdAt: state.children.find((child) => child.id === editingId)?.createdAt ?? new Date().toISOString() }
+      : createChildProfile({ firstName: firstName.trim(), ageBand, sessionMinutes, targets, remoteSimilarityOptIn, calmPractice, reducedCelebrations, largeText, highContrast, simpleLanguage, focusWords, songWordMatchNotes });
     const next = {
       ...state,
       activeChildId: profile.id,
       children: editingId ? state.children.map((child) => child.id === editingId ? profile : child) : [...state.children, profile],
     };
-    setState(next); saveLocalPracticeState(next); setEditingId(profile.id); setNotice("Saved on this device. You can edit targets any time.");
+    setState(next); saveLocalPracticeState(next); applyAccessibilityPreferences(next); setEditingId(profile.id); setNotice("Saved on this device. You can edit targets any time.");
   };
 
   const toggleSound = (phoneme: string) => setTargets((current) => current.some((target) => target.phoneme === phoneme)
@@ -71,11 +75,11 @@ export default function ParentPracticeSetup() {
     setTargets((current) => current.map((target) => target.phoneme === phoneme ? { ...target, [key]: value } : target));
 
   const selectChild = (child: LocalChildProfile) => {
-    setEditingId(child.id); setFirstName(child.firstName); setAgeBand(child.ageBand); setSessionMinutes(child.sessionMinutes); setTargets(child.targets); setRemoteSimilarityOptIn(child.remoteSimilarityOptIn ?? false); setCalmPractice(child.calmPractice ?? false); setReducedCelebrations(child.reducedCelebrations ?? false); setFocusWords(child.focusWords ?? []); setSongWordMatchNotes(child.songWordMatchNotes ?? []);
+    setEditingId(child.id); setFirstName(child.firstName); setAgeBand(child.ageBand); setSessionMinutes(child.sessionMinutes); setTargets(child.targets); setRemoteSimilarityOptIn(child.remoteSimilarityOptIn ?? false); setCalmPractice(child.calmPractice ?? false); setReducedCelebrations(child.reducedCelebrations ?? false); setLargeText(child.largeText ?? false); setHighContrast(child.highContrast ?? false); setSimpleLanguage(child.simpleLanguage ?? false); setFocusWords(child.focusWords ?? []); setSongWordMatchNotes(child.songWordMatchNotes ?? []);
     const next = { ...state, activeChildId: child.id }; setState(next); saveLocalPracticeState(next); setNotice(null);
   };
 
-  const createAnother = () => { setEditingId(null); setFirstName(""); setAgeBand("5-6"); setSessionMinutes(10); setTargets([]); setRemoteSimilarityOptIn(false); setCalmPractice(false); setReducedCelebrations(false); setFocusWords([]); setSongWordMatchNotes([]); setNotice(null); };
+  const createAnother = () => { setEditingId(null); setFirstName(""); setAgeBand("5-6"); setSessionMinutes(10); setTargets([]); setRemoteSimilarityOptIn(false); setCalmPractice(false); setReducedCelebrations(false); setLargeText(false); setHighContrast(false); setSimpleLanguage(false); setFocusWords([]); setSongWordMatchNotes([]); setNotice(null); };
 
   const removeFocusWord = (focusId: string) => setFocusWords((current) => current.filter((focus) => focus.id !== focusId));
   const removeSongWordMatchNote = (noteId: string) => setSongWordMatchNotes((current) => current.filter((note) => note.id !== noteId));
@@ -143,11 +147,14 @@ export default function ParentPracticeSetup() {
 
       <section className="rounded-3xl border border-teal-200 bg-teal-50 p-5 shadow-sm" aria-labelledby="accessibility-modes-title">
         <h2 id="accessibility-modes-title" className="text-lg font-black text-teal-950">Accessibility modes</h2>
-        <p className="mt-1 text-sm leading-6 text-teal-900">Parent controls for a calmer, lower-sensory practice experience. They are saved only on this device and never limit core target-word practice.</p>
+        <p className="mt-1 text-sm leading-6 text-teal-900">{simpleLanguage ? "Choose the settings that make practice easier. Saved on this device." : "Parent controls for a calmer, lower-sensory practice experience. They are saved only on this device and never limit core target-word practice."}</p>
         <div className="mt-4 space-y-3">
           <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-teal-200 bg-white p-4 text-sm text-teal-950"><input type="checkbox" checked={calmPractice} onChange={(event) => setCalmPractice(event.target.checked)} className="mt-1 h-5 w-5 accent-teal-700" /><span><span className="font-black">Calm practice mode</span><span className="mt-1 block leading-5">Uses calmer surfaces and reduces non-essential motion during target-sound practice. Model playback, recording, and parent marks remain available.</span></span></label>
           <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-teal-200 bg-white p-4 text-sm text-teal-950"><input type="checkbox" checked={celebrationSoundMuted} onChange={(event) => { const muted = event.target.checked; setCelebrationSoundMuted(muted); saveCelebrationSoundMuted(muted); }} className="mt-1 h-5 w-5 accent-teal-700" /><span><span className="font-black">Mute celebration sounds</span><span className="mt-1 block leading-5">Keeps the brief local unlock sound off. This browser-only preference applies to every local profile on this device.</span></span></label>
           <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-teal-200 bg-white p-4 text-sm text-teal-950"><input type="checkbox" checked={reducedCelebrations} onChange={(event) => setReducedCelebrations(event.target.checked)} className="mt-1 h-5 w-5 accent-teal-700" /><span><span className="font-black">Reduce celebration displays</span><span className="mt-1 block leading-5">Skips optional vocabulary popups and confetti. Newly available packs remain visible in these parent settings.</span></span></label>
+          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-teal-200 bg-white p-4 text-sm text-teal-950"><input type="checkbox" checked={largeText} onChange={(event) => setLargeText(event.target.checked)} className="mt-1 h-5 w-5 accent-teal-700" /><span><span className="font-black">Large text mode</span><span className="mt-1 block leading-5">Increases readable text and control spacing across the app for easier scanning.</span></span></label>
+          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-teal-200 bg-white p-4 text-sm text-teal-950"><input type="checkbox" checked={highContrast} onChange={(event) => setHighContrast(event.target.checked)} className="mt-1 h-5 w-5 accent-teal-700" /><span><span className="font-black">High contrast mode</span><span className="mt-1 block leading-5">Uses stronger borders, darker text, and clearer focus indicators.</span></span></label>
+          <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-teal-200 bg-white p-4 text-sm text-teal-950"><input type="checkbox" checked={simpleLanguage} onChange={(event) => setSimpleLanguage(event.target.checked)} className="mt-1 h-5 w-5 accent-teal-700" /><span><span className="font-black">Simple language mode</span><span className="mt-1 block leading-5">Shows shorter parent-facing labels and hides extra explanatory detail where supported.</span></span></label>
         </div>
       </section>
 

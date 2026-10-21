@@ -36,6 +36,12 @@
 - [x] Analytics: track dashboard review-note export and offline lesson entry
 - [x] Vitest: cover dashboard summary/export boundaries and service-worker offline routes
 
+## Accessibility Batch 1: Readability and Parent Language
+- [x] Persist large-text mode per local child profile and apply it globally
+- [x] Persist high-contrast mode per local child profile and apply stronger focus styles globally
+- [x] Persist simple-language mode per local child profile and provide shorter parent-facing guidance
+- [x] Add regression coverage for the three accessibility modes and local-only behavior
+
 ## Database Schema
 - [x] Add `streakMilestones` table (userId, milestone, awardedAt)
 - [x] Add `rewardItems` table (id, name, type, cost, emoji/theme data)

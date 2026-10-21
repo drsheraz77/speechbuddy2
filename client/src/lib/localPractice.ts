@@ -48,6 +48,9 @@ export type LocalChildProfile = {
   /** Parent-controlled accessibility preferences stored only in local practice state. */
   calmPractice?: boolean;
   reducedCelebrations?: boolean;
+  largeText?: boolean;
+  highContrast?: boolean;
+  simpleLanguage?: boolean;
   focusWords?: ParentFocusWord[];
   songWordMatchNotes?: ParentSongWordMatchNote[];
   celebratedAdvancedPackIds?: string[];
@@ -139,7 +142,7 @@ export function readLocalPracticeState(): LocalPracticeState {
   try {
     const parsed = JSON.parse(window.localStorage.getItem(LOCAL_PRACTICE_STORAGE_KEY) ?? "null");
     if (!parsed || !Array.isArray(parsed.children) || !Array.isArray(parsed.attempts)) return emptyState;
-    return { activeChildId: parsed.activeChildId ?? null, children: parsed.children.map((child: LocalChildProfile) => ({ ...child, remoteSimilarityOptIn: child.remoteSimilarityOptIn === true, calmPractice: child.calmPractice === true, reducedCelebrations: child.reducedCelebrations === true, focusWords: Array.isArray(child.focusWords) ? child.focusWords.filter((word) => word && typeof word.word === "string" && typeof word.phoneme === "string" && typeof word.position === "string" && typeof word.level === "string").map((word) => ({ id: String(word.id), word: word.word, emoji: typeof word.emoji === "string" ? word.emoji : "⭐", phoneme: word.phoneme, position: word.position as Exclude<WordPosition, "all">, level: word.level as PracticeLevel, flaggedAt: typeof word.flaggedAt === "string" ? word.flaggedAt : new Date().toISOString() })) : [], songWordMatchNotes: Array.isArray(child.songWordMatchNotes) ? child.songWordMatchNotes.filter((note) => note && typeof note.songId === "string" && typeof note.songTitle === "string" && typeof note.expectedWord === "string" && typeof note.transcribedWord === "string" && typeof note.wordMatchStatus === "string").slice(-20).map((note) => ({ id: String(note.id), songId: note.songId, songTitle: note.songTitle, songEmoji: typeof note.songEmoji === "string" ? note.songEmoji : "🎵", expectedWord: note.expectedWord, transcribedWord: note.transcribedWord, wordMatchStatus: note.wordMatchStatus as ParentSongWordMatchNote["wordMatchStatus"], savedAt: typeof note.savedAt === "string" ? note.savedAt : new Date().toISOString() })) : [], celebratedAdvancedPackIds: Array.isArray(child.celebratedAdvancedPackIds) ? child.celebratedAdvancedPackIds : [] })), attempts: parsed.attempts };
+    return { activeChildId: parsed.activeChildId ?? null, children: parsed.children.map((child: LocalChildProfile) => ({ ...child, remoteSimilarityOptIn: child.remoteSimilarityOptIn === true, calmPractice: child.calmPractice === true, reducedCelebrations: child.reducedCelebrations === true, largeText: child.largeText === true, highContrast: child.highContrast === true, simpleLanguage: child.simpleLanguage === true, focusWords: Array.isArray(child.focusWords) ? child.focusWords.filter((word) => word && typeof word.word === "string" && typeof word.phoneme === "string" && typeof word.position === "string" && typeof word.level === "string").map((word) => ({ id: String(word.id), word: word.word, emoji: typeof word.emoji === "string" ? word.emoji : "⭐", phoneme: word.phoneme, position: word.position as Exclude<WordPosition, "all">, level: word.level as PracticeLevel, flaggedAt: typeof word.flaggedAt === "string" ? word.flaggedAt : new Date().toISOString() })) : [], songWordMatchNotes: Array.isArray(child.songWordMatchNotes) ? child.songWordMatchNotes.filter((note) => note && typeof note.songId === "string" && typeof note.songTitle === "string" && typeof note.expectedWord === "string" && typeof note.transcribedWord === "string" && typeof note.wordMatchStatus === "string").slice(-20).map((note) => ({ id: String(note.id), songId: note.songId, songTitle: note.songTitle, songEmoji: typeof note.songEmoji === "string" ? note.songEmoji : "🎵", expectedWord: note.expectedWord, transcribedWord: note.transcribedWord, wordMatchStatus: note.wordMatchStatus as ParentSongWordMatchNote["wordMatchStatus"], savedAt: typeof note.savedAt === "string" ? note.savedAt : new Date().toISOString() })) : [], celebratedAdvancedPackIds: Array.isArray(child.celebratedAdvancedPackIds) ? child.celebratedAdvancedPackIds : [] })), attempts: parsed.attempts };
   } catch {
     return emptyState;
   }
@@ -148,6 +151,15 @@ export function readLocalPracticeState(): LocalPracticeState {
 export function saveLocalPracticeState(next: LocalPracticeState) {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(LOCAL_PRACTICE_STORAGE_KEY, JSON.stringify(next));
+}
+
+export function applyAccessibilityPreferences(state = readLocalPracticeState()) {
+  if (typeof document === "undefined") return;
+  const child = getActiveChild(state);
+  document.documentElement.classList.toggle("a11y-large-text", child?.largeText === true);
+  document.documentElement.classList.toggle("a11y-high-contrast", child?.highContrast === true);
+  document.documentElement.classList.toggle("a11y-simple-language", child?.simpleLanguage === true);
+  document.documentElement.dataset.accessibilityMode = child ? "parent-configured" : "default";
 }
 
 export function createChildProfile(input: Omit<LocalChildProfile, "id" | "createdAt">): LocalChildProfile {

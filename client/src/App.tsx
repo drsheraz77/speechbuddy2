@@ -24,6 +24,8 @@ import WhenToSeekHelp from "./pages/WhenToSeekHelp";
 import StoryMode from "./pages/StoryMode";
 import DailyPractice from "./pages/DailyPractice";
 import WordPaths from "./pages/WordPaths";
+import { applyAccessibilityPreferences } from "@/lib/localPractice";
+import { useEffect } from "react";
 
 function Router() {
   return (
@@ -55,6 +57,13 @@ function Router() {
 }
 
 function App() {
+  useEffect(() => {
+    applyAccessibilityPreferences();
+    const sync = (event: StorageEvent) => { if (event.key === "speechbuddy_local_practice_v1") applyAccessibilityPreferences(); };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
+
   return (
     <ErrorBoundary>
       <ThemeProvider defaultTheme="light">
