@@ -606,6 +606,13 @@
 - [x] Add expiring consent tokens, strict MIME/base64 validation, and server-side rate limiting
 - [x] Run TypeScript, focused security tests, and the full regression suite
 
+## Contact Us and Founder Context
+- [x] Add a public Contact Us form with name, email, subject, and message validation
+- [x] Deliver Contact Us submissions through the owner notification channel for docsheraz@gmail.com
+- [x] Add anti-spam rate limiting and clear success/error states without exposing server details
+- [x] Update About Us with the public-health-physician origin and parent-support purpose
+- [x] Add route, content, validation, and delivery regression tests
+
 ## Evidence-Informed SpeechBuddy Improvement Roadmap
 
 - [x] Gather and appraise research on child speech-practice apps, parent support, digital accessibility, privacy, and implementation evaluation

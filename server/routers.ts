@@ -15,6 +15,7 @@ const AI_COMPARISON_LIMIT = 5;
 const AI_CONSENT_TTL_MS = 10 * 60_000;
 const aiComparisonRate = new Map<string, { startedAt: number; count: number }>();
 const aiConsentTokens = new Map<string, { targetWord: string; expiresAt: number; used: boolean }>();
+const contactRate = new Map<string, { startedAt: number; count: number }>();
 
 function requesterKey(req: { headers: Record<string, string | string[] | undefined> }) {
   const forwarded = req.headers["x-forwarded-for"];
@@ -31,6 +32,19 @@ function enforceAiRateLimit(key: string) {
   }
   if (current.count >= AI_COMPARISON_LIMIT) {
     throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Too many AI comparisons. Please wait a minute and try again." });
+  }
+  current.count += 1;
+}
+
+function enforceContactRateLimit(key: string) {
+  const now = Date.now();
+  const current = contactRate.get(key);
+  if (!current || now - current.startedAt >= 60 * 60_000) {
+    contactRate.set(key, { startedAt: now, count: 1 });
+    return;
+  }
+  if (current.count >= 3) {
+    throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Please wait before sending another message." });
   }
   current.count += 1;
 }
@@ -70,6 +84,36 @@ export const appRouter = router({
       ctx.res.clearCookie(COOKIE_NAME, { ...cookieOptions, maxAge: -1 });
       return { success: true } as const;
     }),
+  }),
+
+  contact: router({
+    submit: publicProcedure
+      .input(z.object({
+        name: z.string().trim().min(1, "Please enter your name.").max(120),
+        email: z.string().trim().email("Please enter a valid email address.").max(320),
+        subject: z.string().trim().min(1, "Please enter a subject.").max(160),
+        message: z.string().trim().min(10, "Please include a little more detail.").max(4_000),
+        website: z.string().max(0).optional().default(""),
+      }))
+      .mutation(async ({ ctx, input }) => {
+        enforceContactRateLimit(`contact:${requesterKey(ctx.req)}`);
+        if (input.website) return { accepted: true as const };
+        const delivered = await notifyOwner({
+          title: `SpeechBuddy contact form: ${input.subject}`,
+          content: [
+            "New message from the SpeechBuddy Contact Us form.",
+            "To: docsheraz@gmail.com",
+            `From: ${input.name} <${input.email}>`,
+            `Subject: ${input.subject}`,
+            "",
+            input.message,
+          ].join("\n"),
+        });
+        if (!delivered) {
+          throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "We could not send your message right now. Please try again later." });
+        }
+        return { accepted: true as const };
+      }),
   }),
 
   // ─── Profile ───────────────────────────────────────────────────────────────

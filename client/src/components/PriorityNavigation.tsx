@@ -46,6 +46,7 @@ const GROUPS: NavigationGroup[] = [
       { href: "/when-to-seek-help", icon: "🤝", label: "Professional Support", description: "When to ask for help" },
       { href: "/about", icon: "👋", label: "About SpeechBuddy", description: "Our purpose and approach" },
       { href: "/ai-disclaimer", icon: "⚠️", label: "AI Disclaimer", description: "Limits and parent guidance" },
+      { href: "/contact", icon: "✉️", label: "Contact Us", description: "Questions and feedback" },
       { href: "/privacy", icon: "🔒", label: "Privacy Policy", description: "How information is handled" },
     ],
   },
