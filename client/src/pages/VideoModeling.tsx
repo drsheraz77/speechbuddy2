@@ -303,6 +303,7 @@ export default function VideoModeling() {
   const elapsedTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const songWordCelebrationTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const localSongAudioRef = useRef<HTMLAudioElement>(null);
+  const lyricConsent = trpc.voice.requestComparisonConsent.useMutation();
   const lyricMatch = trpc.voice.comparePronunciation.useMutation();
 
   const CATEGORIES: ("All" | SongCategory)[] = ["All", "Nursery Rhymes", "Animal Sounds", "Action Songs", "Counting Songs"];
@@ -406,19 +407,24 @@ export default function VideoModeling() {
     setPageState("playlist");
   };
 
-  const requestLyricMatch = () => {
+  const requestLyricMatch = async () => {
     if (!singAlongRecording || !parentApprovedLyricCue) return;
     setSongNoteMessage(null);
     setSongNoteSaved(false);
-    lyricMatch.mutate({ targetWord: activeCueWord, audioBase64: singAlongRecording.audioBase64, mimeType: singAlongRecording.mimeType, parentConsent: true }, {
-      onSuccess: (data) => {
-        if (data.wordMatchStatus !== "expected_word_transcribed") return;
-        setSongWordCelebration(true);
-        if (!prefersReducedMotion) fireConfetti();
-        if (songWordCelebrationTimerRef.current) clearTimeout(songWordCelebrationTimerRef.current);
-        songWordCelebrationTimerRef.current = setTimeout(() => setSongWordCelebration(false), 2800);
-      },
-    });
+    try {
+      const consent = await lyricConsent.mutateAsync({ targetWord: activeCueWord, parentConsent: true });
+      lyricMatch.mutate({ targetWord: activeCueWord, audioBase64: singAlongRecording.audioBase64, mimeType: singAlongRecording.mimeType as "audio/webm" | "audio/wav" | "audio/ogg" | "audio/mp4" | "audio/mpeg", parentConsent: true, consentToken: consent.token }, {
+        onSuccess: (data) => {
+          if (data.wordMatchStatus !== "expected_word_transcribed") return;
+          setSongWordCelebration(true);
+          if (!prefersReducedMotion) fireConfetti();
+          if (songWordCelebrationTimerRef.current) clearTimeout(songWordCelebrationTimerRef.current);
+          songWordCelebrationTimerRef.current = setTimeout(() => setSongWordCelebration(false), 2800);
+        },
+      });
+    } catch {
+      // Consent errors are surfaced by the mutation state without sending audio.
+    }
   };
 
   const saveSongWordMatchNote = () => {

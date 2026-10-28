@@ -4,16 +4,6 @@ import { trackRewardPurchase } from "@/lib/analytics";
 import { trpc } from "@/lib/trpc";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  ReferenceLine,
-} from "recharts";
 import { toast } from "sonner";
 import { getLoginUrl } from "@/const";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -567,219 +557,33 @@ function BadgeCollection({
   );
 }
 
-// ─── Voice Practice Tab ───────────────────────────────────────────────────────
+// ─── Parent-guided practice tab ──────────────────────────────────────────────
 
-function VoicePracticeTab() {
-  const statsQuery = trpc.voice.stats.useQuery();
-  const historyQuery = trpc.voice.getHistory.useQuery();
-  const stats = statsQuery.data;
-  const history = historyQuery.data ?? [];
-
-  if (statsQuery.isLoading) {
-    return (
-      <div className="flex items-center justify-center py-12">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-          className="w-8 h-8 border-4 border-teal-400 border-t-transparent rounded-full"
-        />
-      </div>
-    );
-  }
-
-  const hasData = (stats?.totalAttempts ?? 0) > 0;
-
+function ParentGuidedPracticeTab() {
   return (
     <div className="space-y-4">
-      {/* ── Voice stats summary ── */}
-      <div className="grid grid-cols-3 gap-3">
-        <div className="bg-teal-50 rounded-2xl p-4 text-center">
-          <p className="text-3xl mb-1">🎤</p>
-          <p className="text-2xl font-black text-gray-800">{stats?.totalAttempts ?? 0}</p>
-          <p className="text-xs text-gray-500 font-semibold">Total Attempts</p>
+      <section className="rounded-3xl border border-purple-100 bg-white p-5 shadow-md">
+        <p className="text-4xl" aria-hidden="true">🎤</p>
+        <h3 className="mt-2 text-lg font-black text-gray-800">Parent-guided practice</h3>
+        <p className="mt-2 text-sm leading-6 text-gray-600">
+          SpeechBuddy no longer presents automated pronunciation scores, score trends,
+          or stored AI transcripts here. A parent can listen to a local recording and
+          add a private practice mark on the device.
+        </p>
+        <p className="mt-3 rounded-2xl bg-blue-50 p-3 text-xs leading-5 text-blue-900">
+          Optional AI word-match cues are one-time transcription checks. They do not
+          judge pronunciation, singing quality, or speech ability.
+        </p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <a href="/practice" className="rounded-2xl bg-purple-600 px-4 py-3 text-center text-sm font-black text-white">Start local practice</a>
+          <a href="/practice-progress" className="rounded-2xl border border-purple-200 px-4 py-3 text-center text-sm font-black text-purple-800">View parent marks</a>
         </div>
-        <div className="bg-blue-50 rounded-2xl p-4 text-center">
-          <p className="text-3xl mb-1">📊</p>
-          <p className="text-2xl font-black text-gray-800">
-            {stats?.averageScore != null ? `${stats.averageScore}%` : "—"}
-          </p>
-          <p className="text-xs text-gray-500 font-semibold">Avg Score</p>
-        </div>
-        <div className="bg-yellow-50 rounded-2xl p-4 text-center">
-          <p className="text-3xl mb-1">🏆</p>
-          <p className="text-xl font-black text-gray-800 truncate">
-            {stats?.bestWord ?? "—"}
-          </p>
-          <p className="text-xs text-gray-500 font-semibold">Best Word</p>
-        </div>
-      </div>
-
-      {/* ── Best score callout ── */}
-      {stats?.bestScore != null && (
-        <div className="bg-gradient-to-r from-teal-500 to-green-500 rounded-2xl px-5 py-3 flex items-center gap-3">
-          <span className="text-3xl">🌟</span>
-          <div className="text-white">
-            <p className="font-black text-base leading-tight">Best Score: {stats.bestScore}%</p>
-            <p className="text-xs opacity-90">on "{stats.bestWord}"</p>
-          </div>
-        </div>
-      )}
-
-      {/* ── Score trend chart ── */}
-      {hasData && history.length > 1 && (() => {
-        // Build chart data oldest → newest (history is newest-first from API)
-        const chartData = [...history]
-          .reverse()
-          .map((a, i) => ({
-            attempt: i + 1,
-            score: a.score ?? 0,
-            word: a.targetWord,
-          }));
-        const avgScore = stats?.averageScore ?? 0;
-        return (
-          <div className="bg-white rounded-3xl p-5 shadow-md border border-teal-100">
-            <h3 className="text-lg font-black text-gray-800 mb-1">📈 Score Trend</h3>
-            <p className="text-xs text-gray-400 mb-4">Last {chartData.length} attempts</p>
-            <ResponsiveContainer width="100%" height={180}>
-              <LineChart data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                <XAxis
-                  dataKey="attempt"
-                  tick={{ fontSize: 11, fill: "#9ca3af" }}
-                  tickLine={false}
-                  axisLine={false}
-                  label={{ value: "Attempt", position: "insideBottom", offset: -2, fontSize: 11, fill: "#9ca3af" }}
-                />
-                <YAxis
-                  domain={[0, 100]}
-                  tick={{ fontSize: 11, fill: "#9ca3af" }}
-                  tickLine={false}
-                  axisLine={false}
-                  tickFormatter={(v) => `${v}%`}
-                />
-                <Tooltip
-                  content={({ active, payload }) => {
-                    if (!active || !payload?.length) return null;
-                    const d = payload[0]?.payload as { attempt: number; score: number; word: string };
-                    const score = d.score;
-                    const color =
-                      score >= 90 ? "#16a34a" :
-                      score >= 70 ? "#2563eb" :
-                      score >= 40 ? "#d97706" : "#dc2626";
-                    return (
-                      <div className="bg-white border border-gray-200 rounded-xl shadow-lg px-3 py-2 text-sm">
-                        <p className="font-black" style={{ color }}>{score}%</p>
-                        <p className="text-gray-500 text-xs">"{d.word}"</p>
-                      </div>
-                    );
-                  }}
-                />
-                {/* Average reference line */}
-                <ReferenceLine
-                  y={avgScore}
-                  stroke="#14b8a6"
-                  strokeDasharray="4 3"
-                  label={{ value: `Avg ${avgScore}%`, position: "insideTopRight", fontSize: 10, fill: "#14b8a6" }}
-                />
-                <Line
-                  type="monotone"
-                  dataKey="score"
-                  stroke="#8b5cf6"
-                  strokeWidth={2.5}
-                  dot={(props) => {
-                    const score = props.payload?.score ?? 0;
-                    const fill =
-                      score >= 90 ? "#16a34a" :
-                      score >= 70 ? "#2563eb" :
-                      score >= 40 ? "#d97706" : "#dc2626";
-                    return (
-                      <circle
-                        key={props.key}
-                        cx={props.cx}
-                        cy={props.cy}
-                        r={5}
-                        fill={fill}
-                        stroke="white"
-                        strokeWidth={2}
-                      />
-                    );
-                  }}
-                  activeDot={{ r: 7, stroke: "#8b5cf6", strokeWidth: 2, fill: "white" }}
-                  isAnimationActive
-                  animationDuration={600}
-                  animationEasing="ease-out"
-                />
-              </LineChart>
-            </ResponsiveContainer>
-            {/* Legend */}
-            <div className="flex items-center justify-center gap-4 mt-3 text-xs">
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-green-600 inline-block" /><span className="text-gray-500">≥90%</span></span>
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-blue-600 inline-block" /><span className="text-gray-500">≥70%</span></span>
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-yellow-600 inline-block" /><span className="text-gray-500">≥40%</span></span>
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-red-500 inline-block" /><span className="text-gray-500">&lt;40%</span></span>
-            </div>
-          </div>
-        );
-      })()}
-
-      {/* ── Recent attempts ── */}
-      <div className="bg-white rounded-3xl p-5 shadow-md border border-teal-100">
-        <h3 className="text-lg font-black text-gray-800 mb-3">📋 Recent Attempts</h3>
-        {!hasData ? (
-          <div className="text-center py-8">
-            <p className="text-5xl mb-3">🎤</p>
-            <p className="text-gray-500 font-semibold">No voice exercises yet!</p>
-            <p className="text-gray-400 text-sm mt-1">Head to Voice Practice to get started.</p>
-            <a
-              href="/voice"
-              className="inline-block mt-4 bg-teal-500 text-white font-black px-6 py-2.5 rounded-xl shadow-sm text-sm"
-            >
-              🎤 Start Voice Practice
-            </a>
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {history.map((attempt, i) => {
-              const score = attempt.score ?? 0;
-              const scoreColor =
-                score >= 90 ? "text-green-600" :
-                score >= 70 ? "text-blue-600" :
-                score >= 40 ? "text-yellow-600" : "text-red-500";
-              const scoreBg =
-                score >= 90 ? "bg-green-50 border-green-200" :
-                score >= 70 ? "bg-blue-50 border-blue-200" :
-                score >= 40 ? "bg-yellow-50 border-yellow-200" : "bg-red-50 border-red-200";
-              return (
-                <motion.div
-                  key={attempt.id ?? i}
-                  initial={{ opacity: 0, x: -8 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                  className={`flex items-center gap-3 rounded-2xl border px-4 py-3 ${scoreBg}`}
-                >
-                  {/* Score ring */}
-                  <div className={`w-12 h-12 rounded-full border-4 flex items-center justify-center font-black text-sm shrink-0 ${scoreColor} border-current`}>
-                    {score}%
-                  </div>
-                  {/* Word + transcription */}
-                  <div className="flex-1 min-w-0">
-                    <p className="font-black text-gray-800 truncate">{attempt.targetWord}</p>
-                    {attempt.transcription && (
-                      <p className="text-xs text-gray-500 truncate">Heard: "{attempt.transcription}"</p>
-                    )}
-                  </div>
-                  {/* Date */}
-                  <p className="text-xs text-gray-400 shrink-0">
-                    {attempt.createdAt
-                      ? new Date(attempt.createdAt).toLocaleDateString(undefined, { month: "short", day: "numeric" })
-                      : ""}
-                  </p>
-                </motion.div>
-              );
-            })}
-          </div>
-        )}
-      </div>
+      </section>
+      <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5">
+        <h3 className="text-lg font-black text-amber-950">Need help hearing a target sound?</h3>
+        <p className="mt-2 text-sm leading-6 text-amber-900">Pause repeated drill practice and ask a qualified speech-language professional to listen, model the target, and guide the next step.</p>
+        <a href="/when-to-seek-help" className="mt-3 inline-block font-black text-amber-950 underline underline-offset-2">Professional support guidance →</a>
+      </section>
     </div>
   );
 }
@@ -926,7 +730,7 @@ export default function Progress() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.18 }}
             >
-              <VoicePracticeTab />
+              <ParentGuidedPracticeTab />
             </motion.div>
           )}
         </AnimatePresence>

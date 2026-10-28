@@ -72,6 +72,7 @@ export default function TargetPractice() {
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const celebrationSoundStopRef = useRef<() => void>(() => {});
   const playedCelebrationPackRef = useRef<string | null>(null);
+  const comparisonConsent = trpc.voice.requestComparisonConsent.useMutation();
   const remoteComparison = trpc.voice.comparePronunciation.useMutation();
   const reduceMotion = useReducedMotion();
   const calmPractice = child?.calmPractice === true;
@@ -119,7 +120,6 @@ export default function TargetPractice() {
       id: crypto.randomUUID(), childId: child.id, sessionId, createdAt: new Date().toISOString(), phoneme: card.target.phoneme,
       position: card.position, word: card.word, emoji: card.emoji, level: card.target.level, outcome, recordingId,
       durationSeconds: recordingSeconds,
-      similarityCue: child.remoteSimilarityOptIn && remoteComparison.data ? remoteComparison.data.similarityPercent : undefined,
     };
     const childAttempts = localState.attempts.filter((item) => item.childId === child.id);
     const previousStreak = localPracticeStreak(childAttempts);
@@ -154,13 +154,18 @@ export default function TargetPractice() {
     return <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 p-6"><div className="mx-auto mt-12 max-w-md rounded-3xl bg-white p-7 text-center shadow-md"><span className="text-6xl">🎉</span><h1 className="mt-4 text-3xl font-black text-gray-800">Practice complete!</h1><p className="mt-2 text-gray-500">You reached today’s clear stopping point.</p><div className="mt-5 grid grid-cols-2 gap-3"><div className="rounded-2xl bg-purple-50 p-4"><p className="text-2xl font-black text-purple-700">{sessionAttempts.length}</p><p className="text-xs font-bold text-purple-600">attempts marked</p></div><div className="rounded-2xl bg-green-50 p-4"><p className="text-2xl font-black text-green-700">{correct}</p><p className="text-xs font-bold text-green-600">parent-marked correct</p></div></div><p className="mt-5 text-sm font-semibold text-gray-600">Great job showing up and practising!</p><div className="mt-6 grid gap-3"><Link href="/practice-progress" className="rounded-2xl bg-blue-500 px-4 py-3 font-black text-white">View parent progress</Link><Link href="/" className="rounded-2xl border border-purple-200 px-4 py-3 font-black text-purple-700">Finish for today</Link></div></div></div>;
   }
 
-  const requestRemoteComparison = () => {
+  const requestRemoteComparison = async () => {
     if (!recordingPayload || !child.remoteSimilarityOptIn) return;
-    remoteComparison.mutate({ targetWord: card.word, audioBase64: recordingPayload.audioBase64, mimeType: recordingPayload.mimeType, parentConsent: true }, {
-      onSuccess: (data) => setAiWordMatchSession((current) => [...current, {
-        id: crypto.randomUUID(), word: card.word, transcription: data.transcription, wordMatchStatus: data.wordMatchStatus, reviewMessage: data.reviewMessage, emoji: card.emoji, phoneme: card.target.phoneme, position: card.position, level: card.target.level,
-      }]),
-    });
+    try {
+      const consent = await comparisonConsent.mutateAsync({ targetWord: card.word, parentConsent: true });
+      remoteComparison.mutate({ targetWord: card.word, audioBase64: recordingPayload.audioBase64, mimeType: recordingPayload.mimeType as "audio/webm" | "audio/wav" | "audio/ogg" | "audio/mp4" | "audio/mpeg", parentConsent: true, consentToken: consent.token }, {
+        onSuccess: (data) => setAiWordMatchSession((current) => [...current, {
+          id: crypto.randomUUID(), word: card.word, transcription: data.transcription, wordMatchStatus: data.wordMatchStatus, reviewMessage: data.reviewMessage, emoji: card.emoji, phoneme: card.target.phoneme, position: card.position, level: card.target.level,
+        }]),
+      });
+    } catch {
+      // The mutation error is shown by the existing comparison error state.
+    }
   };
 
   const toggleFocusWord = (result: AiWordMatchSessionResult) => {

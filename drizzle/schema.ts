@@ -96,25 +96,6 @@ export const userRewardPurchases = mysqlTable("user_reward_purchases", {
 export type UserRewardPurchase = typeof userRewardPurchases.$inferSelect;
 
 /**
- * Voice exercise attempts – stores each child's voice recording attempt,
- * the Whisper transcription, LLM phoneme feedback, and score.
- */
-export const voiceExerciseAttempts = mysqlTable("voice_exercise_attempts", {
-  id: int("id").autoincrement().primaryKey(),
-  userId: int("userId").notNull(),
-  targetWord: varchar("targetWord", { length: 128 }).notNull(),
-  targetPhonemes: varchar("targetPhonemes", { length: 256 }), // e.g. "r-æ-b-ɪ-t"
-  transcription: text("transcription"),         // Whisper output
-  score: int("score"),                           // 0-100
-  feedbackJson: text("feedbackJson"),            // JSON: { phonemes, encouragement, tips }
-  audioKey: varchar("audioKey", { length: 512 }), // S3 key
-  createdAt: timestamp("createdAt").defaultNow().notNull(),
-});
-
-export type VoiceExerciseAttempt = typeof voiceExerciseAttempts.$inferSelect;
-export type InsertVoiceExerciseAttempt = typeof voiceExerciseAttempts.$inferInsert;
-
-/**
  * Exercise completion records – one durable completion marker per authenticated
  * user and web exercise section. These markers power the exercise checklist on
  * the Progress page without awarding duplicate stars for replaying an activity.

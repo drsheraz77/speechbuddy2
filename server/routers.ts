@@ -1,4 +1,5 @@
 import { TRPCError } from "@trpc/server";
+import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
@@ -8,7 +9,37 @@ import { systemRouter } from "./_core/systemRouter";
 import { paymentRouter } from "./paymentRouter";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
 import { transcribeAudioBuffer } from "./_core/voiceTranscription";
-import { storagePut } from "./storage";
+
+const AI_COMPARISON_WINDOW_MS = 60_000;
+const AI_COMPARISON_LIMIT = 5;
+const AI_CONSENT_TTL_MS = 10 * 60_000;
+const aiComparisonRate = new Map<string, { startedAt: number; count: number }>();
+const aiConsentTokens = new Map<string, { targetWord: string; expiresAt: number; used: boolean }>();
+
+function requesterKey(req: { headers: Record<string, string | string[] | undefined> }) {
+  const forwarded = req.headers["x-forwarded-for"];
+  const address = Array.isArray(forwarded) ? forwarded[0] : forwarded;
+  return address?.split(",")[0]?.trim() || "unknown-requester";
+}
+
+function enforceAiRateLimit(key: string) {
+  const now = Date.now();
+  const current = aiComparisonRate.get(key);
+  if (!current || now - current.startedAt >= AI_COMPARISON_WINDOW_MS) {
+    aiComparisonRate.set(key, { startedAt: now, count: 1 });
+    return;
+  }
+  if (current.count >= AI_COMPARISON_LIMIT) {
+    throw new TRPCError({ code: "TOO_MANY_REQUESTS", message: "Too many AI comparisons. Please wait a minute and try again." });
+  }
+  current.count += 1;
+}
+
+function pruneAiConsentTokens(now = Date.now()) {
+  for (const [token, value] of Array.from(aiConsentTokens.entries())) {
+    if (value.used || value.expiresAt <= now) aiConsentTokens.delete(token);
+  }
+}
 import {
   STREAK_MILESTONES,
   checkAndAwardMilestone,
@@ -21,8 +52,6 @@ import {
   getFullProfile,
   getPendingAccountDeletionRequest,
   getOrCreateProfile,
-  getVoiceHistory,
-  getVoiceStats,
   getWeeklyActivity,
   purchaseRewardItem,
   purchaseStreakFreeze,
@@ -200,14 +229,33 @@ export const appRouter = router({
 
   // ─── Parent-authorized practice comparison ─────────────────────────────────────────
   voice: router({
+    requestComparisonConsent: publicProcedure
+      .input(z.object({ targetWord: z.string().trim().min(1).max(80), parentConsent: z.literal(true) }))
+      .mutation(({ ctx, input }) => {
+        enforceAiRateLimit(`consent:${requesterKey(ctx.req)}`);
+        pruneAiConsentTokens();
+        const token = randomUUID();
+        const expiresAt = Date.now() + AI_CONSENT_TTL_MS;
+        aiConsentTokens.set(token, { targetWord: input.targetWord.toLocaleLowerCase(), expiresAt, used: false });
+        return { token, expiresAt };
+      }),
+
     comparePronunciation: publicProcedure
       .input(z.object({
-        targetWord: z.string().min(1).max(80),
-        audioBase64: z.string().min(1).max(7_000_000),
-        mimeType: z.string().max(100).default("audio/webm"),
+        targetWord: z.string().trim().min(1).max(80),
+        audioBase64: z.string().regex(/^[A-Za-z0-9+/]+={0,2}$/).min(1).max(7_000_000),
+        mimeType: z.enum(["audio/webm", "audio/wav", "audio/ogg", "audio/mp4", "audio/mpeg"]).default("audio/webm"),
         parentConsent: z.literal(true),
+        consentToken: z.string().uuid(),
       }))
-      .mutation(async ({ input }) => {
+      .mutation(async ({ ctx, input }) => {
+        enforceAiRateLimit(`compare:${requesterKey(ctx.req)}`);
+        pruneAiConsentTokens();
+        const consent = aiConsentTokens.get(input.consentToken);
+        if (!consent || consent.used || consent.expiresAt <= Date.now() || consent.targetWord !== input.targetWord.toLocaleLowerCase()) {
+          throw new TRPCError({ code: "FORBIDDEN", message: "Please confirm parent consent again before sending this recording." });
+        }
+        consent.used = true;
         const audioBuffer = Buffer.from(input.audioBase64, "base64");
         if (audioBuffer.length > 5 * 1024 * 1024) throw new TRPCError({ code: "PAYLOAD_TOO_LARGE", message: "Please use a shorter recording for the one-time comparison." });
         const response = await transcribeAudioBuffer({
@@ -218,15 +266,13 @@ export const appRouter = router({
         });
         if ("error" in response) throw new TRPCError({ code: "BAD_REQUEST", message: "The one-time comparison could not be completed. You can still use local playback and a parent mark." });
         const transcription = response.text.trim();
-        const similarityPercent = transcriptionSimilarity(input.targetWord, transcription);
-        const wordMatchStatus = similarityPercent === 100
+        const wordMatchStatus = transcriptionMatchesExpectedWord(input.targetWord, transcription)
           ? "expected_word_transcribed"
           : transcription
             ? "different_or_unclear_word_transcribed"
             : "no_clear_word_transcribed";
         return {
           transcription,
-          similarityPercent,
           wordMatchStatus,
           syllableCues: transcriptionSyllableCues(input.targetWord, transcription),
           label: "AI-assisted word-match cue",
@@ -237,23 +283,6 @@ export const appRouter = router({
         };
       }),
 
-    /**
-     * Returns aggregated voice stats: totalAttempts, averageScore, bestWord, bestScore.
-     */
-    stats: protectedProcedure.query(async ({ ctx }) => {
-      return getVoiceStats(ctx.user.id);
-    }),
-
-    /**
-     * Returns the last 10 voice exercise attempts for the current user.
-     */
-    getHistory: protectedProcedure.query(async ({ ctx }) => {
-      const rows = await getVoiceHistory(ctx.user.id, 10);
-      return rows.map((r) => ({
-        ...r,
-        feedback: r.feedbackJson ? JSON.parse(r.feedbackJson) : null,
-      }));
-    }),
   }),
 
   // ─── Share ─────────────────────────────────────────────────────────────────
@@ -319,22 +348,20 @@ Avoid: Cluttered layout, illegible text, dark colours, realistic photography.`;
   // ─── Parent Dashboard ──────────────────────────────────────────────────────
   parent: router({
     /**
-     * Returns all child profiles with aggregated voice stats, milestones,
-     * available stars, and 7-day weekly activity for the parent overview.
+     * Returns the authenticated user's child profile, milestones, available
+     * stars, and 7-day practice activity for the parent overview.
      */
     getAllProfiles: protectedProcedure.query(async ({ ctx }) => {
       const profiles = await getAllChildProfiles(ctx.user.id);
       const enriched = await Promise.all(
         profiles.map(async (p) => {
-          const [voiceStats, milestones, weeklyActivity] = await Promise.all([
-            getVoiceStats(p.userId),
+          const [milestones, weeklyActivity] = await Promise.all([
             getEarnedMilestones(p.userId),
             getWeeklyActivity(p.userId, 7),
           ]);
           return {
             ...p,
             availableStars: p.totalStars - p.spentStars,
-            voiceStats,
             milestonesEarned: milestones.length,
             milestones,
             weeklyActivity,
@@ -426,23 +453,11 @@ function getPreviousDateStr(dateStr: string): string {
   return d.toISOString().slice(0, 10);
 }
 
-function transcriptionSimilarity(target: string, transcript: string) {
+function transcriptionMatchesExpectedWord(target: string, transcript: string) {
   const clean = (value: string) => value.toLowerCase().replace(/[^a-z]/g, "");
   const expected = clean(target);
   const heard = clean(transcript);
-  if (!expected || !heard) return 0;
-  if (heard.includes(expected) || expected.includes(heard)) return 100;
-  const row = Array.from({ length: expected.length + 1 }, (_, index) => index);
-  for (let column = 1; column <= heard.length; column++) {
-    let previous = row[0];
-    row[0] = column;
-    for (let position = 1; position <= expected.length; position++) {
-      const current = row[position];
-      row[position] = Math.min(row[position] + 1, row[position - 1] + 1, previous + (expected[position - 1] === heard[column - 1] ? 0 : 1));
-      previous = current;
-    }
-  }
-  return Math.max(0, Math.round((1 - row[expected.length] / Math.max(expected.length, heard.length)) * 100));
+  return Boolean(expected && heard && (heard.includes(expected) || expected.includes(heard)));
 }
 
 function transcriptionSyllableCues(target: string, transcript: string) {

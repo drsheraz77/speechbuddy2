@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { accuracyForAttempts, applyLevel, lastNDays, localPracticeBadges, localPracticeStreak, similarityCueForAttempts, targetSoundBank, wordsForTarget, type LocalPracticeAttempt } from "./localPractice";
+import { accuracyForAttempts, applyLevel, lastNDays, localPracticeBadges, localPracticeStreak, targetSoundBank, wordsForTarget, type LocalPracticeAttempt } from "./localPractice";
 
 const attempt = (outcome: LocalPracticeAttempt["outcome"]): LocalPracticeAttempt => ({
   id: crypto.randomUUID(), childId: "child", sessionId: "session", createdAt: new Date().toISOString(), phoneme: "p", position: "initial", word: "pig", emoji: "🐷", level: "words", outcome, durationSeconds: 2,
@@ -23,13 +23,11 @@ describe("local parent-configured practice", () => {
     expect(lastNDays(14)).toHaveLength(14);
   });
 
-  it("averages only parent-authorized limited comparison cues without retaining audio or transcripts", () => {
-    const first = { ...attempt("correct"), similarityCue: 68 };
-    const second = { ...attempt("approximate"), similarityCue: 82 };
-    expect(similarityCueForAttempts([first, second, attempt("skipped")])).toBe(75);
-    expect(similarityCueForAttempts([attempt("correct")])).toBeNull();
-    expect(first).not.toHaveProperty("audioBase64");
-    expect(first).not.toHaveProperty("transcription");
+  it("does not retain automated scores, audio, or transcripts in local attempts", () => {
+    const localAttempt = attempt("correct");
+    expect(localAttempt).not.toHaveProperty("similarityCue");
+    expect(localAttempt).not.toHaveProperty("audioBase64");
+    expect(localAttempt).not.toHaveProperty("transcription");
   });
 
   it("counts consecutive local practice days and unlocks only reached practice-day badges", () => {

@@ -24,12 +24,6 @@ vi.mock("./db", async (importOriginal) => {
         updatedAt: new Date(),
       },
     ]),
-    getVoiceStats: vi.fn().mockResolvedValue({
-      totalAttempts: 5,
-      averageScore: 82,
-      bestWord: "cat",
-      bestScore: 95,
-    }),
     getEarnedMilestones: vi.fn().mockResolvedValue([3, 7]),
     getWeeklyActivity: vi.fn().mockResolvedValue([
       { date: "2026-06-25", attempts: 0 },
@@ -81,11 +75,6 @@ describe("parent.getAllProfiles", () => {
 
     // Computed available stars
     expect(p.availableStars).toBe(40); // 50 - 10
-
-    // Voice stats
-    expect(p.voiceStats.totalAttempts).toBe(5);
-    expect(p.voiceStats.averageScore).toBe(82);
-    expect(p.voiceStats.bestWord).toBe("cat");
 
     // Milestones
     expect(p.milestonesEarned).toBe(2);

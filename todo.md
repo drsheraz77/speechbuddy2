@@ -598,6 +598,14 @@
 - [x] Add regression tests preventing cross-user profile and activity access
 - [x] Run TypeScript, focused security tests, and the full regression suite
 
+## AI and Legacy Voice Storage Hardening
+- [x] Keep `parent.getWeeklyActivity` free of arbitrary user-id access
+- [x] Add authorization and one-time consent-token regression tests
+- [x] Remove legacy score/history/audio-reference code from the application schema, router, and UI
+- [x] Replace parent activity counts with non-audio exercise completions
+- [x] Add expiring consent tokens, strict MIME/base64 validation, and server-side rate limiting
+- [x] Run TypeScript, focused security tests, and the full regression suite
+
 ## Evidence-Informed SpeechBuddy Improvement Roadmap
 
 - [x] Gather and appraise research on child speech-practice apps, parent support, digital accessibility, privacy, and implementation evaluation
