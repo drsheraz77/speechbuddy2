@@ -62,9 +62,14 @@ function makeCtx(userId = 1): TrpcContext {
 }
 
 describe("parent.getAllProfiles", () => {
+  beforeEach(() => vi.clearAllMocks());
+
   it("returns enriched profiles with voice stats, milestones, and weekly activity", async () => {
     const caller = appRouter.createCaller(makeCtx());
     const profiles = await caller.parent.getAllProfiles();
+    const { getAllChildProfiles } = await import("./db");
+
+    expect(getAllChildProfiles).toHaveBeenCalledWith(1);
 
     expect(profiles).toHaveLength(1);
     const p = profiles[0];
@@ -106,12 +111,26 @@ describe("parent.getAllProfiles", () => {
 });
 
 describe("parent.getWeeklyActivity", () => {
-  it("returns 7 days of activity data for a given userId", async () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it("returns 7 days of activity data for the authenticated user", async () => {
     const caller = appRouter.createCaller(makeCtx());
-    const activity = await caller.parent.getWeeklyActivity({ userId: 10 });
+    const activity = await caller.parent.getWeeklyActivity();
+    const { getWeeklyActivity } = await import("./db");
 
     expect(activity).toHaveLength(7);
     expect(activity[0]).toHaveProperty("date");
     expect(activity[0]).toHaveProperty("attempts");
+    expect(getWeeklyActivity).toHaveBeenCalledWith(1, 7);
+  });
+
+  it("never accepts a caller-selected user id for weekly activity", async () => {
+    const caller = appRouter.createCaller(makeCtx(42));
+    const { getWeeklyActivity } = await import("./db");
+
+    await caller.parent.getWeeklyActivity();
+
+    expect(getWeeklyActivity).toHaveBeenLastCalledWith(42, 7);
+    expect(getWeeklyActivity).not.toHaveBeenLastCalledWith(10, 7);
   });
 });

@@ -430,13 +430,14 @@ export async function getVoiceStats(userId: number) {
 // ─── Parent Dashboard ──────────────────────────────────────────────────────────
 
 /**
- * Returns all child profiles in the system (owner-only use).
- * Each entry includes the profile plus aggregated voice stats and milestone count.
+ * Returns child profiles owned by one authenticated user.
+ * The user scope is mandatory so callers cannot accidentally read every
+ * family's profile data.
  */
-export async function getAllChildProfiles() {
+export async function getAllChildProfiles(userId: number) {
   const db = await getDb();
   if (!db) return [];
-  return db.select().from(childProfiles);
+  return db.select().from(childProfiles).where(eq(childProfiles.userId, userId));
 }
 
 /**

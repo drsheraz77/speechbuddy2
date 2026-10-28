@@ -322,8 +322,8 @@ Avoid: Cluttered layout, illegible text, dark colours, realistic photography.`;
      * Returns all child profiles with aggregated voice stats, milestones,
      * available stars, and 7-day weekly activity for the parent overview.
      */
-    getAllProfiles: protectedProcedure.query(async () => {
-      const profiles = await getAllChildProfiles();
+    getAllProfiles: protectedProcedure.query(async ({ ctx }) => {
+      const profiles = await getAllChildProfiles(ctx.user.id);
       const enriched = await Promise.all(
         profiles.map(async (p) => {
           const [voiceStats, milestones, weeklyActivity] = await Promise.all([
@@ -345,13 +345,11 @@ Avoid: Cluttered layout, illegible text, dark colours, realistic photography.`;
     }),
 
     /**
-     * Returns 7-day per-day voice attempt counts for a specific userId.
+     * Returns 7-day per-day voice attempt counts for the authenticated user.
      */
-    getWeeklyActivity: protectedProcedure
-      .input(z.object({ userId: z.number().int() }))
-      .query(async ({ input }) => {
-        return getWeeklyActivity(input.userId, 7);
-      }),
+    getWeeklyActivity: protectedProcedure.query(async ({ ctx }) => {
+      return getWeeklyActivity(ctx.user.id, 7);
+    }),
   }),
 
 

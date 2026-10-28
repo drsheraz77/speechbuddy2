@@ -592,6 +592,12 @@
 - [x] Register both routes and link them from Parent & Help navigation
 - [x] Add regression coverage for routes and non-diagnostic AI wording
 
+## Parent API Ownership Security Fix
+- [x] Scope parent profile queries to the authenticated user
+- [x] Remove arbitrary user-id input from weekly activity queries
+- [x] Add regression tests preventing cross-user profile and activity access
+- [x] Run TypeScript, focused security tests, and the full regression suite
+
 ## Evidence-Informed SpeechBuddy Improvement Roadmap
 
 - [x] Gather and appraise research on child speech-practice apps, parent support, digital accessibility, privacy, and implementation evaluation
