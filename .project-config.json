@@ -7,8 +7,8 @@
   ],
   "dev_command": "pnpm run dev",
   "env_vars": {
-    "DATABASE_URL": "mysql://35cyTF7og7oU9rN.19e438b0b6bb:AK7vhzXM50t6nsfu7J0N@gateway02.us-east-1.prod.aws.tidbcloud.com:4000/MZdFn79QRTvpmHq6jUmFb6?ssl={\"rejectUnauthorized\":true}",
-    "DRIZZLE_DATABASE_URL": "mysql://35cyTF7og7oU9rN.19e438b0b6bb:AK7vhzXM50t6nsfu7J0N@gateway02.us-east-1.prod.aws.tidbcloud.com:4000/MZdFn79QRTvpmHq6jUmFb6?ssl={\"rejectUnauthorized\":true}",
+    "DATABASE_URL": "mysql://35cyTF7og7oU9rN.19e438b0b6bb:yKq0eOz7tmD1jbe0G6k2@gateway02.us-east-1.prod.aws.tidbcloud.com:4000/MZdFn79QRTvpmHq6jUmFb6?ssl={\"rejectUnauthorized\":true}",
+    "DRIZZLE_DATABASE_URL": "mysql://35cyTF7og7oU9rN.19e438b0b6bb:yKq0eOz7tmD1jbe0G6k2@gateway02.us-east-1.prod.aws.tidbcloud.com:4000/MZdFn79QRTvpmHq6jUmFb6?ssl={\"rejectUnauthorized\":true}",
     "MANUS_WEBDEV_PROJECT_ID": "MZdFn79QRTvpmHq6jUmFb6"
   },
   "experiments": [
@@ -16,10 +16,10 @@
   ],
   "git_remote": {
     "repo_url": "s3://vida-prod-gitrepo/webdev-git/112821719/MZdFn79QRTvpmHq6jUmFb6",
-    "access_key_id": "ASIAZV3A2ECZN5C7MHUW",
-    "secret_access_key": "9fD03yb78cgkMLO18xg6srF71S89TISrBOkHgVq+",
-    "session_token": "IQoJb3JpZ2luX2VjEG4aCXVzLWVhc3QtMSJHMEUCIBd0T+clZAfnfIYfMOU99bdOyDukPM+j4oWMcE34FzBuAiEA502k1gXPo8EhuxgwwAtZKD9BQz/DM7MamWjZFsBwJg4q5AMINhAEGgw2NjUzODYwOTg4NjYiDJ9Ms8BWITtpJZtP1irBA6HtEr67qbLlBh5yl95sT7CpzKho5a3bJgu8TaUZMO9wtckoZT5yKNogUaZ8htU8GomptiZ2ZnRUdNuZ+A7SVQ/EAKDmiq0tBmCnmgmLF9Un4IBBkXd8wZk/T7WHDvXzGYP0hhHvsMtxDRc7ztl9vR5pBs7CdXy2sRwjkPpQAaOrITnT0Ci7+2nbgKQOc8GtTL9Y2WiFI9uo6RvZHjkfVaafOG9t/6m5hFmtaf9lwWHKxGNed54253IlQUBnJAqlpCftnZAUCnQZtTE+sJA/fSeO+Ngm/7jEBoMNmQ0Ctpd9bP+8237aiVIXk98ecbXYmP3JV18XGiZki1lguX4qpAfUbAYjBTb3rFPhkCgZ14YZfNMY28gI3imIqFj5rNb8p9b+hlhyCZ08NNpCN172X/qr27iIlqA4ZUOFcoO21AtRqkjj4tZkQZCQKO1/5fjuM6pWjoWAffbe0PDXpVgNLfxXjedcGOmiNyIxOSe7cmOnsUul55Pok/ZCmHxwSTaYuNaDLxxbosbOQrIioyDS5QIwoVR/QCPPjDZclNHcKROEaVioqPhMf5T9D7pZTUCDCDHJ4U5qJTtRnUDI9ft5ERhYMJjsodYGOp0BZNIsVtnEagKDqdFqWFJ1W0716b4BQY1wjWiNY5RmzpDeXYA38IGAw9EJJX8o1f1z3kkSzMQwVzy5RtmOUtK8tcdOxmf6j0J8sATslDRTFHIXrtfTgFmO4wz+hi9ce4gFuv3U0rYfaVpRBe3bZq65b+b6NBAQflhWWACyCHIc03I/dLGu4SmNFM7pAxHb/KkqT10+jq/8V/XQYeZx4w==",
-    "expiration": "2026-10-09T17:05:28.000Z",
+    "access_key_id": "ASIAZV3A2ECZMIVJ2JNH",
+    "secret_access_key": "91ajuXjDj10oZDtZwjtUThQJ89kAQlmoZEAaWRc2",
+    "session_token": "IQoJb3JpZ2luX2VjEOL//////////wEaCXVzLWVhc3QtMSJGMEQCICgaaY+gbrAmyyPILLYGALlMFlPdsfu7vqFDtcY+tmR8AiBBxQ02H+hB3p3xvM/D9AM+W6yN5WCAMdu17CmKlwyPGCrtAwiq//////////8BEAQaDDY2NTM4NjA5ODg2NiIMrUiVAzhEtnlpMjc4KsEDizlwptOcXFPTbq0uu/EPZ4W2SOVh80mszkfgH1rRnoyZqi6KCTZFtazkfAS2ML1kypW0YiuPkF4HE+h7hZ5lZhk6vw0NvRlAQqD4C77GZFwpGxDJweOcumlU/zCieXDagSrLJWb5rVsCvtE7T7SvWDBc97TcHaKim5jOqqc6wPFnUzNB+hjYvdAMyNLDHxH2r2jBl1wMVmNgbdYu3vvDgQoT3NWrrZlAg5iyPJSJOkIbJfm0Yz/rsARLmLUUb/WsWl+CVAmidn5fwkHl8Q8eXcn4sThfB8DSeoCq1rGHidi/PzWLAmwV0PVo9SQNZU3UO8jlq3+hdvFVyiP3jUarb+QCnM1R3TStZlJGIHeJ6sws8Yfy/ocuWOT8HR56i20MAKA0bE4Cqe+J1tNdxKHd4W5yixmGJNb3IbPbBVKKFMbLhf1nqnftIJBj/fn24zj1A1fwLeSBRj94AwdkFdy0L1JQdfbo2NQ7DnJ6gTPZWegFwiPNSKI0KVE4J/eGsr+mIyYUY8aMsu+tifAz/mdggAmK/z4wE0E+7hQv2G1FJFKv7JN9tQel3+AvAfKMpfClaOQnBmEg6HAYEBm+0UywOl4wvOur1wY6ngG4o7OI+jpUEqvwelhwUwqiYlBSA8XZMy5+g1BnPyTBi+K9NHmhW7IKgs4KhSc5QzTfNPrsiJM4OMD7WKvaQ9y2HF8pdbiqg4P/D6nIE5anqhghvEVO4wl5ynx3/ptfdLsWClM4xnHVg+dmblg3ZjtGK9O+zZtDEpvQVwuMBvGSp/0aAxzsIqRgKC579crTKN/w9oe+0141U2uY//tPUA==",
+    "expiration": "2026-11-04T21:07:08.000Z",
     "backend": "GIT_BACKEND_S3"
   },
   "name": "speechbuddy",

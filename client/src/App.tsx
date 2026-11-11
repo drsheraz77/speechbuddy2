@@ -27,6 +27,7 @@ import WordPaths from "./pages/WordPaths";
 import AboutUs from "./pages/AboutUs";
 import AiDisclaimer from "./pages/AiDisclaimer";
 import ContactUs from "./pages/ContactUs";
+import CommunicationSupports from "./pages/CommunicationSupports";
 import { applyAccessibilityPreferences } from "@/lib/localPractice";
 import { useEffect } from "react";
 
@@ -44,6 +45,7 @@ function Router() {
       <Route path="/about" component={AboutUs} />
       <Route path="/ai-disclaimer" component={AiDisclaimer} />
       <Route path="/contact" component={ContactUs} />
+      <Route path="/communication-supports" component={CommunicationSupports} />
       <Route path="/parent" component={LocalPracticeProgress} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/donate/success" component={DonationSuccess} />

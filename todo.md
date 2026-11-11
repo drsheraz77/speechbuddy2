@@ -613,6 +613,14 @@
 - [x] Update About Us with the public-health-physician origin and parent-support purpose
 - [x] Add route, content, validation, and delivery regression tests
 
+## Visual Communication Supports and Adaptive Interest Packs
+- [x] Data: define picture cards, visual schedules, first/then prompts, choice boards, gestures, and seven interest packs
+- [x] Frontend: add a parent-controlled Communication Supports page with large visual cards and selectable support tools
+- [x] Progression: add four non-diagnostic levels from single words through conversation/story response
+- [x] Persistence: save selected level and completed support items locally without recordings or scores
+- [x] Navigation and analytics: register the page, add a priority navigation link, and track support/pack/level actions
+- [x] Vitest: cover content counts, progression order, local keys, and non-diagnostic boundaries
+
 ## Evidence-Informed SpeechBuddy Improvement Roadmap
 
 - [x] Gather and appraise research on child speech-practice apps, parent support, digital accessibility, privacy, and implementation evaluation
