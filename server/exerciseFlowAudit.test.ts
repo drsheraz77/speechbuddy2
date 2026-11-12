@@ -43,6 +43,8 @@ describe("audited exercise flows", () => {
     expect(exercisesSource).toContain("Your practice path");
     expect(exercisesSource).toContain("Choose a short practice set to begin");
     expect(exercisesSource).toContain("Parent-guided target practice");
+    expect(exercisesSource).toContain("daily_challenge_complete");
+    expect(exercisesSource).toContain("completeDailyChallenge");
     expect(exercisesSource).toContain("EXERCISE_BADGES");
     expect(exercisesSource).toContain("Badge earned");
     expect(exercisesSource).toContain("PICTURE_CATEGORIES");

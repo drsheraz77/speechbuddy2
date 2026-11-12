@@ -641,6 +641,14 @@
 - [x] Navigation: register `/achievements` and add it to the Progress navigation group
 - [x] Vitest: cover badge calculations, locked/unlocked states, guest behavior, and safety wording
 
+## Daily Challenge and Badge Celebrations
+- [x] Data: define a date-bound rotating challenge, local completion history, and unique daily badge metadata
+- [x] Dashboard: show today’s challenge, countdown/date boundary, completion state, and link to the required exercise
+- [x] Exercise flow: record daily challenge completion without storing audio, transcripts, or scores
+- [x] Achievements: show collected daily badges and celebrate newly unlocked badges
+- [x] Accessibility and sound: respect reduced-celebration and muted-sound preferences; keep a non-animated fallback
+- [x] Analytics and Vitest: cover date rotation, one-completion boundaries, badge history, and safety wording
+
 ## Evidence-Informed SpeechBuddy Improvement Roadmap
 
 - [x] Gather and appraise research on child speech-practice apps, parent support, digital accessibility, privacy, and implementation evaluation

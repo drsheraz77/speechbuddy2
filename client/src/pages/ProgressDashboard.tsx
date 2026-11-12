@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { dailyChallengeForDate, dailyChallengeIsComplete, readDailyChallengeState } from "@/data/dailyChallenge";
 
 const CATEGORY_CARDS = [
   { key: "rhyming", emoji: "🎵", label: "Rhyming Pairs", accent: "bg-violet-600", surface: "bg-violet-50 text-violet-800" },
@@ -17,6 +18,30 @@ const CATEGORY_CARDS = [
 const GUEST_EXERCISE_PROGRESS_KEY = "speechbuddy_guest_exercise_completions";
 const CHART_RANGE_OPTIONS = [7, 14, 30] as const;
 type ChartRange = (typeof CHART_RANGE_OPTIONS)[number];
+
+function DailyChallengeCard({ isAuthenticated, localChildId }: { isAuthenticated: boolean; localChildId?: string }) {
+  const [now, setNow] = useState(() => new Date());
+  const [state, setState] = useState(() => readDailyChallengeState(isAuthenticated ? "account" : localChildId ?? "guest"));
+  const challenge = dailyChallengeForDate(now);
+  const scope = isAuthenticated ? "account" : localChildId ?? "guest";
+  const complete = dailyChallengeIsComplete(state, now);
+
+  useEffect(() => {
+    setState(readDailyChallengeState(scope));
+    const sync = (event: StorageEvent) => { if (event.key === `speechbuddy_daily_challenge_v1:${scope}`) setState(readDailyChallengeState(scope)); };
+    window.addEventListener("storage", sync);
+    const timer = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => { window.removeEventListener("storage", sync); window.clearInterval(timer); };
+  }, [scope]);
+
+  const end = new Date(now);
+  end.setHours(24, 0, 0, 0);
+  const minutesLeft = Math.max(0, Math.ceil((end.getTime() - now.getTime()) / 60000));
+  const hoursLeft = Math.floor(minutesLeft / 60);
+  const remainingMinutes = minutesLeft % 60;
+
+  return <section className="rounded-[28px] border border-amber-200 bg-gradient-to-br from-amber-50 via-white to-orange-50 p-5 shadow-[0_14px_36px_rgba(245,158,11,0.10)]" aria-labelledby="daily-challenge-title"><div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-sm font-black tracking-wide text-orange-700">TODAY’S DAILY CHALLENGE</p><h2 id="daily-challenge-title" className="mt-1 text-2xl font-black text-slate-900">{challenge.emoji} {challenge.title}</h2><p className="mt-1 text-sm leading-6 text-slate-600">{challenge.description} Complete it before the day changes to collect today’s limited badge.</p></div><span className="rounded-2xl bg-white px-3 py-2 text-sm font-black text-orange-800 shadow-sm">⏳ {hoursLeft}h {remainingMinutes}m left</span></div><div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-white/80 p-3"><div><p className="text-sm font-black text-slate-900">{complete ? `Badge collected: ${challenge.badgeEmoji} ${challenge.badgeTitle}` : `Reward: ${challenge.badgeEmoji} ${challenge.badgeTitle}`}</p><p className="text-xs font-semibold text-slate-600">{complete ? "You completed today’s challenge. Try another activity if you feel like it." : "A completed practice set is enough. There is no score or ranking."}</p></div><a href={`/exercises?category=${challenge.exerciseKey}`} onClick={() => trackEvent("daily_challenge_start", { challenge_id: challenge.id, exercise_key: challenge.exerciseKey })} className={`rounded-xl px-4 py-2 text-sm font-black text-white shadow-sm transition-transform active:scale-95 ${complete ? "bg-orange-400" : "bg-orange-600"}`}>{complete ? "Replay set" : "Start challenge →"}</a></div></section>;
+}
 
 function Stat({ emoji, value, label, tone }: { emoji: string; value: number | string; label: string; tone: string }) {
   return <div className={`${tone} rounded-3xl border border-white/80 p-4 shadow-sm`}><p aria-hidden="true" className="text-2xl">{emoji}</p><p className="mt-1 text-2xl font-black text-slate-900">{value}</p><p className="text-xs font-bold text-slate-600">{label}</p></div>;
@@ -97,6 +122,8 @@ export default function ProgressDashboard() {
 
     <main className="mx-auto -mt-8 max-w-4xl space-y-5 px-4">
       {!isAuthenticated && <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-amber-200 bg-amber-50 p-4 shadow-sm"><div><p className="font-black text-amber-900">Guest progress stays on this device</p><p className="text-sm text-amber-800">Sign in to carry exercise completion to another device.</p></div><a href={getLoginUrl()} className="rounded-xl bg-amber-500 px-4 py-2 text-sm font-black text-white">Sign in</a></div>}
+
+      <DailyChallengeCard isAuthenticated={isAuthenticated} localChildId={localChild?.id} />
 
       <section aria-label="At a glance" className="grid grid-cols-2 gap-3 lg:grid-cols-4"><Stat emoji="🎯" value={`${overallPercent}%`} label="Activity sets" tone="bg-white" /><Stat emoji="📅" value={localPracticeDays} label="Local practice days" tone="bg-blue-50" /><Stat emoji="📝" value={localAttempts.length} label="Parent marks" tone="bg-teal-50" /><Stat emoji="🔥" value={localStreak || profile?.currentStreak || 0} label="Practice-day streak" tone="bg-orange-50" /></section>
 

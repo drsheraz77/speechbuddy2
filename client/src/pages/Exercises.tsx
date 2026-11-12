@@ -6,6 +6,8 @@
 import { useAuth } from "@/_core/hooks/useAuth";
 import { PronunciationButton } from "@/components/PronunciationButton";
 import { getLoginUrl } from "@/const";
+import { completeDailyChallenge, dailyChallengeForDate, dailyChallengeIsComplete, readDailyChallengeState, saveDailyChallengeState } from "@/data/dailyChallenge";
+import { getActiveChild, readLocalPracticeState } from "@/lib/localPractice";
 import { trackEvent } from "@/lib/analytics";
 import { trpc } from "@/lib/trpc";
 import { motion, AnimatePresence } from "framer-motion";
@@ -684,6 +686,15 @@ export default function Exercises() {
   const completedCount = EXERCISE_PROGRESS_KEYS.filter((key) => completedKeys.includes(key)).length;
 
   const markComplete = (exerciseKey: ExerciseProgressKey) => {
+    const localChild = getActiveChild(readLocalPracticeState());
+    const dailyScope = isAuthenticated ? "account" : localChild?.id ?? "guest";
+    const dailyChallenge = dailyChallengeForDate();
+    const dailyState = readDailyChallengeState(dailyScope);
+    if (dailyChallenge.exerciseKey === exerciseKey && !dailyChallengeIsComplete(dailyState)) {
+      saveDailyChallengeState(dailyScope, completeDailyChallenge(dailyState));
+      trackEvent("daily_challenge_complete", { challenge_id: dailyChallenge.id, exercise_key: exerciseKey });
+      window.dispatchEvent(new StorageEvent("storage", { key: `speechbuddy_daily_challenge_v1:${dailyScope}` }));
+    }
     if (!completedKeys.includes(exerciseKey)) {
       trackEvent("exercise_section_complete", { exercise_key: exerciseKey, saved_to_account: isAuthenticated });
       if (isAuthenticated) {

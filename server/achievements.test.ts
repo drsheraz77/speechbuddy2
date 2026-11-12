@@ -30,6 +30,10 @@ describe("Achievements dashboard", () => {
     expect(nav).toContain("Achievements");
     expect(page).toContain("does not use badges to score, diagnose, or rank");
     expect(page).toContain("Guest achievements stay on this device");
+    expect(page).toContain("Daily Challenge badges");
+    expect(page).toContain("New badge unlocked!");
+    expect(page).toContain("reducedCelebrations");
+    expect(page).toContain("readCelebrationSoundMuted");
     expect(page).not.toContain("accuracy score");
   });
 });
