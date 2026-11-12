@@ -621,6 +621,13 @@
 - [x] Navigation and analytics: register the page, add a priority navigation link, and track support/pack/level actions
 - [x] Vitest: cover content counts, progression order, local keys, and non-diagnostic boundaries
 
+## Expanded Exercise Categories
+- [x] Add additional rhyming-pair rounds with varied child-friendly vocabulary
+- [x] Add additional sentence-repetition prompts across easy, medium, and hard levels
+- [x] Add additional tongue twisters with graduated sound and blend prompts
+- [x] Add additional picture-naming cards across everyday categories
+- [x] Update catalogue regression thresholds and run the complete test suite
+
 ## Evidence-Informed SpeechBuddy Improvement Roadmap
 
 - [x] Gather and appraise research on child speech-practice apps, parent support, digital accessibility, privacy, and implementation evaluation

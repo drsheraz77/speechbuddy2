@@ -18,10 +18,10 @@ function entryCount(source: string, name: string) {
 
 describe("expanded exercise catalogues", () => {
   it("keeps every web exercise section stocked with at least twelve activities", () => {
-    expect(entryCount(exercisesPage, "RHYMING_ROUNDS")).toBeGreaterThanOrEqual(12);
-    expect(entryCount(exercisesPage, "SENTENCES")).toBeGreaterThanOrEqual(24);
-    expect(entryCount(exercisesPage, "TWISTERS")).toBeGreaterThanOrEqual(15);
-    expect(entryCount(exercisesPage, "PICTURES")).toBeGreaterThanOrEqual(24);
+    expect(entryCount(exercisesPage, "RHYMING_ROUNDS")).toBeGreaterThanOrEqual(18);
+    expect(entryCount(exercisesPage, "SENTENCES")).toBeGreaterThanOrEqual(30);
+    expect(entryCount(exercisesPage, "TWISTERS")).toBeGreaterThanOrEqual(20);
+    expect(entryCount(exercisesPage, "PICTURES")).toBeGreaterThanOrEqual(32);
   });
 
   it("keeps an editable local target-sound bank with clear short-list notices", () => {
