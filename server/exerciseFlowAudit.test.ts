@@ -26,6 +26,8 @@ describe("audited exercise flows", () => {
     expect(exercisesSource).toContain("aria-pressed={levelFilter === lv}");
     expect(pronunciationSource).toContain('contentType?: "word" | "phrase" | "sentence"');
     expect(pronunciationSource).toContain("nothing is recorded or uploaded");
+    expect(exercisesSource).toContain("Audio model");
+    expect(pronunciationSource).toContain("Hear the ${contentType}");
   });
 
   it("keeps target practice parent-guided and allows an earlier gentle stopping point", () => {
@@ -41,5 +43,11 @@ describe("audited exercise flows", () => {
     expect(exercisesSource).toContain("Your practice path");
     expect(exercisesSource).toContain("Choose a short practice set to begin");
     expect(exercisesSource).toContain("Parent-guided target practice");
+    expect(exercisesSource).toContain("EXERCISE_BADGES");
+    expect(exercisesSource).toContain("Badge earned");
+    expect(exercisesSource).toContain("PICTURE_CATEGORIES");
+    expect(exercisesSource).toContain('Transport: "Vehicles"');
+    expect(exercisesSource).toContain("picture_interest_pack_selected");
+    expect(exercisesSource).toContain("SessionProgress current={idx + 1}");
   });
 });

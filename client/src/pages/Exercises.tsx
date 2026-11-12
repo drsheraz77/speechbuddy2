@@ -280,6 +280,16 @@ const PICTURES: { word: string; emoji: string; hint: string; category: string }[
   { word: "scissors", emoji: "✂️", hint: "A tool used to cut paper", category: "School" },
 ];
 
+const PICTURE_CATEGORIES = ["All", ...Array.from(new Set(PICTURES.map((picture) => picture.category)))] as const;
+const PICTURE_CATEGORY_LABELS: Record<string, string> = { Transport: "Vehicles" };
+
+const EXERCISE_BADGES: Record<ExerciseProgressKey, { emoji: string; label: string }> = {
+  rhyming: { emoji: "🎵", label: "Rhyme Finder" },
+  sentences: { emoji: "💬", label: "Sentence Star" },
+  twisters: { emoji: "🌀", label: "Twister Explorer" },
+  pictures: { emoji: "🖼️", label: "Picture Detective" },
+};
+
 // ── Sub-exercise components ───────────────────────────────────────────────────
 
 function RhymingExercise({ onBack, onComplete }: { onBack: () => void; onComplete: () => void }) {
@@ -322,7 +332,8 @@ function RhymingExercise({ onBack, onComplete }: { onBack: () => void; onComplet
     return (
       <div className="text-center py-10 space-y-4">
         <p className="text-6xl">🏆</p>
-        <h2 className="text-2xl font-black text-gray-800">All done!</h2>
+        <p className="text-xs font-black uppercase tracking-[0.16em] text-violet-600">Badge earned</p>
+        <h2 className="text-2xl font-black text-gray-800">{EXERCISE_BADGES.rhyming.emoji} {EXERCISE_BADGES.rhyming.label}</h2>
         <p className="text-gray-500">You scored <span className="font-black text-purple-600">{score}</span> points across {RHYMING_ROUNDS.length} rounds.</p>
         <button onClick={() => { setRoundIdx(0); setSelected([]); setSubmitted(false); setScore(0); setFinished(false); }}
           className="bg-purple-600 text-white font-black px-6 py-3 rounded-2xl active:scale-95 transition-transform">
@@ -390,8 +401,8 @@ function RhymingExercise({ onBack, onComplete }: { onBack: () => void; onComplet
   );
 }
 
-function ExerciseFinish({ title, detail, onRestart, onBack }: { title: string; detail: string; onRestart: () => void; onBack: () => void }) {
-  return <div className="rounded-[28px] border border-violet-100 bg-white px-6 py-10 text-center shadow-[0_14px_36px_rgba(91,72,155,0.10)]"><span aria-hidden="true" className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-amber-50 text-4xl">✨</span><p className="mt-5 text-xs font-black uppercase tracking-[0.16em] text-violet-600">Practice complete</p><h2 className="mt-2 text-2xl font-black text-slate-900">{title}</h2><p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-slate-600">{detail}</p><div className="mt-6 grid gap-3 sm:grid-cols-2"><button type="button" onClick={onRestart} className="min-h-12 rounded-2xl border-2 border-violet-200 bg-violet-50 px-4 font-black text-violet-800 transition-transform active:scale-95">Practise another set</button><button type="button" onClick={onBack} className="min-h-12 rounded-2xl bg-violet-700 px-4 font-black text-white shadow-sm transition-transform active:scale-95">Choose another activity</button></div></div>;
+function ExerciseFinish({ title, detail, badge, onRestart, onBack }: { title: string; detail: string; badge: { emoji: string; label: string }; onRestart: () => void; onBack: () => void }) {
+  return <div className="rounded-[28px] border border-violet-100 bg-white px-6 py-10 text-center shadow-[0_14px_36px_rgba(91,72,155,0.10)]"><span aria-hidden="true" className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-amber-50 text-4xl">{badge.emoji}</span><p className="mt-5 text-xs font-black uppercase tracking-[0.16em] text-violet-600">Badge earned</p><h2 className="mt-2 text-2xl font-black text-slate-900">{badge.label}</h2><p className="mt-1 text-sm font-bold text-amber-700">{title}</p><p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-slate-600">{detail}</p><div className="mt-6 grid gap-3 sm:grid-cols-2"><button type="button" onClick={onRestart} className="min-h-12 rounded-2xl border-2 border-violet-200 bg-violet-50 px-4 font-black text-violet-800 transition-transform active:scale-95">Practise another set</button><button type="button" onClick={onBack} className="min-h-12 rounded-2xl bg-violet-700 px-4 font-black text-white shadow-sm transition-transform active:scale-95">Choose another activity</button></div></div>;
 }
 
 function SessionProgress({ current, total, accent = "bg-violet-600" }: { current: number; total: number; accent?: string }) {
@@ -415,7 +426,7 @@ function SentenceExercise({ onBack, onComplete }: { onBack: () => void; onComple
 
   const restart = () => { setIdx(0); setRevealed(false); setFinished(false); };
 
-  if (finished) return <ExerciseFinish title="A thoughtful sentence set!" detail={`You explored ${sessionTotal} ${levelFilter.toLowerCase()} sentences. This practice is about trying together, not being scored.`} onRestart={restart} onBack={onBack} />;
+  if (finished) return <ExerciseFinish title="A thoughtful sentence set!" badge={EXERCISE_BADGES.sentences} detail={`You explored ${sessionTotal} ${levelFilter.toLowerCase()} sentences. This practice is about trying together, not being scored.`} onRestart={restart} onBack={onBack} />;
 
   return (
     <div className="space-y-5">
@@ -457,6 +468,7 @@ function SentenceExercise({ onBack, onComplete }: { onBack: () => void; onComple
       </div>
       {revealed && (
         <div className="space-y-3 rounded-3xl border border-violet-100 bg-violet-50/60 p-4">
+          <p className="text-center text-xs font-black uppercase tracking-[0.14em] text-violet-700">🔊 Audio model</p>
           <PronunciationButton word={current.sentence} contentType="sentence" className="mt-0" />
           <p className="text-center text-sm text-slate-600 font-semibold">Try it in a comfortable way, then move on when you are ready.</p>
           <button type="button" onClick={handleNext}
@@ -481,7 +493,7 @@ function TwisterExercise({ onBack, onComplete }: { onBack: () => void; onComplet
   const next = () => { if (idx + 1 >= sessionTotal) { onComplete(); setFinished(true); return; } setIdx((i) => i + 1); setShowTip(false); };
   const restart = () => { setIdx(0); setShowTip(false); setFinished(false); };
 
-  if (finished) return <ExerciseFinish title="Twister time complete!" detail={`You explored ${sessionTotal} ${levelFilter.toLowerCase()} twisters. Pausing or practising slowly still counts as a good session.`} onRestart={restart} onBack={onBack} />;
+  if (finished) return <ExerciseFinish title="Twister time complete!" badge={EXERCISE_BADGES.twisters} detail={`You explored ${sessionTotal} ${levelFilter.toLowerCase()} twisters. Pausing or practising slowly still counts as a good session.`} onRestart={restart} onBack={onBack} />;
 
   return (
     <div className="space-y-5">
@@ -516,18 +528,20 @@ function TwisterExercise({ onBack, onComplete }: { onBack: () => void; onComplet
           </button>
         )}
       </motion.div>
-      <div className="rounded-3xl border border-orange-100 bg-orange-50/70 p-4"><PronunciationButton word={current.text} contentType="phrase" className="mt-0" /><button type="button" onClick={next} className="mt-3 w-full bg-orange-500 text-white font-black py-3.5 rounded-2xl active:scale-95 transition-all">{idx + 1 >= sessionTotal ? "Finish this set" : "Next twister →"}</button></div>
+      <div className="rounded-3xl border border-orange-100 bg-orange-50/70 p-4"><p className="text-center text-xs font-black uppercase tracking-[0.14em] text-orange-700">🔊 Audio model</p><PronunciationButton word={current.text} contentType="phrase" className="mt-0" /><button type="button" onClick={next} className="mt-3 w-full bg-orange-500 text-white font-black py-3.5 rounded-2xl active:scale-95 transition-all">{idx + 1 >= sessionTotal ? "Finish this set" : "Next twister →"}</button></div>
     </div>
   );
 }
 
 function PictureExercise({ onBack, onComplete }: { onBack: () => void; onComplete: () => void }) {
+  const [categoryFilter, setCategoryFilter] = useState<string>("All");
   const [idx, setIdx] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [finished, setFinished] = useState(false);
 
-  const current = PICTURES[idx]!;
-  const sessionTotal = Math.min(EXERCISE_SESSION_ITEMS, PICTURES.length);
+  const pictures = categoryFilter === "All" ? PICTURES : PICTURES.filter((picture) => picture.category === categoryFilter);
+  const current = pictures[idx]!;
+  const sessionTotal = Math.min(EXERCISE_SESSION_ITEMS, pictures.length);
 
   const handleNext = () => {
     if (idx + 1 >= sessionTotal) { onComplete(); setFinished(true); return; }
@@ -535,13 +549,19 @@ function PictureExercise({ onBack, onComplete }: { onBack: () => void; onComplet
   };
   const restart = () => { setIdx(0); setRevealed(false); setFinished(false); };
 
-  if (finished) return <ExerciseFinish title="Picture explorers finished!" detail={`You named ${sessionTotal} pictures. Talking, pointing, or listening with a parent are all good ways to practise.`} onRestart={restart} onBack={onBack} />;
+  if (finished) return <ExerciseFinish title="Picture explorers finished!" badge={EXERCISE_BADGES.pictures} detail={`You named ${sessionTotal} pictures. Talking, pointing, or listening with a parent are all good ways to practise.`} onRestart={restart} onBack={onBack} />;
 
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <button type="button" onClick={onBack} className="text-violet-700 font-black text-sm">← Back</button>
         <SessionProgress current={idx + 1} total={sessionTotal} accent="bg-teal-600" />
+      </div>
+      <div className="rounded-2xl border border-teal-100 bg-white p-3" role="group" aria-label="Picture interest pack">
+        <p className="mb-2 text-xs font-black uppercase tracking-[0.14em] text-teal-700">Choose an interest pack</p>
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {PICTURE_CATEGORIES.map((category) => <button type="button" key={category} onClick={() => { setCategoryFilter(category); setIdx(0); setRevealed(false); setFinished(false); trackEvent("picture_interest_pack_selected", { category }); }} aria-pressed={categoryFilter === category} className={`shrink-0 rounded-xl px-3 py-2 text-xs font-black transition-colors ${categoryFilter === category ? "bg-teal-600 text-white" : "bg-teal-50 text-teal-800 hover:bg-teal-100"}`}>{PICTURE_CATEGORY_LABELS[category] ?? category}</button>)}
+        </div>
       </div>
       <motion.div key={current.word} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
         className="bg-white rounded-[28px] shadow-[0_14px_36px_rgba(37,137,121,0.10)] border border-teal-100 p-8 text-center space-y-4">
@@ -746,7 +766,7 @@ export default function Exercises() {
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${card.badgeClass}`}>{card.count}</span>
                         </div>
                         <p className="text-slate-600 text-sm leading-snug">{card.description}</p>
-                        {completedKeys.includes(card.id) && <p className="text-teal-700 text-xs font-black mt-2">✓ Completed</p>}
+                        {card.id !== "hub" && completedKeys.includes(card.id) && <p className="text-teal-700 text-xs font-black mt-2">✓ Completed · {EXERCISE_BADGES[card.id].emoji} {EXERCISE_BADGES[card.id].label} badge</p>}
                         <div className="mt-3 flex items-center gap-2" aria-label={`${card.title} completion`}>
                           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
                             <motion.div className="h-full rounded-full bg-teal-500" animate={{ width: completedKeys.includes(card.id) ? "100%" : "0%" }} transition={{ duration: 0.25 }} />

@@ -628,6 +628,12 @@
 - [x] Add additional picture-naming cards across everyday categories
 - [x] Update catalogue regression thresholds and run the complete test suite
 
+## Exercise Motivation, Audio Models, and Picture Packs
+- [x] Add round-level visual progress and category completion badges
+- [x] Ensure sentence and tongue-twister model audio controls are prominent and accessible
+- [x] Add Animals, Vehicles, Food, and other interest-pack filters to Picture Naming
+- [x] Add regression coverage for progress, badge, audio, and picture-pack behavior
+
 ## Evidence-Informed SpeechBuddy Improvement Roadmap
 
 - [x] Gather and appraise research on child speech-practice apps, parent support, digital accessibility, privacy, and implementation evaluation
