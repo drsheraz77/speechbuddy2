@@ -36,6 +36,7 @@ const GROUPS: NavigationGroup[] = [
     items: [
       { href: "/dashboard", icon: "📈", label: "My Dashboard", description: "See activity at a glance" },
       { href: "/progress", icon: "📊", label: "Progress & Shop", description: "View rewards and progress" },
+      { href: "/achievements", icon: "🏆", label: "Achievements", description: "See collected badges" },
       { href: "/practice-progress", icon: "👨‍👩‍👧", label: "Parent Practice View", description: "Review local parent notes" },
     ],
   },

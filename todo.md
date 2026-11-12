@@ -634,6 +634,13 @@
 - [x] Add Animals, Vehicles, Food, and other interest-pack filters to Picture Naming
 - [x] Add regression coverage for progress, badge, audio, and picture-pack behavior
 
+## Achievements Dashboard
+- [x] Data: define a unified non-diagnostic badge catalog for streaks, exercise sets, and parent-guided milestones
+- [x] Frontend: add a child-friendly achievements dashboard with earned and upcoming badges
+- [x] Persistence: combine account badges with guest/local device progress without storing recordings or scores
+- [x] Navigation: register `/achievements` and add it to the Progress navigation group
+- [x] Vitest: cover badge calculations, locked/unlocked states, guest behavior, and safety wording
+
 ## Evidence-Informed SpeechBuddy Improvement Roadmap
 
 - [x] Gather and appraise research on child speech-practice apps, parent support, digital accessibility, privacy, and implementation evaluation
