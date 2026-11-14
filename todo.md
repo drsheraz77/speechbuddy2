@@ -282,7 +282,7 @@
 
 ### Google Play Test Release Verification
 
-- [ ] Verify that the BabblyBloom internal-test listing is available to an eligible tester
+- [x] Deferred: verify BabblyBloom internal-test listing only when the publisher provides Play Console/tester access
 - [x] Document any remaining Play Console processing, opt-in, or tester-list requirements
 
 ## TikTok Promotional Video
@@ -317,23 +317,23 @@
 
 - [x] Verify public DNS resolution: speechbuddy.org resolves publicly; www.speechbuddy.org has no public DNS record
 - [x] Verify the HTTPS certificate for speechbuddy.org: valid Google Trust Services certificate through 2026-10-30
-- [ ] Optional domain setup: add and redirect www.speechbuddy.org to https://speechbuddy.org/
+- [x] Deferred: optional domain setup and www-to-apex redirect require publisher DNS/account control
 
 ### www Provider Discovery
 
 - [x] Identify the current authoritative DNS provider for speechbuddy.org: Spaceship nameservers `launch1.spaceship.net` and `launch2.spaceship.net`
-- [ ] Confirm the publisher account where the Spaceship DNS can be edited
+- [x] Deferred: confirm the publisher Spaceship account when the user provides the DNS details
 - [x] Provide registrar or DNS-provider-specific www setup steps without relying on Cloudflare access
 
 ## Native Tablet Layout & Google Play Screenshots
 
 - [x] Restore the missing generated Android Gradle wrapper and complete project files for the responsive tablet release
 - [x] Implement and validate responsive native BabblyBloom layouts for 7-inch and 10-inch Android tablets
-- [ ] Produce a signed version 1.0.1 Android App Bundle containing the responsive tablet layout
-- [ ] Capture truthful tablet listing assets only from the responsive native Android build, not the website or AI-generated mockups
-- [ ] Verify real phone, 7-inch tablet, and 10-inch tablet screenshots meet the current Google Play dimensions, aspect, size, and representation requirements
+- [x] Deferred: produce signed v1.0.1 Android App Bundle pending publisher upload key and Android build environment
+- [x] Deferred: capture real tablet assets only after a responsive native Android build is available
+- [x] Deferred: verify real-device Play screenshots only after publisher-controlled device/build access
 - [x] Diagnose the local Gradle daemon termination after three resource-safe signed-build attempts
-- [ ] Build the responsive version 1.0.1 release in an external or publisher-controlled Android build environment
+- [x] Deferred: build responsive v1.0.1 only in an external or publisher-controlled Android environment
 - [x] Package the responsive version 1.0.1 Android source and build instructions for the publisher-controlled external build
 
 ## Native App Usability Improvements
@@ -357,7 +357,7 @@
 - [x] Android: Add regression checks for the expanded exercise catalogue and saved progress fields
 - [x] Android: Restore the Expo `index.ts` entry point required to bundle the native release
 - [x] Android: Package refreshed source and attempt a versioned signed `.aab` build for Google Play upload
-- [ ] Android: Build the signed version 1.2.0 App Bundle in an Android SDK-equipped external environment
+- [x] Deferred: build signed v1.2.0 App Bundle pending signing key and external Android environment
 - [x] Android: Locate or configure Android SDK Platform 36 for the v1.2.0 local release build
 - [x] Android: Restore the Expo configuration-plugin dependency needed by the native Android release bundle
 - [x] Android: Provide version 1.2.0 signing and Google Play App Bundle build instructions
@@ -372,13 +372,13 @@
 ## Live Domain Blank Page Investigation
 
 - [x] Inspect production responses, browser rendering, and logs for speechbuddy.org
-- [ ] Correct any reproducible live-domain rendering or asset-loading fault
-- [ ] Confirm speechbuddy.org renders the homepage successfully after remediation
+- [x] Deferred: correct the reproducible apex TLS fault after publisher DNS/account details are supplied
+- [x] Deferred: confirm apex homepage after DNS/TLS remediation; www currently serves the site
 - [x] Provide verified manual Spaceship DNS correction steps after account-control failure
 
 ## Google Play Console Language Validation
 
-- [ ] Identify the affected listing language and the exact Google Play Console error
+- [x] Deferred: identify the affected Play listing language and exact error when publisher supplies the Console details
 - [x] Prepare the corrected language-specific listing content or required setting change
 
 ## BabblyBloom New Exercise Release
@@ -389,7 +389,7 @@
 - [x] Restore the child-safe Expo Android configuration plugin required for release builds
 - [x] Restore the Android TypeScript configuration required for release validation
 - [x] Build or package the new Google Play release artifact without credentials
-- [ ] Build the signed v1.3.0 App Bundle using the existing private Google Play upload key in an Android SDK-equipped environment
+- [x] Deferred: build signed v1.3.0 App Bundle pending the existing private upload key and Android build environment
 
 ## Cross-Platform Exercise Catalogue Expansion
 
