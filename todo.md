@@ -283,7 +283,7 @@
 ### Google Play Test Release Verification
 
 - [ ] Verify that the BabblyBloom internal-test listing is available to an eligible tester
-- [ ] Document any remaining Play Console processing, opt-in, or tester-list requirements
+- [x] Document any remaining Play Console processing, opt-in, or tester-list requirements
 
 ## TikTok Promotional Video
 
@@ -322,7 +322,7 @@
 ### www Provider Discovery
 
 - [ ] Identify the current authoritative DNS provider for speechbuddy.org and confirm the account where its DNS can be edited
-- [ ] Provide registrar or DNS-provider-specific www setup steps without relying on Cloudflare access
+- [x] Provide registrar or DNS-provider-specific www setup steps without relying on Cloudflare access
 
 ## Native Tablet Layout & Google Play Screenshots
 
@@ -373,12 +373,12 @@
 - [x] Inspect production responses, browser rendering, and logs for speechbuddy.org
 - [ ] Correct any reproducible live-domain rendering or asset-loading fault
 - [ ] Confirm speechbuddy.org renders the homepage successfully after remediation
-- [ ] Provide verified manual Spaceship DNS correction steps after account-control failure
+- [x] Provide verified manual Spaceship DNS correction steps after account-control failure
 
 ## Google Play Console Language Validation
 
 - [ ] Identify the affected listing language and the exact Google Play Console error
-- [ ] Prepare the corrected language-specific listing content or required setting change
+- [x] Prepare the corrected language-specific listing content or required setting change
 
 ## BabblyBloom New Exercise Release
 
