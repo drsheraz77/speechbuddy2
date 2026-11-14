@@ -1,5 +1,5 @@
 const CACHE_NAME = "speechbuddy-practice-v3";
-const CORE_PATHS = ["/", "/lessons", "/stories", "/word-paths", "/daily-practice", "/practice", "/parent-practice", "/practice-progress", "/when-to-seek-help"];
+const CORE_PATHS = ["/", "/lessons", "/stories", "/word-paths", "/daily-practice", "/practice", "/parent-practice", "/practice-progress", "/when-to-seek-help", "/target-sound-path", "/communication-supports"];
 
 const shouldAlwaysUseNetwork = (request, url) =>
   url.pathname === "/@vite/client" ||

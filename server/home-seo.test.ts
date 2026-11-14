@@ -23,6 +23,7 @@ describe("homepage SEO requirements", () => {
     expect(description.length).toBeGreaterThanOrEqual(50);
     expect(description.length).toBeLessThanOrEqual(160);
     expect(keywords).toHaveLength(4);
+    expect(indexHtml).toContain('<link rel="canonical" href="https://speechbuddy.org/" />');
   });
 
   it("sets the homepage document title and descriptive H2 within the requested limit", () => {

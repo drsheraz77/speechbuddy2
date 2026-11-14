@@ -17,6 +17,8 @@ describe("preview service-worker cache safety", () => {
     expect(serviceWorkerSource).toContain('"/stories"');
     expect(serviceWorkerSource).toContain('"/word-paths"');
     expect(serviceWorkerSource).toContain('"/daily-practice"');
+    expect(serviceWorkerSource).toContain('"/target-sound-path"');
+    expect(serviceWorkerSource).toContain('"/communication-supports"');
     expect(serviceWorkerSource).toContain('event.request.mode === "navigate"');
     expect(serviceWorkerSource).toContain('caches.match(event.request)');
   });

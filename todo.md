@@ -321,7 +321,8 @@
 
 ### www Provider Discovery
 
-- [ ] Identify the current authoritative DNS provider for speechbuddy.org and confirm the account where its DNS can be edited
+- [x] Identify the current authoritative DNS provider for speechbuddy.org: Spaceship nameservers `launch1.spaceship.net` and `launch2.spaceship.net`
+- [ ] Confirm the publisher account where the Spaceship DNS can be edited
 - [x] Provide registrar or DNS-provider-specific www setup steps without relying on Cloudflare access
 
 ## Native Tablet Layout & Google Play Screenshots
