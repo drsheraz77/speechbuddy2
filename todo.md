@@ -47,6 +47,11 @@
 - [x] Keep the primary child action first and make groups keyboard-accessible
 - [x] Preserve all existing destinations and add navigation regression coverage
 
+## Audit Fix Batch 1: Startup Resilience and Learning Progression
+- [x] Add a visible startup/loading state with retry and offline fallback when the app shell stalls
+- [x] Add a parent-controlled target-sound progression map from establishment through conversation
+- [x] Add regression tests for startup fallback and progression route/content markers
+
 ## Database Schema
 - [x] Add `streakMilestones` table (userId, milestone, awardedAt)
 - [x] Add `rewardItems` table (id, name, type, cost, emoji/theme data)

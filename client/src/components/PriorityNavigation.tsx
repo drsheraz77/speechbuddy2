@@ -17,6 +17,7 @@ const GROUPS: NavigationGroup[] = [
     items: [
       { href: "/exercises", icon: "🎯", label: "Exercises", description: "Short practice activities" },
       { href: "/practice", icon: "🗣️", label: "Target Sound Practice", description: "Practise selected sounds" },
+      { href: "/target-sound-path", icon: "🧭", label: "Target Sound Path", description: "Move from sounds to conversation" },
       { href: "/video-modeling", icon: "🎬", label: "Sing-Along Videos", description: "Watch and join in" },
       { href: "/communication-supports", icon: "🧩", label: "Communication Supports", description: "Pictures, choices, and routines" },
     ],

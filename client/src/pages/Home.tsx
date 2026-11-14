@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { DonationModal } from "@/components/DonationModal";
 import PriorityNavigation from "@/components/PriorityNavigation";
+import StartupState from "@/components/StartupState";
 
 const HOME_DOCUMENT_TITLE = "SpeechBuddy | Parent-Guided Speech Practice for Kids";
 
@@ -67,15 +68,7 @@ export default function Home() {
   };
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-purple-100 to-white">
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-          className="w-10 h-10 border-4 border-purple-400 border-t-transparent rounded-full"
-        />
-      </div>
-    );
+    return <StartupState />;
   }
 
   return (

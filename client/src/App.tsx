@@ -29,8 +29,11 @@ import AiDisclaimer from "./pages/AiDisclaimer";
 import ContactUs from "./pages/ContactUs";
 import Achievements from "./pages/Achievements";
 import CommunicationSupports from "./pages/CommunicationSupports";
+import TargetSoundPath from "./pages/TargetSoundPath";
 import { applyAccessibilityPreferences } from "@/lib/localPractice";
-import { useEffect } from "react";
+import { useAuth } from "@/_core/hooks/useAuth";
+import StartupState from "@/components/StartupState";
+import { useEffect, useState } from "react";
 
 function Router() {
   return (
@@ -48,6 +51,7 @@ function Router() {
       <Route path="/contact" component={ContactUs} />
       <Route path="/achievements" component={Achievements} />
       <Route path="/communication-supports" component={CommunicationSupports} />
+      <Route path="/target-sound-path" component={TargetSoundPath} />
       <Route path="/parent" component={LocalPracticeProgress} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/donate/success" component={DonationSuccess} />
@@ -67,12 +71,26 @@ function Router() {
 }
 
 function App() {
+  const { loading: authLoading } = useAuth();
+  const [startupStalled, setStartupStalled] = useState(false);
+
+  useEffect(() => {
+    if (!authLoading) {
+      setStartupStalled(false);
+      return;
+    }
+    const timeout = window.setTimeout(() => setStartupStalled(true), 8_000);
+    return () => window.clearTimeout(timeout);
+  }, [authLoading]);
+
   useEffect(() => {
     applyAccessibilityPreferences();
     const sync = (event: StorageEvent) => { if (event.key === "speechbuddy_local_practice_v1") applyAccessibilityPreferences(); };
     window.addEventListener("storage", sync);
     return () => window.removeEventListener("storage", sync);
   }, []);
+
+  if (authLoading) return <StartupState stalled={startupStalled} />;
 
   return (
     <ErrorBoundary>
