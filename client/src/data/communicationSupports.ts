@@ -1,16 +1,46 @@
-export type SupportToolId = "picture-cards" | "visual-schedule" | "first-then" | "choice-board" | "gesture-prompts";
+export type SupportToolId = "picture-cards" | "visual-schedule" | "first-then" | "choice-board" | "gesture-prompts" | "communication-board";
 
 export type PictureCard = { id: string; label: string; emoji: string; prompt: string };
 export type InterestPack = { id: string; title: string; emoji: string; description: string; cards: PictureCard[] };
 export type CommunicationLevel = "single-words" | "two-word-phrases" | "short-sentences" | "conversation-story";
 
 export const SUPPORT_TOOLS: Array<{ id: SupportToolId; title: string; emoji: string; description: string }> = [
+  { id: "communication-board", title: "Communication board", emoji: "🗣️", description: "Build a message with core words and voice output." },
   { id: "picture-cards", title: "Picture cards", emoji: "🖼️", description: "Point, name, or choose a picture." },
   { id: "visual-schedule", title: "Visual schedule", emoji: "🗓️", description: "See what happens first, next, and last." },
   { id: "first-then", title: "First / Then", emoji: "➡️", description: "Make the next step easier to understand." },
   { id: "choice-board", title: "Choice board", emoji: "☝️", description: "Offer two or more clear choices." },
   { id: "gesture-prompts", title: "Gesture prompts", emoji: "🤲", description: "Pair simple movements with words." },
 ];
+
+export type CommunicationBoardItem = { id: string; label: string; emoji: string; category: string };
+
+export const CORE_WORD_CATEGORIES: Array<{ id: string; title: string; items: CommunicationBoardItem[] }> = [
+  { id: "core", title: "Core words", items: [
+    { id: "i", label: "I", emoji: "🙋", category: "core" }, { id: "want", label: "want", emoji: "🤲", category: "core" },
+    { id: "more", label: "more", emoji: "➕", category: "core" }, { id: "go", label: "go", emoji: "➡️", category: "core" },
+    { id: "stop", label: "stop", emoji: "🛑", category: "core" }, { id: "help", label: "help", emoji: "🆘", category: "core" },
+    { id: "like", label: "like", emoji: "💛", category: "core" }, { id: "not", label: "not", emoji: "🚫", category: "core" },
+  ] },
+  { id: "people", title: "People", items: [
+    { id: "me", label: "me", emoji: "🙂", category: "people" }, { id: "you", label: "you", emoji: "👋", category: "people" },
+    { id: "friend", label: "friend", emoji: "🧒", category: "people" }, { id: "family", label: "family", emoji: "👨‍👩‍👧", category: "people" },
+  ] },
+  { id: "feelings", title: "Feelings", items: [
+    { id: "happy", label: "happy", emoji: "😊", category: "feelings" }, { id: "sad", label: "sad", emoji: "😢", category: "feelings" },
+    { id: "tired", label: "tired", emoji: "😴", category: "feelings" }, { id: "finished", label: "finished", emoji: "✅", category: "feelings" },
+  ] },
+  { id: "places", title: "Places", items: [
+    { id: "home", label: "home", emoji: "🏠", category: "places" }, { id: "school", label: "school", emoji: "🎒", category: "places" },
+    { id: "outside", label: "outside", emoji: "🌳", category: "places" }, { id: "bathroom", label: "bathroom", emoji: "🚻", category: "places" },
+  ] },
+];
+
+export const COMMUNICATION_BOARD_CATEGORIES = CORE_WORD_CATEGORIES.map(({ id, title }) => ({ id, title }));
+
+export function phraseText(items: CommunicationBoardItem[]) {
+  return items.map((item) => item.label).join(" ");
+}
 
 export const COMMUNICATION_LEVELS: Array<{ id: CommunicationLevel; label: string; description: string }> = [
   { id: "single-words", label: "Single words", description: "Name or point to one idea." },

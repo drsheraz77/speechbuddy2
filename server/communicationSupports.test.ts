@@ -10,7 +10,7 @@ const nav = readFileSync(resolve(root, "client/src/components/PriorityNavigation
 
 describe("visual communication supports and interest packs", () => {
   it("contains all requested support tools and seven interest packs", () => {
-    expect(SUPPORT_TOOLS.map((tool) => tool.id)).toEqual(["picture-cards", "visual-schedule", "first-then", "choice-board", "gesture-prompts"]);
+    expect(SUPPORT_TOOLS.map((tool) => tool.id)).toEqual(["communication-board", "picture-cards", "visual-schedule", "first-then", "choice-board", "gesture-prompts"]);
     expect(INTEREST_PACKS).toHaveLength(7);
     expect(INTEREST_PACKS.map((pack) => pack.id)).toEqual(["vehicles", "animals", "food", "family", "playground", "bedtime", "school"]);
     expect(INTEREST_PACKS.every((pack) => pack.cards.length >= 4)).toBe(true);

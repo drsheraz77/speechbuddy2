@@ -52,6 +52,12 @@
 - [x] Add a parent-controlled target-sound progression map from establishment through conversation
 - [x] Add regression tests for startup fallback and progression route/content markers
 
+## Audit Fix Batch 2: Communication Access and Parent Handoff
+- [x] Add a standalone speech-generating communication board with core words, categories, phrase building, and local voice output
+- [x] Keep communication access separate from speech practice and make the parent-controlled, non-diagnostic boundary visible
+- [x] Add a parent-authored clinician handoff shortcut from the target path with target, context, observation, preference, and date fields
+- [x] Add regression tests for communication-board privacy, phrase behavior, and handoff safety wording
+
 ## Database Schema
 - [x] Add `streakMilestones` table (userId, milestone, awardedAt)
 - [x] Add `rewardItems` table (id, name, type, cost, emoji/theme data)

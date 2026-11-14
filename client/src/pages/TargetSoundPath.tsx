@@ -2,14 +2,30 @@ import { Link } from "wouter";
 import { useMemo, useState } from "react";
 import { OfflineStatus } from "@/components/OfflineStatus";
 import { getActiveChild, readLocalPracticeState } from "@/lib/localPractice";
-import { isSelectedProgressionStep, progressionLabel, TARGET_PROGRESSION } from "@/data/targetProgression";
+import { buildTargetPathHandoff, isSelectedProgressionStep, progressionLabel, TARGET_PROGRESSION } from "@/data/targetProgression";
 
 export default function TargetSoundPath() {
   const state = readLocalPracticeState();
   const child = getActiveChild(state);
   const [targetIndex, setTargetIndex] = useState(0);
+  const [context, setContext] = useState("Target Sound Path");
+  const [observation, setObservation] = useState("");
+  const [preference, setPreference] = useState("");
+  const [handoffStatus, setHandoffStatus] = useState("");
   const target = child?.targets[targetIndex] ?? child?.targets[0];
   const path = useMemo(() => TARGET_PROGRESSION, []);
+
+  const copyHandoff = async () => {
+    if (!target) return;
+    const note = buildTargetPathHandoff({ target, context, observation, preference, date: new Date().toLocaleDateString() });
+    try {
+      if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+      await navigator.clipboard.writeText(note);
+      setHandoffStatus("Draft copied. Please review it with a qualified professional before sharing.");
+    } catch {
+      setHandoffStatus("Copy is not available in this browser. The draft stays on this device.");
+    }
+  };
 
   if (!child || !target) {
     return (
@@ -46,6 +62,7 @@ export default function TargetSoundPath() {
           <ol className="mt-6 space-y-3">{path.map((step, index) => { const selected = isSelectedProgressionStep(step, target); return <li key={step.id} className={`rounded-2xl border p-4 ${selected ? "border-purple-400 bg-purple-50" : "border-gray-100 bg-gray-50"}`}><div className="flex items-start gap-3"><span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-lg ${selected ? "bg-purple-600 text-white" : "bg-white"}`} aria-hidden="true">{step.cue}</span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><p className="font-black text-gray-900">{index + 1}. {step.title}</p>{selected && <span className="rounded-full bg-purple-200 px-2 py-0.5 text-[11px] font-black text-purple-900">Parent selected</span>}</div><p className="mt-1 text-sm leading-5 text-gray-600">{step.description}</p><Link href={step.href} className="mt-3 inline-flex min-h-10 items-center rounded-xl bg-white px-3 py-2 text-xs font-black text-purple-800 shadow-sm ring-1 ring-purple-200">Open this practice →</Link></div></div></li>; })}</ol>
         </section>
         <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm leading-6 text-amber-950"><p className="font-black">A gentle reminder for adults</p><p className="mt-1">The path shows practice contexts, not developmental milestones. Completion, badges, and moving between steps do not measure speech accuracy or diagnose a communication difference. Ask an SLP for individualized target selection and feedback.</p></section>
+        <section className="rounded-3xl border border-blue-200 bg-blue-50 p-5 shadow-sm" aria-labelledby="handoff-title"><p className="text-xs font-black uppercase tracking-widest text-blue-700">Parent-authored draft</p><h2 id="handoff-title" className="mt-1 text-xl font-black text-blue-950">Prepare a clinician handoff</h2><p className="mt-2 text-sm leading-6 text-blue-900">Add what happened at home, what activity you used, and how your child preferred to communicate. This is a draft for professional review, not an assessment.</p><div className="mt-4 grid gap-3"><label className="text-sm font-black text-blue-950">Activity or context<input value={context} onChange={(event) => setContext(event.target.value)} maxLength={120} className="mt-1 min-h-11 w-full rounded-xl border border-blue-200 bg-white px-3 font-normal" /></label><label className="text-sm font-black text-blue-950">Parent observation<textarea value={observation} onChange={(event) => setObservation(event.target.value)} maxLength={500} rows={3} placeholder="For example: chose the car card and pointed before the adult model." className="mt-1 w-full rounded-xl border border-blue-200 bg-white p-3 font-normal" /></label><label className="text-sm font-black text-blue-950">Communication preference noticed<textarea value={preference} onChange={(event) => setPreference(event.target.value)} maxLength={300} rows={2} placeholder="Pointing, gesture, picture, device, sound, words, or something else." className="mt-1 w-full rounded-xl border border-blue-200 bg-white p-3 font-normal" /></label></div><button type="button" onClick={copyHandoff} className="mt-4 min-h-12 rounded-2xl bg-blue-700 px-4 py-3 text-sm font-black text-white transition-transform active:scale-95">Copy parent draft</button>{handoffStatus && <p role="status" className="mt-3 rounded-xl bg-white p-3 text-xs font-bold text-blue-950">{handoffStatus}</p>}<p className="mt-3 text-xs leading-5 text-blue-900">The draft contains the selected target, date, context, parent observation, and communication preference only. It does not include audio, transcripts, scores, diagnosis, or a child name.</p></section>
         <div className="flex flex-wrap gap-3"><Link href="/practice" className="rounded-2xl bg-pink-500 px-4 py-3 font-black text-white">Start target practice</Link><Link href="/dashboard" className="rounded-2xl border border-purple-200 bg-white px-4 py-3 font-black text-purple-800">View dashboard</Link></div>
       </div>
     </main>

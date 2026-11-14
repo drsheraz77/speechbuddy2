@@ -26,3 +26,21 @@ export function progressionLabel(target: TargetSelection) {
 export function isSelectedProgressionStep(step: ProgressionStep, target: TargetSelection) {
   return step.level === target.level || (step.id === "establish" && target.level === "words");
 }
+
+export function buildTargetPathHandoff(input: {
+  target: TargetSelection;
+  context: string;
+  observation: string;
+  preference: string;
+  date: string;
+}) {
+  return [
+    "SpeechBuddy parent-authored home-practice draft",
+    "Not an assessment, diagnosis, automated score, or clinician-authored report. Please review and correct before use.",
+    `Date: ${input.date || "Not recorded"}`,
+    `Selected target: /${input.target.phoneme}/, ${input.target.position} position, parent-selected ${input.target.level} level.`,
+    `Context/activity: ${input.context || "Not recorded"}`,
+    `Parent observation: ${input.observation || "Not recorded"}`,
+    `Child communication preference noticed by parent: ${input.preference || "Not recorded"}`,
+  ].join("\n");
+}
