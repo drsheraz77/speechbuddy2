@@ -9,6 +9,26 @@ export const ANDROID_APP_RELEASE = {
 
 const SEEN_VERSION_KEY = "speechbuddy_android_release_seen_v1";
 
+function SpeechBuddyAppIcon() {
+  return (
+    <svg viewBox="0 0 48 48" className="h-11 w-11 rounded-2xl shadow-sm" role="img" aria-label="SpeechBuddy app icon">
+      <defs>
+        <linearGradient id="speechbuddy-icon-gradient" x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#7c3aed" />
+          <stop offset="1" stopColor="#ec4899" />
+        </linearGradient>
+      </defs>
+      <rect width="48" height="48" rx="14" fill="url(#speechbuddy-icon-gradient)" />
+      <circle cx="24" cy="25" r="13" fill="#fbbf24" />
+      <path d="M12 18 16 9l7 7M36 18l-4-9-7 7" fill="#f59e0b" />
+      <circle cx="19" cy="24" r="2.5" fill="#3b176d" />
+      <circle cx="29" cy="24" r="2.5" fill="#3b176d" />
+      <path d="m21 30 3-3 3 3-3 3z" fill="#f97316" />
+      <path d="M17 36c4 3 10 3 14 0" fill="none" stroke="#3b176d" strokeLinecap="round" strokeWidth="2" />
+    </svg>
+  );
+}
+
 function readSeenVersion() {
   if (typeof window === "undefined") return null;
   try {
@@ -42,9 +62,7 @@ export default function AppDownloadBanner() {
   return (
     <section className="rounded-3xl border border-purple-100 bg-white p-5 shadow-md" aria-labelledby="android-app-title">
       <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-purple-100 text-2xl" aria-hidden="true">
-          📱
-        </div>
+        <div className="shrink-0" aria-hidden="true"><SpeechBuddyAppIcon /></div>
         <div className="min-w-0 flex-1">
           <h2 id="android-app-title" className="text-lg font-black text-gray-800">Take SpeechBuddy with you</h2>
           <p className="mt-1 text-sm text-gray-600">
@@ -69,7 +87,7 @@ export default function AppDownloadBanner() {
       </div>
 
       {showNotice && (
-        <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-3" role="status" aria-live="polite">
+        <div className="app-update-slide-in mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-3" role="status" aria-live="polite">
           <p className="text-sm font-bold text-amber-900">New Android release available</p>
           <p className="mt-1 text-xs leading-relaxed text-amber-800">
             Open Google Play to install or update to version {ANDROID_APP_RELEASE.version}. Future app releases will appear here when this version number is updated.

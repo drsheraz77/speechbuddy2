@@ -21,6 +21,12 @@ describe("Android download and update notice", () => {
     expect(banner).toContain("Not now");
   });
 
+  it("includes a recognizable branded icon and a reduced-motion-safe slide-in class", () => {
+    expect(banner).toContain('aria-label="SpeechBuddy app icon"');
+    expect(banner).toContain("app-update-slide-in");
+    expect(readFileSync(resolve(root, "client/src/index.css"), "utf8")).toContain("prefers-reduced-motion: reduce");
+  });
+
   it("places the download panel on the homepage", () => {
     expect(home).toContain('import AppDownloadBanner from "@/components/AppDownloadBanner";');
     expect(home).toContain("<AppDownloadBanner />");
