@@ -391,6 +391,13 @@
 - [x] Build or package the new Google Play release artifact without credentials
 - [x] Deferred: build signed v1.3.0 App Bundle pending the existing private upload key and Android build environment
 
+## Website Android App Download and Updates
+
+- [x] Add a visible Android app download panel linking to the official Google Play listing
+- [x] Show the current native app version and explain that Play Store manages updates
+- [x] Add a dismissible update notice that can be activated when the native version changes
+- [x] Add regression coverage for the download link, version wording, and update notice privacy boundary
+
 ## Cross-Platform Exercise Catalogue Expansion
 
 - [x] Audit the current web exercise sections and Android practice sets for aligned expansion opportunities

@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { DonationModal } from "@/components/DonationModal";
 import PriorityNavigation from "@/components/PriorityNavigation";
 import StartupState from "@/components/StartupState";
+import AppDownloadBanner from "@/components/AppDownloadBanner";
 
 const HOME_DOCUMENT_TITLE = "SpeechBuddy | Parent-Guided Speech Practice for Kids";
 
@@ -171,6 +172,8 @@ export default function Home() {
               </div>
             </motion.div>
           )}
+
+          <AppDownloadBanner />
 
           {/* ── Streak Counter ── */}
           <StreakCounter streak={displayStreak} streakFreezeActive={displayFreezeActive} />
