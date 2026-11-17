@@ -13,15 +13,19 @@ const targetSoundBank = JSON.parse(readFileSync(resolve(root, "client/src/data/t
 
 function entryCount(source: string, name: string) {
   const block = source.match(new RegExp(`const ${name}:[^=]*= \\[([\\s\\S]*?)\\n\\];`))?.[1] ?? "";
-  return (block.match(/\{ (?:word|sentence|text):/g) ?? []).length;
+  return (block.match(/^(?:    word:|  \{ (?:word|sentence|text):)/gm) ?? []).length;
 }
 
 describe("expanded exercise catalogues", () => {
-  it("keeps every web exercise section stocked with at least twelve activities", () => {
-    expect(entryCount(exercisesPage, "RHYMING_ROUNDS")).toBeGreaterThanOrEqual(18);
-    expect(entryCount(exercisesPage, "SENTENCES")).toBeGreaterThanOrEqual(30);
-    expect(entryCount(exercisesPage, "TWISTERS")).toBeGreaterThanOrEqual(20);
-    expect(entryCount(exercisesPage, "PICTURES")).toBeGreaterThanOrEqual(32);
+  it("keeps every web exercise section stocked after the 100-item expansion", () => {
+    const counts = {
+      rhyming: entryCount(exercisesPage, "RHYMING_ROUNDS"),
+      sentences: entryCount(exercisesPage, "SENTENCES"),
+      twisters: entryCount(exercisesPage, "TWISTERS"),
+      pictures: entryCount(exercisesPage, "PICTURES"),
+    };
+    expect(counts).toEqual({ rhyming: 44, sentences: 55, twisters: 45, pictures: 57 });
+    expect(Object.values(counts).reduce((total, count) => total + count, 0)).toBe(201);
   });
 
   it("keeps an editable local target-sound bank with clear short-list notices", () => {

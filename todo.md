@@ -773,3 +773,10 @@
 
 - [x] Create a BabblyBloom: Speech Friend feature graphic as a 1024 × 500 PNG or JPEG under 15 MB
 - [x] Verify the feature graphic’s dimensions and file size before delivery
+
+## 100 New Interactive Exercises
+- [x] Add 25 new rhyming-pair rounds
+- [x] Add 25 new sentence-repetition prompts across levels
+- [x] Add 25 new graduated tongue-twister activities
+- [x] Add 25 new picture-naming cards across interest categories
+- [x] Update exact catalogue counts and run focused plus full tests
