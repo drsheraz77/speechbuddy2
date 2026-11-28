@@ -17,15 +17,15 @@ function entryCount(source: string, name: string) {
 }
 
 describe("expanded exercise catalogues", () => {
-  it("keeps every web exercise section stocked after the 100-item expansion", () => {
+  it("keeps every web exercise section stocked after the 140-item expansion", () => {
     const counts = {
       rhyming: entryCount(exercisesPage, "RHYMING_ROUNDS"),
       sentences: entryCount(exercisesPage, "SENTENCES"),
       twisters: entryCount(exercisesPage, "TWISTERS"),
       pictures: entryCount(exercisesPage, "PICTURES"),
     };
-    expect(counts).toEqual({ rhyming: 44, sentences: 55, twisters: 45, pictures: 57 });
-    expect(Object.values(counts).reduce((total, count) => total + count, 0)).toBe(201);
+    expect(counts).toEqual({ rhyming: 54, sentences: 65, twisters: 55, pictures: 67 });
+    expect(Object.values(counts).reduce((total, count) => total + count, 0)).toBe(241);
   });
 
   it("keeps an editable local target-sound bank with clear short-list notices", () => {

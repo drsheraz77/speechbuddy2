@@ -780,3 +780,10 @@
 - [x] Add 25 new graduated tongue-twister activities
 - [x] Add 25 new picture-naming cards across interest categories
 - [x] Update exact catalogue counts and run focused plus full tests
+
+## 40 More Interactive Exercises
+- [x] Add 10 new rhyming-pair rounds
+- [x] Add 10 new sentence-repetition prompts across levels
+- [x] Add 10 new graduated tongue-twister activities
+- [x] Add 10 new picture-naming cards across interest categories
+- [x] Update catalogue counts and run focused plus full tests
