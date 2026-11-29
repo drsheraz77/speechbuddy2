@@ -52,4 +52,14 @@ describe("audited exercise flows", () => {
     expect(exercisesSource).toContain("picture_interest_pack_selected");
     expect(exercisesSource).toContain("SessionProgress current={idx + 1}");
   });
+
+  it("provides local search, category filters, and a no-results recovery state", () => {
+    expect(exercisesSource).toContain('id="exercise-search"');
+    expect(exercisesSource).toContain("Search exercises");
+    expect(exercisesSource).toContain("Filter exercise categories");
+    expect(exercisesSource).toContain("aria-pressed={exerciseFilter === value}");
+    expect(exercisesSource).toContain("Showing {visibleExerciseCards.length} of {EXERCISE_CARDS.length} exercise categories");
+    expect(exercisesSource).toContain("No exercise categories found");
+    expect(exercisesSource).toContain("Reset search");
+  });
 });

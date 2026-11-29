@@ -794,3 +794,9 @@
 - [x] Add 5 new graduated tongue-twister activities
 - [x] Add 5 new picture-naming cards across interest categories
 - [x] Update catalogue counts and run focused plus full tests
+
+## Exercise Search and Category Filters
+- [x] Add a local search bar for exercise titles and descriptions
+- [x] Add accessible category filter controls for all four exercise sections
+- [x] Add an empty state when no exercise categories match the search
+- [x] Add regression coverage for search and filter UI markers

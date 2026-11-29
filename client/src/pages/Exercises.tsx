@@ -816,6 +816,8 @@ export default function Exercises() {
   const { isAuthenticated } = useAuth();
   const [activeExercise, setActiveExercise] = useState<ExerciseType>("hub");
   const [guestCompletedKeys, setGuestCompletedKeys] = useState<ExerciseProgressKey[]>([]);
+  const [exerciseSearch, setExerciseSearch] = useState("");
+  const [exerciseFilter, setExerciseFilter] = useState<"all" | ExerciseProgressKey>("all");
   const progressQuery = trpc.exerciseProgress.get.useQuery(undefined, { enabled: isAuthenticated });
 
   useEffect(() => {
@@ -845,6 +847,12 @@ export default function Exercises() {
     ? (progressQuery.data?.completedKeys ?? [])
     : guestCompletedKeys;
   const completedCount = EXERCISE_PROGRESS_KEYS.filter((key) => completedKeys.includes(key)).length;
+  const normalizedExerciseSearch = exerciseSearch.trim().toLowerCase();
+  const visibleExerciseCards = EXERCISE_CARDS.filter((card) => {
+    const matchesFilter = exerciseFilter === "all" || card.id === exerciseFilter;
+    const matchesSearch = !normalizedExerciseSearch || `${card.title} ${card.description}`.toLowerCase().includes(normalizedExerciseSearch);
+    return matchesFilter && matchesSearch;
+  });
 
   const markComplete = (exerciseKey: ExerciseProgressKey) => {
     const localChild = getActiveChild(readLocalPracticeState());
@@ -919,8 +927,64 @@ export default function Exercises() {
                 </div>
               </div>
               <p className="text-center text-slate-500 text-sm font-semibold">Choose a short practice set to begin:</p>
+              <div className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm space-y-3" aria-label="Find an exercise">
+                <label htmlFor="exercise-search" className="sr-only">Search exercises</label>
+                <div className="relative">
+                  <span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-lg text-violet-500">⌕</span>
+                  <input
+                    id="exercise-search"
+                    type="search"
+                    value={exerciseSearch}
+                    onChange={(event) => setExerciseSearch(event.target.value)}
+                    placeholder="Search exercises…"
+                    className="w-full rounded-xl border border-violet-100 bg-violet-50/40 py-3 pl-10 pr-10 text-sm font-semibold text-slate-900 outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-200"
+                  />
+                  {exerciseSearch && (
+                    <button
+                      type="button"
+                      onClick={() => setExerciseSearch("")}
+                      aria-label="Clear exercise search"
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-lg px-2 py-1 text-sm font-black text-violet-600 hover:bg-violet-100"
+                    >
+                      ×
+                    </button>
+                  )}
+                </div>
+                <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter exercise categories">
+                  {([
+                    ["all", "All"],
+                    ["rhyming", "Rhyming"],
+                    ["sentences", "Sentences"],
+                    ["twisters", "Twisters"],
+                    ["pictures", "Pictures"],
+                  ] as const).map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      aria-pressed={exerciseFilter === value}
+                      onClick={() => setExerciseFilter(value)}
+                      className={`shrink-0 rounded-full px-3 py-2 text-xs font-black transition active:scale-95 ${exerciseFilter === value ? "bg-violet-600 text-white shadow-sm" : "bg-violet-50 text-violet-700 hover:bg-violet-100"}`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <p className="text-xs font-semibold text-slate-500" aria-live="polite">
+                  Showing {visibleExerciseCards.length} of {EXERCISE_CARDS.length} exercise categories
+                </p>
+              </div>
+              {visibleExerciseCards.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-violet-200 bg-violet-50/50 p-6 text-center" role="status">
+                  <p className="text-2xl" aria-hidden="true">🔎</p>
+                  <p className="mt-2 font-black text-slate-800">No exercise categories found</p>
+                  <p className="mt-1 text-sm text-slate-500">Try a different word or choose All.</p>
+                  <button type="button" onClick={() => { setExerciseSearch(""); setExerciseFilter("all"); }} className="mt-3 rounded-xl bg-violet-600 px-4 py-2 text-xs font-black text-white active:scale-95 transition-transform">
+                    Reset search
+                  </button>
+                </div>
+              ) : (
               <div className="grid grid-cols-1 gap-4">
-                {EXERCISE_CARDS.map((card, i) => (
+                {visibleExerciseCards.map((card, i) => (
                   <motion.button
                     key={card.id}
                     initial={{ opacity: 0, y: 16 }}
@@ -951,6 +1015,7 @@ export default function Exercises() {
                   </motion.button>
                 ))}
               </div>
+              )}
 
               {/* Link to Voice Practice */}
               <div className="bg-white rounded-2xl border border-purple-100 shadow-sm p-4 flex items-center gap-3">
