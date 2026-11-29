@@ -800,3 +800,9 @@
 - [x] Add accessible category filter controls for all four exercise sections
 - [x] Add an empty state when no exercise categories match the search
 - [x] Add regression coverage for search and filter UI markers
+
+## Exercise Difficulty Filter
+- [x] Add Easy, Medium, and Hard difficulty options to the exercise hub
+- [x] Map each exercise section to its available difficulty levels
+- [x] Combine difficulty filtering with existing search and category filters
+- [x] Add regression coverage for difficulty filter accessibility and behavior markers

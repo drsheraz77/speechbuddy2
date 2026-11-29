@@ -62,4 +62,17 @@ describe("audited exercise flows", () => {
     expect(exercisesSource).toContain("No exercise categories found");
     expect(exercisesSource).toContain("Reset search");
   });
+
+  it("provides easy, medium, and hard difficulty filters for age-appropriate discovery", () => {
+    expect(exercisesSource).toContain('type DifficultyLevel = "Easy" | "Medium" | "Hard"');
+    expect(exercisesSource).toContain("difficultyLevels");
+    expect(exercisesSource).toContain('aria-label="Filter exercise difficulty"');
+    expect(exercisesSource).toContain('"all", "All levels"');
+    expect(exercisesSource).toContain('"Easy", "Easy"');
+    expect(exercisesSource).toContain('"Medium", "Medium"');
+    expect(exercisesSource).toContain('"Hard", "Hard"');
+    expect(exercisesSource).toContain("aria-pressed={difficultyFilter === value}");
+    expect(exercisesSource).toContain("matchesDifficulty");
+    expect(exercisesSource).toContain('setDifficultyFilter("all")');
+  });
 });

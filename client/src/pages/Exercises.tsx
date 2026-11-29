@@ -16,6 +16,7 @@ import { Link } from "wouter";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 type ExerciseType = "hub" | "rhyming" | "sentences" | "twisters" | "pictures";
+type DifficultyLevel = "Easy" | "Medium" | "Hard";
 
 const EXERCISE_PROGRESS_KEYS = ["rhyming", "sentences", "twisters", "pictures"] as const;
 type ExerciseProgressKey = (typeof EXERCISE_PROGRESS_KEYS)[number];
@@ -767,6 +768,7 @@ function PictureExercise({ onBack, onComplete }: { onBack: () => void; onComplet
 const EXERCISE_CARDS = [
   {
     id: "rhyming" as ExerciseType,
+    difficultyLevels: ["Easy", "Medium"] as DifficultyLevel[],
     title: "Rhyming Pairs",
     emoji: "🎵",
     description: "Tap all the words that rhyme with the target word.",
@@ -778,6 +780,7 @@ const EXERCISE_CARDS = [
   },
   {
     id: "sentences" as ExerciseType,
+    difficultyLevels: ["Easy", "Medium", "Hard"] as DifficultyLevel[],
     title: "Sentence Repetition",
     emoji: "💬",
     description: "Read a sentence out loud and practise saying it clearly.",
@@ -789,6 +792,7 @@ const EXERCISE_CARDS = [
   },
   {
     id: "twisters" as ExerciseType,
+    difficultyLevels: ["Easy", "Medium", "Hard"] as DifficultyLevel[],
     title: "Tongue Twisters",
     emoji: "🌀",
     description: "Say the tricky phrase 3 times fast without stumbling!",
@@ -800,6 +804,7 @@ const EXERCISE_CARDS = [
   },
   {
     id: "pictures" as ExerciseType,
+    difficultyLevels: ["Easy", "Medium"] as DifficultyLevel[],
     title: "Picture Naming",
     emoji: "🖼️",
     description: "Look at the picture, guess the word, then say it aloud.",
@@ -818,6 +823,7 @@ export default function Exercises() {
   const [guestCompletedKeys, setGuestCompletedKeys] = useState<ExerciseProgressKey[]>([]);
   const [exerciseSearch, setExerciseSearch] = useState("");
   const [exerciseFilter, setExerciseFilter] = useState<"all" | ExerciseProgressKey>("all");
+  const [difficultyFilter, setDifficultyFilter] = useState<"all" | DifficultyLevel>("all");
   const progressQuery = trpc.exerciseProgress.get.useQuery(undefined, { enabled: isAuthenticated });
 
   useEffect(() => {
@@ -850,8 +856,9 @@ export default function Exercises() {
   const normalizedExerciseSearch = exerciseSearch.trim().toLowerCase();
   const visibleExerciseCards = EXERCISE_CARDS.filter((card) => {
     const matchesFilter = exerciseFilter === "all" || card.id === exerciseFilter;
+    const matchesDifficulty = difficultyFilter === "all" || card.difficultyLevels.includes(difficultyFilter);
     const matchesSearch = !normalizedExerciseSearch || `${card.title} ${card.description}`.toLowerCase().includes(normalizedExerciseSearch);
-    return matchesFilter && matchesSearch;
+    return matchesFilter && matchesDifficulty && matchesSearch;
   });
 
   const markComplete = (exerciseKey: ExerciseProgressKey) => {
@@ -972,13 +979,31 @@ export default function Exercises() {
                 <p className="text-xs font-semibold text-slate-500" aria-live="polite">
                   Showing {visibleExerciseCards.length} of {EXERCISE_CARDS.length} exercise categories
                 </p>
+                <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter exercise difficulty">
+                  {([
+                    ["all", "All levels"],
+                    ["Easy", "Easy"],
+                    ["Medium", "Medium"],
+                    ["Hard", "Hard"],
+                  ] as const).map(([value, label]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      aria-pressed={difficultyFilter === value}
+                      onClick={() => setDifficultyFilter(value)}
+                      className={`shrink-0 rounded-full px-3 py-2 text-xs font-black transition active:scale-95 ${difficultyFilter === value ? "bg-amber-500 text-white shadow-sm" : "bg-amber-50 text-amber-800 hover:bg-amber-100"}`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
               </div>
               {visibleExerciseCards.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-violet-200 bg-violet-50/50 p-6 text-center" role="status">
                   <p className="text-2xl" aria-hidden="true">🔎</p>
                   <p className="mt-2 font-black text-slate-800">No exercise categories found</p>
                   <p className="mt-1 text-sm text-slate-500">Try a different word or choose All.</p>
-                  <button type="button" onClick={() => { setExerciseSearch(""); setExerciseFilter("all"); }} className="mt-3 rounded-xl bg-violet-600 px-4 py-2 text-xs font-black text-white active:scale-95 transition-transform">
+                  <button type="button" onClick={() => { setExerciseSearch(""); setExerciseFilter("all"); setDifficultyFilter("all"); }} className="mt-3 rounded-xl bg-violet-600 px-4 py-2 text-xs font-black text-white active:scale-95 transition-transform">
                     Reset search
                   </button>
                 </div>
