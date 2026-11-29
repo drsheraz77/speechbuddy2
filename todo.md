@@ -806,3 +806,11 @@
 - [x] Map each exercise section to its available difficulty levels
 - [x] Combine difficulty filtering with existing search and category filters
 - [x] Add regression coverage for difficulty filter accessibility and behavior markers
+
+
+## Age- and Development-Stage Difficulty Recommendations
+- [x] DB: No schema changes; use the existing local parent-selected age band
+- [x] Backend: No backend procedure; recommendation is local-only
+- [x] Frontend: Show a parent-controlled recommended difficulty on the Exercises hub with an override action
+- [x] Analytics: Track when a parent applies a recommended difficulty
+- [x] Vitest: Cover age-band mapping, recommendation markers, override behavior, and safety wording

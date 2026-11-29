@@ -75,4 +75,13 @@ describe("audited exercise flows", () => {
     expect(exercisesSource).toContain("matchesDifficulty");
     expect(exercisesSource).toContain('setDifficultyFilter("all")');
   });
+
+  it("offers a parent-controlled age-band recommendation without presenting it as an assessment", () => {
+    expect(exercisesSource).toContain("recommendedDifficultyForAgeBand");
+    expect(exercisesSource).toContain("saved {difficultyRecommendation.ageLabel} age band");
+    expect(exercisesSource).toContain("This suggestion is not a developmental assessment");
+    expect(exercisesSource).toContain("Use {difficultyRecommendation.level} suggestion");
+    expect(exercisesSource).toContain("exercise_difficulty_recommendation_applied");
+    expect(exercisesSource).toContain('href="/parent-practice"');
+  });
 });

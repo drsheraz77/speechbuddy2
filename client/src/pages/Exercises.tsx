@@ -7,7 +7,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { PronunciationButton } from "@/components/PronunciationButton";
 import { getLoginUrl } from "@/const";
 import { completeDailyChallenge, dailyChallengeForDate, dailyChallengeIsComplete, readDailyChallengeState, saveDailyChallengeState } from "@/data/dailyChallenge";
-import { getActiveChild, readLocalPracticeState } from "@/lib/localPractice";
+import { getActiveChild, readLocalPracticeState, type LocalChildProfile } from "@/lib/localPractice";
 import { trackEvent } from "@/lib/analytics";
 import { trpc } from "@/lib/trpc";
 import { motion, AnimatePresence } from "framer-motion";
@@ -17,7 +17,22 @@ import { Link } from "wouter";
 // ── Types ─────────────────────────────────────────────────────────────────────
 type ExerciseType = "hub" | "rhyming" | "sentences" | "twisters" | "pictures";
 type DifficultyLevel = "Easy" | "Medium" | "Hard";
+export type DifficultyRecommendation = { level: DifficultyLevel; ageLabel: string; rationale: string };
 
+/**
+ * Gives parents a gentle starting point from the profile's broad age band.
+ * This is not a developmental assessment: parents can override it at any time.
+ */
+export function recommendedDifficultyForAgeBand(ageBand: LocalChildProfile["ageBand"]): DifficultyRecommendation {
+  const recommendations: Record<LocalChildProfile["ageBand"], DifficultyRecommendation> = {
+    "under-3": { level: "Easy", ageLabel: "under 3", rationale: "Start with short, playful activities and plenty of repetition." },
+    "3-4": { level: "Easy", ageLabel: "ages 3–4", rationale: "Start with familiar words and simple prompts." },
+    "5-6": { level: "Medium", ageLabel: "ages 5–6", rationale: "Try a mix of familiar practice and a little extra challenge." },
+    "7-8": { level: "Medium", ageLabel: "ages 7–8", rationale: "Build confidence with medium activities, then adjust as needed." },
+    "9-plus": { level: "Hard", ageLabel: "ages 9+", rationale: "Try longer or more complex prompts when the child is comfortable." },
+  };
+  return recommendations[ageBand];
+}
 const EXERCISE_PROGRESS_KEYS = ["rhyming", "sentences", "twisters", "pictures"] as const;
 type ExerciseProgressKey = (typeof EXERCISE_PROGRESS_KEYS)[number];
 const GUEST_EXERCISE_PROGRESS_KEY = "speechbuddy_guest_exercise_completions";
@@ -820,6 +835,7 @@ const EXERCISE_CARDS = [
 export default function Exercises() {
   const { isAuthenticated } = useAuth();
   const [activeExercise, setActiveExercise] = useState<ExerciseType>("hub");
+  const [activeChild, setActiveChild] = useState(() => getActiveChild(readLocalPracticeState()));
   const [guestCompletedKeys, setGuestCompletedKeys] = useState<ExerciseProgressKey[]>([]);
   const [exerciseSearch, setExerciseSearch] = useState("");
   const [exerciseFilter, setExerciseFilter] = useState<"all" | ExerciseProgressKey>("all");
@@ -831,6 +847,11 @@ export default function Exercises() {
     if (requestedCategory && EXERCISE_PROGRESS_KEYS.includes(requestedCategory as ExerciseProgressKey)) {
       setActiveExercise(requestedCategory as ExerciseProgressKey);
     }
+  }, []);
+  useEffect(() => {
+    const syncActiveChild = () => setActiveChild(getActiveChild(readLocalPracticeState()));
+    window.addEventListener("storage", syncActiveChild);
+    return () => window.removeEventListener("storage", syncActiveChild);
   }, []);
   const utils = trpc.useUtils();
   const saveCompletion = trpc.exerciseProgress.complete.useMutation({
@@ -854,12 +875,21 @@ export default function Exercises() {
     : guestCompletedKeys;
   const completedCount = EXERCISE_PROGRESS_KEYS.filter((key) => completedKeys.includes(key)).length;
   const normalizedExerciseSearch = exerciseSearch.trim().toLowerCase();
+  const difficultyRecommendation = activeChild ? recommendedDifficultyForAgeBand(activeChild.ageBand) : null;
   const visibleExerciseCards = EXERCISE_CARDS.filter((card) => {
     const matchesFilter = exerciseFilter === "all" || card.id === exerciseFilter;
     const matchesDifficulty = difficultyFilter === "all" || card.difficultyLevels.includes(difficultyFilter);
     const matchesSearch = !normalizedExerciseSearch || `${card.title} ${card.description}`.toLowerCase().includes(normalizedExerciseSearch);
     return matchesFilter && matchesDifficulty && matchesSearch;
   });
+  const applyDifficultyRecommendation = () => {
+    if (!difficultyRecommendation) return;
+    setDifficultyFilter(difficultyRecommendation.level);
+    trackEvent("exercise_difficulty_recommendation_applied", {
+      age_band: activeChild?.ageBand,
+      recommended_difficulty: difficultyRecommendation.level,
+    });
+  };
 
   const markComplete = (exerciseKey: ExerciseProgressKey) => {
     const localChild = getActiveChild(readLocalPracticeState());
@@ -997,6 +1027,27 @@ export default function Exercises() {
                     </button>
                   ))}
                 </div>
+                {difficultyRecommendation ? (
+                  <div className="rounded-2xl border border-amber-200 bg-amber-50 p-3" aria-labelledby="difficulty-recommendation-title">
+                    <div className="flex items-start gap-3">
+                      <span aria-hidden="true" className="text-xl">🧭</span>
+                      <div className="min-w-0 flex-1">
+                        <p id="difficulty-recommendation-title" className="text-sm font-black text-amber-950">Suggested starting point for {activeChild?.firstName}</p>
+                        <p className="mt-1 text-xs leading-5 text-amber-900">Based on the saved {difficultyRecommendation.ageLabel} age band: <strong>{difficultyRecommendation.level}</strong>. {difficultyRecommendation.rationale}</p>
+                        <p className="mt-1 text-[11px] leading-5 text-amber-800">A parent decides what feels right. This suggestion is not a developmental assessment.</p>
+                        <button type="button" onClick={applyDifficultyRecommendation} aria-label={`Use the suggested ${difficultyRecommendation.level} difficulty`} className="mt-2 rounded-xl bg-amber-500 px-3 py-2 text-xs font-black text-white transition active:scale-95 hover:bg-amber-600">
+                          Use {difficultyRecommendation.level} suggestion
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="rounded-2xl border border-sky-200 bg-sky-50 p-3" aria-labelledby="difficulty-profile-title">
+                    <p id="difficulty-profile-title" className="text-sm font-black text-sky-950">Want a starting suggestion?</p>
+                    <p className="mt-1 text-xs leading-5 text-sky-900">A parent can save a broad age band in the child profile. SpeechBuddy will suggest a starting level, and you can always choose another.</p>
+                    <Link href="/parent-practice" className="mt-2 inline-block rounded-xl bg-sky-700 px-3 py-2 text-xs font-black text-white">Set up a child profile</Link>
+                  </div>
+                )}
               </div>
               {visibleExerciseCards.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-violet-200 bg-violet-50/50 p-6 text-center" role="status">
