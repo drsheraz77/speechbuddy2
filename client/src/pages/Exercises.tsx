@@ -243,6 +243,11 @@ const RHYMING_ROUNDS: { word: string; emoji: string; choices: { word: string; em
   { word: "log", emoji: "🪵", choices: [{ word: "dog", emoji: "🐶", correct: true }, { word: "frog", emoji: "🐸", correct: true }, { word: "kite", emoji: "🪁", correct: false }, { word: "cake", emoji: "🎂", correct: false }] },
   { word: "snow", emoji: "❄️", choices: [{ word: "go", emoji: "🏃", correct: true }, { word: "grow", emoji: "🌱", correct: true }, { word: "rain", emoji: "🌧️", correct: false }, { word: "fish", emoji: "🐟", correct: false }] },
   { word: "map", emoji: "🗺️", choices: [{ word: "cap", emoji: "🧢", correct: true }, { word: "tap", emoji: "🚰", correct: true }, { word: "moon", emoji: "🌙", correct: false }, { word: "tree", emoji: "🌳", correct: false }] },
+  { word: "bell", emoji: "🔔", choices: [{ word: "shell", emoji: "🐚", correct: true }, { word: "well", emoji: "🪣", correct: true }, { word: "kite", emoji: "🪁", correct: false }, { word: "fish", emoji: "🐟", correct: false }] },
+  { word: "cake", emoji: "🎂", choices: [{ word: "rake", emoji: "🧹", correct: true }, { word: "snake", emoji: "🐍", correct: true }, { word: "moon", emoji: "🌙", correct: false }, { word: "bus", emoji: "🚌", correct: false }] },
+  { word: "mouse", emoji: "🐭", choices: [{ word: "house", emoji: "🏠", correct: true }, { word: "blouse", emoji: "👚", correct: true }, { word: "star", emoji: "⭐", correct: false }, { word: "tree", emoji: "🌳", correct: false }] },
+  { word: "train", emoji: "🚂", choices: [{ word: "rain", emoji: "🌧️", correct: true }, { word: "chain", emoji: "⛓️", correct: true }, { word: "cup", emoji: "☕", correct: false }, { word: "dog", emoji: "🐶", correct: false }] },
+  { word: "seed", emoji: "🌱", choices: [{ word: "need", emoji: "🙋", correct: true }, { word: "feed", emoji: "🍽️", correct: true }, { word: "ball", emoji: "⚽", correct: false }, { word: "sun", emoji: "☀️", correct: false }] },
 ];
 
 // ── Sentence Repetition data ──────────────────────────────────────────────────
@@ -317,6 +322,11 @@ const SENTENCES: { sentence: string; emoji: string; level: "Easy" | "Medium" | "
   { sentence: "We carried warm soup carefully to the table.", emoji: "🍲", level: "Medium" },
   { sentence: "The playful puppy brought a slipper from the hallway.", emoji: "🐕", level: "Hard" },
   { sentence: "Before the picnic, our family packed fruit and water.", emoji: "🧺", level: "Hard" },
+  { sentence: "The puppy found my blue sock.", emoji: "🐶", level: "Easy" },
+  { sentence: "I can help put the toys away.", emoji: "🧸", level: "Easy" },
+  { sentence: "The bright kite danced above the park.", emoji: "🪁", level: "Medium" },
+  { sentence: "We made a cozy blanket fort together.", emoji: "🏕️", level: "Medium" },
+  { sentence: "The curious fox followed footprints through the snowy forest.", emoji: "🦊", level: "Hard" },
 ];
 
 // ── Tongue Twisters data ──────────────────────────────────────────────────────
@@ -381,6 +391,11 @@ const TWISTERS: { text: string; emoji: string; tip: string; level: "Easy" | "Med
   { text: "Nora notices nine noisy nests.", emoji: "🪺", tip: "Keep the /n/ sound steady and unhurried.", level: "Medium" },
   { text: "Charlie chops cheerful cherry chips.", emoji: "🍒", tip: "Start each /ch/ sound with a small, clear stop.", level: "Medium" },
   { text: "Great green dragons glide through glittering grass.", emoji: "🐉", tip: "Take small pauses between the /gr/ blends.", level: "Hard" },
+  { text: "Benny bakes big banana buns.", emoji: "🍌", tip: "Keep each /b/ sound gentle and clear.", level: "Easy" },
+  { text: "Tilly tells two tiny tales.", emoji: "📚", tip: "Tap the /t/ sound and leave a little space.", level: "Easy" },
+  { text: "Merry monkeys munch many mangoes.", emoji: "🐒", tip: "Close your lips gently for each /m/ sound.", level: "Medium" },
+  { text: "Sally sees seven sunny seashells.", emoji: "🐚", tip: "Keep the /s/ sound smooth without rushing.", level: "Medium" },
+  { text: "Crisp crackers crackle while clever crabs crawl.", emoji: "🦀", tip: "Practise the /cr/ blend slowly before joining the words.", level: "Hard" },
 ];
 
 // ── Picture Naming data ───────────────────────────────────────────────────────
@@ -457,6 +472,11 @@ const PICTURES: { word: string; emoji: string; hint: string; category: string }[
   { word: "cucumber", emoji: "🥒", hint: "A long, cool green vegetable", category: "Food" },
   { word: "doorbell", emoji: "🔔", hint: "A button that makes a sound at the front door", category: "Home" },
   { word: "globe", emoji: "🌍", hint: "A round model that shows the world", category: "School" },
+  { word: "octopus", emoji: "🐙", hint: "A sea animal with eight arms", category: "Animals" },
+  { word: "wagon", emoji: "🛒", hint: "A small vehicle you can pull or push", category: "Transport" },
+  { word: "pineapple", emoji: "🍍", hint: "A spiky fruit with sweet yellow fruit inside", category: "Food" },
+  { word: "toothpaste", emoji: "🦷", hint: "A paste used with a toothbrush", category: "Home" },
+  { word: "paintbrush", emoji: "🖌️", hint: "A tool used to spread paint", category: "School" },
 ];
 
 const PICTURE_CATEGORIES = ["All", ...Array.from(new Set(PICTURES.map((picture) => picture.category)))] as const;

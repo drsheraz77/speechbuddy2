@@ -814,3 +814,11 @@
 - [x] Frontend: Show a parent-controlled recommended difficulty on the Exercises hub with an override action
 - [x] Analytics: Track when a parent applies a recommended difficulty
 - [x] Vitest: Cover age-band mapping, recommendation markers, override behavior, and safety wording
+
+
+## 20 More Interactive Exercises — December Expansion
+- [x] Add 5 new rhyming-pair rounds
+- [x] Add 5 new sentence-repetition prompts across Easy, Medium, and Hard levels
+- [x] Add 5 new graduated tongue-twister activities
+- [x] Add 5 new picture-naming cards across animal, transport, food, home, and school packs
+- [x] Update exact catalogue counts and run focused plus full tests
