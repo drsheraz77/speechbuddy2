@@ -30,6 +30,16 @@ describe("audited exercise flows", () => {
     expect(pronunciationSource).toContain("Hear the ${contentType}");
   });
 
+  it("gives the newly added sentence and tongue-twister prompts explicit audio guidance", () => {
+    expect(exercisesSource).toContain("audioCue?: string");
+    expect(exercisesSource).toContain("The puppy found my blue sock.");
+    expect(exercisesSource).toContain("Crisp crackers crackle while clever crabs crawl.");
+    expect(exercisesSource).toContain("current.audioCue ??");
+    expect(exercisesSource).toContain("contentType=\"sentence\"");
+    expect(exercisesSource).toContain("contentType=\"phrase\"");
+    expect(pronunciationSource).toContain("Plays locally; nothing is recorded or uploaded.");
+  });
+
   it("keeps target practice parent-guided and allows an earlier gentle stopping point", () => {
     expect(targetPracticeSource).toContain("const finishSessionNow");
     expect(targetPracticeSource).toContain("Finish session");

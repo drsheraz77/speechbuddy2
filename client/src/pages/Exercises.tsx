@@ -251,7 +251,7 @@ const RHYMING_ROUNDS: { word: string; emoji: string; choices: { word: string; em
 ];
 
 // ── Sentence Repetition data ──────────────────────────────────────────────────
-const SENTENCES: { sentence: string; emoji: string; level: "Easy" | "Medium" | "Hard" }[] = [
+const SENTENCES: { sentence: string; emoji: string; level: "Easy" | "Medium" | "Hard"; audioCue?: string }[] = [
   { sentence: "The cat sat on the mat.", emoji: "🐱", level: "Easy" },
   { sentence: "I like to eat red apples.", emoji: "🍎", level: "Easy" },
   { sentence: "The big dog runs fast.", emoji: "🐶", level: "Easy" },
@@ -322,15 +322,15 @@ const SENTENCES: { sentence: string; emoji: string; level: "Easy" | "Medium" | "
   { sentence: "We carried warm soup carefully to the table.", emoji: "🍲", level: "Medium" },
   { sentence: "The playful puppy brought a slipper from the hallway.", emoji: "🐕", level: "Hard" },
   { sentence: "Before the picnic, our family packed fruit and water.", emoji: "🧺", level: "Hard" },
-  { sentence: "The puppy found my blue sock.", emoji: "🐶", level: "Easy" },
-  { sentence: "I can help put the toys away.", emoji: "🧸", level: "Easy" },
-  { sentence: "The bright kite danced above the park.", emoji: "🪁", level: "Medium" },
-  { sentence: "We made a cozy blanket fort together.", emoji: "🏕️", level: "Medium" },
-  { sentence: "The curious fox followed footprints through the snowy forest.", emoji: "🦊", level: "Hard" },
+  { sentence: "The puppy found my blue sock.", emoji: "🐶", level: "Easy", audioCue: "Listen once, then repeat at your own pace." },
+  { sentence: "I can help put the toys away.", emoji: "🧸", level: "Easy", audioCue: "Listen for the short pauses between the words." },
+  { sentence: "The bright kite danced above the park.", emoji: "🪁", level: "Medium", audioCue: "Listen for the clear ending in bright and kite." },
+  { sentence: "We made a cozy blanket fort together.", emoji: "🏕️", level: "Medium", audioCue: "Listen slowly for each word in blanket fort." },
+  { sentence: "The curious fox followed footprints through the snowy forest.", emoji: "🦊", level: "Hard", audioCue: "Listen in small chunks, then join the sentence together." },
 ];
 
 // ── Tongue Twisters data ──────────────────────────────────────────────────────
-const TWISTERS: { text: string; emoji: string; tip: string; level: "Easy" | "Medium" | "Hard" }[] = [
+const TWISTERS: { text: string; emoji: string; tip: string; level: "Easy" | "Medium" | "Hard"; audioCue?: string }[] = [
   { text: "She sells seashells by the seashore.", emoji: "🐚", tip: "Focus on the 'sh' and 's' sounds.", level: "Easy" },
   { text: "Red lorry, yellow lorry.", emoji: "🚛", tip: "Say it slowly first, then speed up!", level: "Easy" },
   { text: "Big black bugs bleed blue blood.", emoji: "🐛", tip: "Watch the 'bl' blend each time.", level: "Easy" },
@@ -391,11 +391,11 @@ const TWISTERS: { text: string; emoji: string; tip: string; level: "Easy" | "Med
   { text: "Nora notices nine noisy nests.", emoji: "🪺", tip: "Keep the /n/ sound steady and unhurried.", level: "Medium" },
   { text: "Charlie chops cheerful cherry chips.", emoji: "🍒", tip: "Start each /ch/ sound with a small, clear stop.", level: "Medium" },
   { text: "Great green dragons glide through glittering grass.", emoji: "🐉", tip: "Take small pauses between the /gr/ blends.", level: "Hard" },
-  { text: "Benny bakes big banana buns.", emoji: "🍌", tip: "Keep each /b/ sound gentle and clear.", level: "Easy" },
-  { text: "Tilly tells two tiny tales.", emoji: "📚", tip: "Tap the /t/ sound and leave a little space.", level: "Easy" },
-  { text: "Merry monkeys munch many mangoes.", emoji: "🐒", tip: "Close your lips gently for each /m/ sound.", level: "Medium" },
-  { text: "Sally sees seven sunny seashells.", emoji: "🐚", tip: "Keep the /s/ sound smooth without rushing.", level: "Medium" },
-  { text: "Crisp crackers crackle while clever crabs crawl.", emoji: "🦀", tip: "Practise the /cr/ blend slowly before joining the words.", level: "Hard" },
+  { text: "Benny bakes big banana buns.", emoji: "🍌", tip: "Keep each /b/ sound gentle and clear.", level: "Easy", audioCue: "Listen for the repeated b sound, then copy it slowly." },
+  { text: "Tilly tells two tiny tales.", emoji: "📚", tip: "Tap the /t/ sound and leave a little space.", level: "Easy", audioCue: "Listen for each t sound before trying the phrase." },
+  { text: "Merry monkeys munch many mangoes.", emoji: "🐒", tip: "Close your lips gently for each /m/ sound.", level: "Medium", audioCue: "Listen for the gentle m sound at the start of each word." },
+  { text: "Sally sees seven sunny seashells.", emoji: "🐚", tip: "Keep the /s/ sound smooth without rushing.", level: "Medium", audioCue: "Listen once, then repeat the s sounds in small groups." },
+  { text: "Crisp crackers crackle while clever crabs crawl.", emoji: "🦀", tip: "Practise the /cr/ blend slowly before joining the words.", level: "Hard", audioCue: "Listen to the cr blend in short chunks before speeding up." },
 ];
 
 // ── Picture Naming data ───────────────────────────────────────────────────────
@@ -669,7 +669,7 @@ function SentenceExercise({ onBack, onComplete }: { onBack: () => void; onComple
         <div className="space-y-3 rounded-3xl border border-violet-100 bg-violet-50/60 p-4">
           <p className="text-center text-xs font-black uppercase tracking-[0.14em] text-violet-700">🔊 Audio model</p>
           <PronunciationButton word={current.sentence} contentType="sentence" className="mt-0" />
-          <p className="text-center text-sm text-slate-600 font-semibold">Try it in a comfortable way, then move on when you are ready.</p>
+          <p className="text-center text-sm text-slate-600 font-semibold">{current.audioCue ?? "Try it in a comfortable way, then move on when you are ready."}</p>
           <button type="button" onClick={handleNext}
             className="w-full bg-teal-600 text-white font-black py-3.5 rounded-2xl active:scale-95 transition-all">
             {idx + 1 >= sessionTotal ? "Finish this set" : "Next sentence →"}
@@ -727,7 +727,7 @@ function TwisterExercise({ onBack, onComplete }: { onBack: () => void; onComplet
           </button>
         )}
       </motion.div>
-      <div className="rounded-3xl border border-orange-100 bg-orange-50/70 p-4"><p className="text-center text-xs font-black uppercase tracking-[0.14em] text-orange-700">🔊 Audio model</p><PronunciationButton word={current.text} contentType="phrase" className="mt-0" /><button type="button" onClick={next} className="mt-3 w-full bg-orange-500 text-white font-black py-3.5 rounded-2xl active:scale-95 transition-all">{idx + 1 >= sessionTotal ? "Finish this set" : "Next twister →"}</button></div>
+      <div className="rounded-3xl border border-orange-100 bg-orange-50/70 p-4"><p className="text-center text-xs font-black uppercase tracking-[0.14em] text-orange-700">🔊 Audio model</p><PronunciationButton word={current.text} contentType="phrase" className="mt-0" /><p className="text-center text-sm font-semibold text-orange-900">{current.audioCue ?? "Listen first, then try the phrase slowly and playfully."}</p><button type="button" onClick={next} className="mt-3 w-full bg-orange-500 text-white font-black py-3.5 rounded-2xl active:scale-95 transition-all">{idx + 1 >= sessionTotal ? "Finish this set" : "Next twister →"}</button></div>
     </div>
   );
 }

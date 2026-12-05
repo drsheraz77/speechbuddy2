@@ -822,3 +822,11 @@
 - [x] Add 5 new graduated tongue-twister activities
 - [x] Add 5 new picture-naming cards across animal, transport, food, home, and school packs
 - [x] Update exact catalogue counts and run focused plus full tests
+
+
+## Audio Examples for New Sentence and Tongue-Twister Prompts
+- [x] DB: No schema changes; audio uses browser-local speech synthesis
+- [x] Backend: No backend procedure; no audio is recorded or uploaded
+- [x] Frontend: Mark the 10 newly added prompts with explicit audio-example guidance beside the existing controls
+- [x] Analytics: No new event needed; reuse the existing local pronunciation control
+- [x] Vitest: Verify new sentence and tongue-twister prompts expose audio controls and local-only wording
