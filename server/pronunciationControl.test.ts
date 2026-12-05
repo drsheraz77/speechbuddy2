@@ -39,6 +39,19 @@ describe("local pronunciation control", () => {
     expect(componentSource).toContain("browser provides word timing");
   });
 
+  it("tracks sentence-level progress for longer text and resets it safely", () => {
+    expect(componentSource).toContain("word.matchAll(/[^.!?]+[.!?]+|[^.!?]+$/g)");
+    expect(componentSource).toContain("activeSentenceIndex");
+    expect(componentSource).toContain("sentenceIndexAtCharacter(event.charIndex)");
+    expect(componentSource).toContain("Sentence playback progress");
+    expect(componentSource).toContain('role="progressbar"');
+    expect(componentSource).toContain("aria-valuemax={sentenceRanges.length}");
+    expect(componentSource).toContain("aria-valuenow={speaking && activeSentenceIndex !== null ? activeSentenceIndex + 1 : 0}");
+    expect(componentSource).toContain("setActiveSentenceIndex(0)");
+    expect(componentSource).toContain("setActiveSentenceIndex(null)");
+    expect(componentSource).toContain("nothing is recorded or uploaded");
+  });
+
   it("keeps microphone recording and playback comparison local and parent-marked", () => {
     expect(practiceSource).toContain("2. Record my try");
     expect(practiceSource).toContain('id="record-my-try"');

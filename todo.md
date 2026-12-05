@@ -838,3 +838,11 @@
 - [x] Frontend: Highlight the spoken word using speech-synthesis boundary events with an accessible fallback
 - [x] Analytics: No new event needed; reuse the existing pronunciation control
 - [x] Vitest: Verify boundary handling, current-word rendering, reset behavior, and local-only wording
+
+
+## Sentence-Level Playback Progress
+- [x] DB: No schema changes; sentence progress is transient local UI state
+- [x] Backend: No backend procedure; speech remains browser-local
+- [x] Frontend: Track sentence boundaries from speech charIndex events and show accessible progress
+- [x] Analytics: No new event needed; reuse the existing pronunciation control
+- [x] Vitest: Verify sentence segmentation, progress rendering, reset behavior, and local-only wording
