@@ -27,6 +27,18 @@ describe("local pronunciation control", () => {
     expect(componentSource).toContain("nothing is recorded or uploaded");
   });
 
+  it("tracks and exposes the current spoken word without requiring boundary events", () => {
+    expect(componentSource).toContain("const spokenWords = word.trim().split(/\\s+/).filter(Boolean)");
+    expect(componentSource).toContain("activeWordIndex");
+    expect(componentSource).toContain("utterance.onboundary");
+    expect(componentSource).toContain("event.charIndex");
+    expect(componentSource).toContain("setActiveWordIndex(0)");
+    expect(componentSource).toContain("setActiveWordIndex(null)");
+    expect(componentSource).toContain("aria-current");
+    expect(componentSource).toContain("Speaking word ${activeWordIndex + 1} of ${spokenWords.length}");
+    expect(componentSource).toContain("browser provides word timing");
+  });
+
   it("keeps microphone recording and playback comparison local and parent-marked", () => {
     expect(practiceSource).toContain("2. Record my try");
     expect(practiceSource).toContain('id="record-my-try"');

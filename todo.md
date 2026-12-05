@@ -830,3 +830,11 @@
 - [x] Frontend: Mark the 10 newly added prompts with explicit audio-example guidance beside the existing controls
 - [x] Analytics: No new event needed; reuse the existing local pronunciation control
 - [x] Vitest: Verify new sentence and tongue-twister prompts expose audio controls and local-only wording
+
+
+## Current-Word Highlight During Audio Playback
+- [x] DB: No schema changes; highlighting is transient local UI state
+- [x] Backend: No backend procedure; speech remains browser-local
+- [x] Frontend: Highlight the spoken word using speech-synthesis boundary events with an accessible fallback
+- [x] Analytics: No new event needed; reuse the existing pronunciation control
+- [x] Vitest: Verify boundary handling, current-word rendering, reset behavior, and local-only wording
