@@ -846,3 +846,11 @@
 - [x] Frontend: Track sentence boundaries from speech charIndex events and show accessible progress
 - [x] Analytics: No new event needed; reuse the existing pronunciation control
 - [x] Vitest: Verify sentence segmentation, progress rendering, reset behavior, and local-only wording
+
+
+## Active Sentence Highlight During Playback
+- [x] DB: No schema changes; highlighting is transient local UI state
+- [x] Backend: No backend procedure; speech remains browser-local
+- [x] Frontend: Visually emphasize the active sentence while preserving word and progress indicators
+- [x] Analytics: No new event needed; reuse the existing pronunciation control
+- [x] Vitest: Verify active-sentence styling, accessibility state, reset behavior, and local-only wording

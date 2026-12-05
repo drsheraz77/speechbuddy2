@@ -81,6 +81,17 @@ export function PronunciationButton({ word, contentType = "word", className = ""
         {speaking && activeSentenceIndex !== null && <p className="mt-1 truncate text-center text-xs font-semibold text-slate-500">{sentenceRanges[activeSentenceIndex]?.text}</p>}
       </div>
     )}
+    {sentenceRanges.length > 1 && (
+      <div role="group" aria-label="Sentences in pronunciation" className="mx-auto mb-3 max-w-sm space-y-1.5">
+        {sentenceRanges.map((sentence, index) => {
+          const isActive = speaking && activeSentenceIndex === index;
+          return <p key={`${sentence.text}-${index}`} aria-current={isActive ? "step" : undefined} className={`rounded-xl px-3 py-2 text-left text-sm font-bold transition-colors duration-200 motion-reduce:transition-none ${isActive ? "bg-amber-100 text-amber-950 shadow-sm ring-2 ring-amber-400" : "bg-white/45 text-slate-500"}`}>
+            {isActive && <span aria-hidden="true" className="mr-1.5">▶</span>}
+            {sentence.text}
+          </p>;
+        })}
+      </div>
+    )}
     <div className="flex flex-wrap justify-center gap-2">
       <button type="button" onClick={() => speak("normal")} aria-pressed={speaking && speed === "normal"} aria-label={`Hear the pronunciation of ${word}`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 border-purple-200 bg-purple-50 px-4 py-3 font-black text-purple-800 transition-transform active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600">
         <span aria-hidden="true" className="text-xl">{speaking && speed === "normal" ? "🔊" : "🔈"}</span>

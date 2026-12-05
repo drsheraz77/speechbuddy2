@@ -52,6 +52,16 @@ describe("local pronunciation control", () => {
     expect(componentSource).toContain("nothing is recorded or uploaded");
   });
 
+  it("visually highlights the active sentence while preserving the word-level cue", () => {
+    expect(componentSource).toContain('aria-label="Sentences in pronunciation"');
+    expect(componentSource).toContain("const isActive = speaking && activeSentenceIndex === index");
+    expect(componentSource).toContain('aria-current={isActive ? "step" : undefined}');
+    expect(componentSource).toContain("bg-amber-100 text-amber-950 shadow-sm ring-2 ring-amber-400");
+    expect(componentSource).toContain("motion-reduce:transition-none");
+    expect(componentSource).toContain("setActiveSentenceIndex(null)");
+    expect(componentSource).toContain("nothing is recorded or uploaded");
+  });
+
   it("keeps microphone recording and playback comparison local and parent-marked", () => {
     expect(practiceSource).toContain("2. Record my try");
     expect(practiceSource).toContain('id="record-my-try"');
