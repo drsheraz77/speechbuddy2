@@ -854,3 +854,11 @@
 - [x] Frontend: Visually emphasize the active sentence while preserving word and progress indicators
 - [x] Analytics: No new event needed; reuse the existing pronunciation control
 - [x] Vitest: Verify active-sentence styling, accessibility state, reset behavior, and local-only wording
+
+
+## 30 More Exercises per Category
+- [x] Data: Add 30 new rhyming-pair rounds, sentence-repetition prompts, tongue twisters, and picture-naming cards
+- [x] Frontend: Keep the existing five-item sessions, difficulty filters, interest packs, search, and local audio controls compatible
+- [x] Backend: No backend changes; catalogue remains static and browser-local
+- [x] Analytics: No new event needed; reuse existing exercise completion events
+- [x] Vitest: Update exact catalogue counts and verify all four categories remain covered
