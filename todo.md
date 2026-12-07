@@ -862,3 +862,11 @@
 - [x] Backend: No backend changes; catalogue remains static and browser-local
 - [x] Analytics: No new event needed; reuse existing exercise completion events
 - [x] Vitest: Update exact catalogue counts and verify all four categories remain covered
+
+
+## 20 More Interactive Exercises — December Follow-up
+- [x] Data: Add 5 new rhyming rounds, sentence-repetition prompts, tongue twisters, and picture-naming cards
+- [x] Frontend: Preserve existing five-item sessions, filters, interest packs, local audio, and completion tracking
+- [x] Backend: No backend changes; catalogue remains static and browser-local
+- [x] Analytics: No new event needed; reuse existing exercise completion events
+- [x] Vitest: Update exact catalogue counts and run focused plus full tests

@@ -24,8 +24,8 @@ describe("expanded exercise catalogues", () => {
       twisters: entryCount(exercisesPage, "TWISTERS"),
       pictures: entryCount(exercisesPage, "PICTURES"),
     };
-    expect(counts).toEqual({ rhyming: 94, sentences: 105, twisters: 95, pictures: 107 });
-    expect(Object.values(counts).reduce((total, count) => total + count, 0)).toBe(401);
+    expect(counts).toEqual({ rhyming: 99, sentences: 110, twisters: 100, pictures: 112 });
+    expect(Object.values(counts).reduce((total, count) => total + count, 0)).toBe(421);
   });
 
   it("keeps an editable local target-sound bank with clear short-list notices", () => {
