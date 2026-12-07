@@ -52,4 +52,20 @@ describe("expanded exercise catalogues", () => {
     expect(exercisesPage).toContain("daily_practice_set_item_started");
     expect(exercisesPage).toContain("Suggestions are selected on this device");
   });
+
+  it("personalizes stable daily suggestions by parent-selected difficulty and picture interest", () => {
+    const preferences = { difficulty: "Hard" as const, interest: "Animals" };
+    const first = dailyExerciseSetForDate(new Date(2026, 11, 7), preferences);
+    const sameDay = dailyExerciseSetForDate(new Date(2026, 11, 7, 23, 59), preferences);
+    expect(first).toHaveLength(5);
+    expect(new Set(first.map((item) => item.id)).size).toBe(5);
+    expect(first).toEqual(sameDay);
+    for (const item of first) {
+      if (item.category === "pictures") expect(item.prompt).toContain("Animals");
+      if (item.category === "sentences" || item.category === "twisters") expect(item.prompt).toContain("Hard");
+    }
+    expect(exercisesPage).toContain("speechbuddy_daily_practice_preferences_v1");
+    expect(exercisesPage).toContain("daily_practice_preferences_saved");
+    expect(exercisesPage).toContain("parent-controlled activity preference");
+  });
 });

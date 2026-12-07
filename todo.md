@@ -878,3 +878,10 @@
 - [x] Backend: No backend changes; selection and state remain local/browser-only
 - [x] Analytics: Track daily-set item starts without storing child audio or scores
 - [x] Vitest: Verify five-item uniqueness, same-day stability, next-day rotation, and privacy boundaries
+
+## Daily Practice Preference Settings
+- [x] Data: Define local difficulty and interest preferences with safe defaults
+- [x] Frontend: Add an accessible parent settings modal on the Exercises hub
+- [x] Personalization: Apply selected difficulty and picture interest preferences to the deterministic five-item set
+- [x] Analytics: Track preference saves without recording child audio or scores
+- [x] Vitest: Verify persistence boundaries, preference-sensitive stability, and five-item uniqueness

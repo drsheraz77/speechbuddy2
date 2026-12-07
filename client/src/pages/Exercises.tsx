@@ -10,6 +10,7 @@ import { completeDailyChallenge, dailyChallengeForDate, dailyChallengeIsComplete
 import { getActiveChild, readLocalPracticeState, type LocalChildProfile } from "@/lib/localPractice";
 import { trackEvent } from "@/lib/analytics";
 import { trpc } from "@/lib/trpc";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
@@ -621,6 +622,31 @@ const PICTURES: { word: string; emoji: string; hint: string; category: string }[
 
 const PICTURE_CATEGORIES = ["All", ...Array.from(new Set(PICTURES.map((picture) => picture.category)))] as const;
 const PICTURE_CATEGORY_LABELS: Record<string, string> = { Transport: "Vehicles" };
+export const DAILY_PRACTICE_PREFERENCES_STORAGE_KEY = "speechbuddy_daily_practice_preferences_v1";
+
+export type DailyPracticePreferences = {
+  difficulty: "all" | DifficultyLevel;
+  interest: "All" | string;
+};
+
+export const DEFAULT_DAILY_PRACTICE_PREFERENCES: DailyPracticePreferences = { difficulty: "all", interest: "All" };
+
+export function readDailyPracticePreferences(scope = "guest"): DailyPracticePreferences {
+  if (typeof window === "undefined") return DEFAULT_DAILY_PRACTICE_PREFERENCES;
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(`${DAILY_PRACTICE_PREFERENCES_STORAGE_KEY}:${scope}`) ?? "null") as Partial<DailyPracticePreferences> | null;
+    const difficulty = saved?.difficulty === "Easy" || saved?.difficulty === "Medium" || saved?.difficulty === "Hard" ? saved.difficulty : "all";
+    const interest = saved?.interest === "All" || (typeof saved?.interest === "string" && PICTURE_CATEGORIES.includes(saved.interest as typeof PICTURE_CATEGORIES[number])) ? saved.interest as DailyPracticePreferences["interest"] : "All";
+    return { difficulty, interest };
+  } catch {
+    return DEFAULT_DAILY_PRACTICE_PREFERENCES;
+  }
+}
+
+export function saveDailyPracticePreferences(preferences: DailyPracticePreferences, scope = "guest") {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(`${DAILY_PRACTICE_PREFERENCES_STORAGE_KEY}:${scope}`, JSON.stringify(preferences));
+}
 
 export type DailyExerciseSuggestion = {
   id: string;
@@ -631,23 +657,28 @@ export type DailyExerciseSuggestion = {
   emoji: string;
 };
 
-export function dailyExerciseSetForDate(date = new Date()): DailyExerciseSuggestion[] {
-  const dateKey = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+export function dailyExerciseSetForDate(date = new Date(), preferences: DailyPracticePreferences = DEFAULT_DAILY_PRACTICE_PREFERENCES): DailyExerciseSuggestion[] {
+  const dateKey = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}:${preferences.difficulty}:${preferences.interest}`;
   let seed = Array.from(dateKey).reduce((total, character) => ((total * 31) + character.charCodeAt(0)) >>> 0, 7);
   const nextIndex = (length: number) => {
     seed = (seed * 1664525 + 1013904223) >>> 0;
     return seed % length;
   };
+  const filterByDifficulty = <T extends { level: DifficultyLevel }>(items: T[]) => preferences.difficulty === "all" ? items : items.filter((item) => item.level === preferences.difficulty);
+  const filteredSentences = filterByDifficulty(SENTENCES);
+  const filteredTwisters = filterByDifficulty(TWISTERS);
+  const filteredPictures = preferences.interest === "All" ? PICTURES : PICTURES.filter((picture) => picture.category === preferences.interest);
   const pools: DailyExerciseSuggestion[][] = [
     RHYMING_ROUNDS.map((round, index) => ({ id: `rhyming-${index}`, category: "rhyming", categoryLabel: "Rhyming", title: `Rhyme with ${round.word}`, prompt: round.choices.filter((choice) => choice.correct).map((choice) => choice.word).join(" or "), emoji: round.emoji })),
-    SENTENCES.map((sentence, index) => ({ id: `sentence-${index}`, category: "sentences", categoryLabel: "Sentences", title: sentence.sentence, prompt: `${sentence.level} sentence to repeat`, emoji: sentence.emoji })),
-    TWISTERS.map((twister, index) => ({ id: `twister-${index}`, category: "twisters", categoryLabel: "Twisters", title: twister.text, prompt: `${twister.level} sound-play phrase`, emoji: twister.emoji })),
-    PICTURES.map((picture, index) => ({ id: `picture-${index}`, category: "pictures", categoryLabel: "Pictures", title: picture.word, prompt: `${picture.category} picture to name`, emoji: picture.emoji })),
+    filteredSentences.map((sentence) => ({ id: `sentence-${SENTENCES.indexOf(sentence)}`, category: "sentences", categoryLabel: "Sentences", title: sentence.sentence, prompt: `${sentence.level} sentence to repeat`, emoji: sentence.emoji })),
+    filteredTwisters.map((twister) => ({ id: `twister-${TWISTERS.indexOf(twister)}`, category: "twisters", categoryLabel: "Twisters", title: twister.text, prompt: `${twister.level} sound-play phrase`, emoji: twister.emoji })),
+    filteredPictures.map((picture) => ({ id: `picture-${PICTURES.indexOf(picture)}`, category: "pictures", categoryLabel: "Pictures", title: picture.word, prompt: `${picture.category} picture to name`, emoji: picture.emoji })),
   ];
+  const availablePools = pools.filter((pool) => pool.length > 0);
   const suggestions: DailyExerciseSuggestion[] = [];
   const used = new Set<string>();
   while (suggestions.length < 5) {
-    const pool = pools[nextIndex(pools.length)]!;
+    const pool = availablePools[nextIndex(availablePools.length)]!;
     const item = pool[nextIndex(pool.length)]!;
     if (!used.has(item.id)) {
       used.add(item.id);
@@ -1030,6 +1061,60 @@ const EXERCISE_CARDS = [
   },
 ];
 
+function DailyPracticeSettingsModal({
+  open,
+  preferences,
+  onOpenChange,
+  onSave,
+}: {
+  open: boolean;
+  preferences: DailyPracticePreferences;
+  onOpenChange: (open: boolean) => void;
+  onSave: (preferences: DailyPracticePreferences) => void;
+}) {
+  const [draft, setDraft] = useState(preferences);
+
+  useEffect(() => {
+    if (open) setDraft(preferences);
+  }, [open, preferences]);
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-3xl border-violet-100 bg-white sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle className="text-xl font-black text-slate-900">Personalize today’s practice</DialogTitle>
+          <DialogDescription className="text-left text-sm leading-5 text-slate-600">A parent can choose a comfortable level and a picture interest. These preferences only change the suggestions selected on this device.</DialogDescription>
+        </DialogHeader>
+        <div className="space-y-5">
+          <fieldset>
+            <legend className="text-sm font-black text-slate-900">Difficulty</legend>
+            <p className="mt-1 text-xs text-slate-500">Other activity types remain available in the full library.</p>
+            <div className="mt-3 grid grid-cols-2 gap-2" role="group" aria-label="Daily practice difficulty">
+              {([["all", "Any level"], ["Easy", "Easy"], ["Medium", "Medium"], ["Hard", "Hard"]] as const).map(([value, label]) => (
+                <button key={value} type="button" aria-pressed={draft.difficulty === value} onClick={() => setDraft((current) => ({ ...current, difficulty: value }))} className={`rounded-xl px-3 py-3 text-sm font-black transition active:scale-95 ${draft.difficulty === value ? "bg-violet-600 text-white shadow-sm" : "bg-violet-50 text-violet-800 hover:bg-violet-100"}`}>{label}</button>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend className="text-sm font-black text-slate-900">Picture interest</legend>
+            <p className="mt-1 text-xs text-slate-500">Picture suggestions will favour this pack when it is selected.</p>
+            <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Daily practice picture interest">
+              {PICTURE_CATEGORIES.map((category) => (
+                <button key={category} type="button" aria-pressed={draft.interest === category} onClick={() => setDraft((current) => ({ ...current, interest: category }))} className={`rounded-xl px-3 py-2 text-xs font-black transition active:scale-95 ${draft.interest === category ? "bg-teal-600 text-white shadow-sm" : "bg-teal-50 text-teal-800 hover:bg-teal-100"}`}>{PICTURE_CATEGORY_LABELS[category] ?? category}</button>
+              ))}
+            </div>
+          </fieldset>
+          <p className="rounded-2xl border border-sky-100 bg-sky-50 p-3 text-xs leading-5 text-sky-900">This is a parent-controlled activity preference, not a developmental assessment or automated recommendation.</p>
+        </div>
+        <DialogFooter>
+          <button type="button" onClick={() => onOpenChange(false)} className="rounded-xl px-4 py-2.5 text-sm font-black text-slate-600 hover:bg-slate-100">Cancel</button>
+          <button type="button" onClick={() => { onSave(draft); onOpenChange(false); }} className="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-black text-white shadow-sm transition active:scale-95 hover:bg-violet-700">Save preferences</button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 // ── Main page ─────────────────────────────────────────────────────────────────
 export default function Exercises() {
   const { isAuthenticated } = useAuth();
@@ -1039,6 +1124,8 @@ export default function Exercises() {
   const [exerciseSearch, setExerciseSearch] = useState("");
   const [exerciseFilter, setExerciseFilter] = useState<"all" | ExerciseProgressKey>("all");
   const [difficultyFilter, setDifficultyFilter] = useState<"all" | DifficultyLevel>("all");
+  const [dailyPreferences, setDailyPreferences] = useState<DailyPracticePreferences>(() => readDailyPracticePreferences());
+  const [dailySettingsOpen, setDailySettingsOpen] = useState(false);
   const progressQuery = trpc.exerciseProgress.get.useQuery(undefined, { enabled: isAuthenticated });
 
   useEffect(() => {
@@ -1052,6 +1139,9 @@ export default function Exercises() {
     window.addEventListener("storage", syncActiveChild);
     return () => window.removeEventListener("storage", syncActiveChild);
   }, []);
+  useEffect(() => {
+    setDailyPreferences(readDailyPracticePreferences(activeChild?.id ?? "guest"));
+  }, [activeChild?.id]);
   const utils = trpc.useUtils();
   const saveCompletion = trpc.exerciseProgress.complete.useMutation({
     onSuccess: (data) => {
@@ -1073,7 +1163,8 @@ export default function Exercises() {
     ? (progressQuery.data?.completedKeys ?? [])
     : guestCompletedKeys;
   const completedCount = EXERCISE_PROGRESS_KEYS.filter((key) => completedKeys.includes(key)).length;
-  const dailySuggestions = dailyExerciseSetForDate();
+  const dailyPreferenceScope = activeChild?.id ?? "guest";
+  const dailySuggestions = dailyExerciseSetForDate(new Date(), dailyPreferences);
   const normalizedExerciseSearch = exerciseSearch.trim().toLowerCase();
   const difficultyRecommendation = activeChild ? recommendedDifficultyForAgeBand(activeChild.ageBand) : null;
   const visibleExerciseCards = EXERCISE_CARDS.filter((card) => {
@@ -1089,6 +1180,12 @@ export default function Exercises() {
       age_band: activeChild?.ageBand,
       recommended_difficulty: difficultyRecommendation.level,
     });
+  };
+
+  const saveDailyPreferencesForHub = (next: DailyPracticePreferences) => {
+    setDailyPreferences(next);
+    saveDailyPracticePreferences(next, dailyPreferenceScope);
+    trackEvent("daily_practice_preferences_saved", { difficulty: next.difficulty, interest: next.interest });
   };
 
   const markComplete = (exerciseKey: ExerciseProgressKey) => {
@@ -1171,8 +1268,16 @@ export default function Exercises() {
                     <h2 id="daily-practice-set-title" className="mt-1 text-xl font-black text-amber-950">Today’s practice set</h2>
                     <p className="mt-1 text-xs font-semibold text-amber-900">Five different ideas for {dailyPracticeDateLabel()}. The set changes tomorrow.</p>
                   </div>
-                  <span aria-hidden="true" className="text-3xl">🎲</span>
+                  <div className="flex items-start gap-2">
+                    <span aria-hidden="true" className="text-3xl">🎲</span>
+                    <button type="button" onClick={() => setDailySettingsOpen(true)} className="rounded-xl border border-amber-300 bg-white/80 px-3 py-2 text-xs font-black text-amber-900 transition hover:bg-white active:scale-95" aria-label="Open daily practice settings">
+                      ⚙️ Settings
+                    </button>
+                  </div>
                 </div>
+                <p className="mt-3 text-xs font-black text-amber-900" aria-live="polite">
+                  Preferences: {dailyPreferences.difficulty === "all" ? "Any level" : dailyPreferences.difficulty} · {PICTURE_CATEGORY_LABELS[dailyPreferences.interest] ?? dailyPreferences.interest}
+                </p>
                 <div className="mt-4 space-y-2">
                   {dailySuggestions.map((suggestion, index) => (
                     <button type="button" key={suggestion.id} onClick={() => { trackEvent("daily_practice_set_item_started", { item_id: suggestion.id, category: suggestion.category }); setActiveExercise(suggestion.category); }} className="group flex w-full items-center gap-3 rounded-2xl border border-amber-200 bg-white/80 p-3 text-left transition hover:bg-white active:scale-[0.99]">
@@ -1184,6 +1289,7 @@ export default function Exercises() {
                 </div>
                 <p className="mt-3 text-center text-[11px] font-semibold text-amber-800">Suggestions are selected on this device from the existing exercise library.</p>
               </section>
+              <DailyPracticeSettingsModal open={dailySettingsOpen} preferences={dailyPreferences} onOpenChange={setDailySettingsOpen} onSave={saveDailyPreferencesForHub} />
               <div className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm space-y-3" aria-label="Find an exercise">
                 <label htmlFor="exercise-search" className="sr-only">Search exercises</label>
                 <div className="relative">
