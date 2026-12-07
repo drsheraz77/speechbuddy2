@@ -622,6 +622,45 @@ const PICTURES: { word: string; emoji: string; hint: string; category: string }[
 const PICTURE_CATEGORIES = ["All", ...Array.from(new Set(PICTURES.map((picture) => picture.category)))] as const;
 const PICTURE_CATEGORY_LABELS: Record<string, string> = { Transport: "Vehicles" };
 
+export type DailyExerciseSuggestion = {
+  id: string;
+  category: ExerciseProgressKey;
+  categoryLabel: string;
+  title: string;
+  prompt: string;
+  emoji: string;
+};
+
+export function dailyExerciseSetForDate(date = new Date()): DailyExerciseSuggestion[] {
+  const dateKey = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+  let seed = Array.from(dateKey).reduce((total, character) => ((total * 31) + character.charCodeAt(0)) >>> 0, 7);
+  const nextIndex = (length: number) => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed % length;
+  };
+  const pools: DailyExerciseSuggestion[][] = [
+    RHYMING_ROUNDS.map((round, index) => ({ id: `rhyming-${index}`, category: "rhyming", categoryLabel: "Rhyming", title: `Rhyme with ${round.word}`, prompt: round.choices.filter((choice) => choice.correct).map((choice) => choice.word).join(" or "), emoji: round.emoji })),
+    SENTENCES.map((sentence, index) => ({ id: `sentence-${index}`, category: "sentences", categoryLabel: "Sentences", title: sentence.sentence, prompt: `${sentence.level} sentence to repeat`, emoji: sentence.emoji })),
+    TWISTERS.map((twister, index) => ({ id: `twister-${index}`, category: "twisters", categoryLabel: "Twisters", title: twister.text, prompt: `${twister.level} sound-play phrase`, emoji: twister.emoji })),
+    PICTURES.map((picture, index) => ({ id: `picture-${index}`, category: "pictures", categoryLabel: "Pictures", title: picture.word, prompt: `${picture.category} picture to name`, emoji: picture.emoji })),
+  ];
+  const suggestions: DailyExerciseSuggestion[] = [];
+  const used = new Set<string>();
+  while (suggestions.length < 5) {
+    const pool = pools[nextIndex(pools.length)]!;
+    const item = pool[nextIndex(pool.length)]!;
+    if (!used.has(item.id)) {
+      used.add(item.id);
+      suggestions.push(item);
+    }
+  }
+  return suggestions;
+}
+
+function dailyPracticeDateLabel(date = new Date()) {
+  return date.toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" });
+}
+
 const EXERCISE_BADGES: Record<ExerciseProgressKey, { emoji: string; label: string }> = {
   rhyming: { emoji: "🎵", label: "Rhyme Finder" },
   sentences: { emoji: "💬", label: "Sentence Star" },
@@ -1034,6 +1073,7 @@ export default function Exercises() {
     ? (progressQuery.data?.completedKeys ?? [])
     : guestCompletedKeys;
   const completedCount = EXERCISE_PROGRESS_KEYS.filter((key) => completedKeys.includes(key)).length;
+  const dailySuggestions = dailyExerciseSetForDate();
   const normalizedExerciseSearch = exerciseSearch.trim().toLowerCase();
   const difficultyRecommendation = activeChild ? recommendedDifficultyForAgeBand(activeChild.ageBand) : null;
   const visibleExerciseCards = EXERCISE_CARDS.filter((card) => {
@@ -1124,6 +1164,26 @@ export default function Exercises() {
                 </div>
               </div>
               <p className="text-center text-slate-500 text-sm font-semibold">Choose a short practice set to begin:</p>
+              <section className="rounded-[28px] border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50 p-5 shadow-sm" aria-labelledby="daily-practice-set-title">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-black uppercase tracking-[0.16em] text-orange-700">Fresh every day</p>
+                    <h2 id="daily-practice-set-title" className="mt-1 text-xl font-black text-amber-950">Today’s practice set</h2>
+                    <p className="mt-1 text-xs font-semibold text-amber-900">Five different ideas for {dailyPracticeDateLabel()}. The set changes tomorrow.</p>
+                  </div>
+                  <span aria-hidden="true" className="text-3xl">🎲</span>
+                </div>
+                <div className="mt-4 space-y-2">
+                  {dailySuggestions.map((suggestion, index) => (
+                    <button type="button" key={suggestion.id} onClick={() => { trackEvent("daily_practice_set_item_started", { item_id: suggestion.id, category: suggestion.category }); setActiveExercise(suggestion.category); }} className="group flex w-full items-center gap-3 rounded-2xl border border-amber-200 bg-white/80 p-3 text-left transition hover:bg-white active:scale-[0.99]">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-100 text-lg" aria-hidden="true">{suggestion.emoji}</span>
+                      <span className="min-w-0 flex-1"><span className="block truncate text-sm font-black text-slate-900">{index + 1}. {suggestion.title}</span><span className="block text-xs font-semibold text-amber-800">{suggestion.categoryLabel} · {suggestion.prompt}</span></span>
+                      <span aria-hidden="true" className="text-lg font-black text-orange-600 transition-transform group-hover:translate-x-0.5">→</span>
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-3 text-center text-[11px] font-semibold text-amber-800">Suggestions are selected on this device from the existing exercise library.</p>
+              </section>
               <div className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm space-y-3" aria-label="Find an exercise">
                 <label htmlFor="exercise-search" className="sr-only">Search exercises</label>
                 <div className="relative">

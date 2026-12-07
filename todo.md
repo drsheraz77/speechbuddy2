@@ -870,3 +870,11 @@
 - [x] Backend: No backend changes; catalogue remains static and browser-local
 - [x] Analytics: No new event needed; reuse existing exercise completion events
 - [x] Vitest: Update exact catalogue counts and run focused plus full tests
+
+
+## Randomized Daily Practice Set
+- [x] Data: Select five distinct exercises deterministically from the current calendar date
+- [x] Frontend: Show the daily suggestions on the Exercises hub with category actions and a date label
+- [x] Backend: No backend changes; selection and state remain local/browser-only
+- [x] Analytics: Track daily-set item starts without storing child audio or scores
+- [x] Vitest: Verify five-item uniqueness, same-day stability, next-day rotation, and privacy boundaries

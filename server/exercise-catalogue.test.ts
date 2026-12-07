@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { dailyExerciseSetForDate } from "../client/src/pages/Exercises";
 
 const root = resolve(import.meta.dirname, "..");
 const exercisesPage = readFileSync(resolve(root, "client/src/pages/Exercises.tsx"), "utf8");
@@ -36,5 +37,19 @@ describe("expanded exercise catalogues", () => {
         expect(sound.positions[position].length === 0 || sound.positions[position].length >= 20 || sound.unavailable[position]).toBeTruthy();
       }
     }
+  });
+
+  it("builds five unique, stable daily suggestions and rotates on a new date", () => {
+    const date = new Date(2026, 11, 7);
+    const first = dailyExerciseSetForDate(date);
+    const sameDay = dailyExerciseSetForDate(new Date(2026, 11, 7, 23, 59));
+    const nextDay = dailyExerciseSetForDate(new Date(2026, 11, 8));
+    expect(first).toHaveLength(5);
+    expect(new Set(first.map((item) => item.id)).size).toBe(5);
+    expect(first).toEqual(sameDay);
+    expect(nextDay.map((item) => item.id)).not.toEqual(first.map((item) => item.id));
+    expect(exercisesPage).toContain("dailyExerciseSetForDate");
+    expect(exercisesPage).toContain("daily_practice_set_item_started");
+    expect(exercisesPage).toContain("Suggestions are selected on this device");
   });
 });
