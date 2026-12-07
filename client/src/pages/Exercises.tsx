@@ -618,6 +618,22 @@ const PICTURES: { word: string; emoji: string; hint: string; category: string }[
   { word: "peach", emoji: "🍑", hint: "A soft fuzzy fruit with a stone", category: "Food" },
   { word: "pillow", emoji: "🛏️", hint: "A soft cushion for your head", category: "Home" },
   { word: "paintbrush", emoji: "🖌️", hint: "A tool used to spread paint", category: "School" },
+  { word: "helicopter", emoji: "🚁", hint: "A flying vehicle with spinning blades", category: "Transport" },
+  { word: "ambulance", emoji: "🚑", hint: "A vehicle that helps people get medical care", category: "Transport" },
+  { word: "airplane", emoji: "✈️", hint: "A vehicle that flies people through the sky", category: "Transport" },
+  { word: "bulldozer", emoji: "🚜", hint: "A strong vehicle that pushes earth and rocks", category: "Transport" },
+  { word: "yogurt", emoji: "🥣", hint: "A cool, creamy food often eaten with fruit", category: "Food" },
+  { word: "watermelon", emoji: "🍉", hint: "A big juicy fruit with a green rind", category: "Food" },
+  { word: "toast", emoji: "🍞", hint: "Warm, crispy bread for breakfast", category: "Food" },
+  { word: "strawberry", emoji: "🍓", hint: "A small red fruit with tiny seeds", category: "Food" },
+  { word: "pencil", emoji: "✏️", hint: "A school tool used for writing and drawing", category: "School" },
+  { word: "ruler", emoji: "📏", hint: "A school tool used to measure straight lines", category: "School" },
+  { word: "eraser", emoji: "🧽", hint: "A school tool that rubs away pencil marks", category: "School" },
+  { word: "lunchbox", emoji: "🍱", hint: "A box that carries food to school", category: "School" },
+  { word: "pajamas", emoji: "🧸", hint: "Soft clothes worn for bedtime", category: "Bedtime" },
+  { word: "teddy bear", emoji: "🧸", hint: "A cuddly friend for bedtime", category: "Bedtime" },
+  { word: "nightlight", emoji: "🌙", hint: "A small light that glows at bedtime", category: "Bedtime" },
+  { word: "storybook", emoji: "📖", hint: "A book a grown-up can read at bedtime", category: "Bedtime" },
 ];
 
 const PICTURE_CATEGORIES = ["All", ...Array.from(new Set(PICTURES.map((picture) => picture.category)))] as const;

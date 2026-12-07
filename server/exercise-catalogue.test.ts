@@ -25,8 +25,8 @@ describe("expanded exercise catalogues", () => {
       twisters: entryCount(exercisesPage, "TWISTERS"),
       pictures: entryCount(exercisesPage, "PICTURES"),
     };
-    expect(counts).toEqual({ rhyming: 99, sentences: 110, twisters: 100, pictures: 112 });
-    expect(Object.values(counts).reduce((total, count) => total + count, 0)).toBe(421);
+    expect(counts).toEqual({ rhyming: 99, sentences: 110, twisters: 100, pictures: 128 });
+    expect(Object.values(counts).reduce((total, count) => total + count, 0)).toBe(437);
   });
 
   it("keeps an editable local target-sound bank with clear short-list notices", () => {
@@ -67,5 +67,18 @@ describe("expanded exercise catalogues", () => {
     expect(exercisesPage).toContain("speechbuddy_daily_practice_preferences_v1");
     expect(exercisesPage).toContain("daily_practice_preferences_saved");
     expect(exercisesPage).toContain("parent-controlled activity preference");
+  });
+
+  it("keeps the requested interest packs available to picture naming and daily preferences", () => {
+    for (const pack of ["Transport", "Food", "School", "Bedtime"]) {
+      expect(exercisesPage).toContain(`category: "${pack}"`);
+    }
+    expect(exercisesPage).toContain("Transport: \"Vehicles\"");
+    expect(exercisesPage).toContain("Choose an interest pack");
+    const bedtimeSet = dailyExerciseSetForDate(new Date(2026, 11, 7), { difficulty: "all", interest: "Bedtime" });
+    expect(bedtimeSet).toHaveLength(5);
+    for (const item of bedtimeSet) {
+      if (item.category === "pictures") expect(item.prompt).toContain("Bedtime");
+    }
   });
 });

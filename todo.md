@@ -885,3 +885,10 @@
 - [x] Personalization: Apply selected difficulty and picture interest preferences to the deterministic five-item set
 - [x] Analytics: Track preference saves without recording child audio or scores
 - [x] Vitest: Verify persistence boundaries, preference-sensitive stability, and five-item uniqueness
+
+## Expanded Interest Packs
+- [x] Data: Add child-friendly Vehicles, Food, School, and Bedtime picture cards
+- [x] Frontend: Expose the expanded packs through the existing picture interest selector and daily settings
+- [x] Backend: No schema or procedure changes; content remains static and local
+- [x] Analytics: Reuse existing picture-pack selection events without adding child data
+- [x] Vitest: Verify pack labels, content coverage, updated catalogue count, and daily filtering
