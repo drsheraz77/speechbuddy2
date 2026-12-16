@@ -1,0 +1,31 @@
+{
+  "routes": [
+    { "path": "/", "title": "Home" },
+    { "path": "/progress", "title": "Progress" },
+    { "path": "/dashboard", "title": "Progress Dashboard" },
+    { "path": "/voice", "title": "Voice Practice" },
+    { "path": "/practice", "title": "Target Practice" },
+    { "path": "/parent-practice", "title": "Parent Practice Setup" },
+    { "path": "/practice-progress", "title": "Practice Progress" },
+    { "path": "/when-to-seek-help", "title": "When to Seek Help" },
+    { "path": "/about", "title": "About SpeechBuddy" },
+    { "path": "/ai-disclaimer", "title": "AI Disclaimer" },
+    { "path": "/contact", "title": "Contact" },
+    { "path": "/achievements", "title": "Achievements" },
+    { "path": "/communication-supports", "title": "Communication Supports" },
+    { "path": "/target-sound-path", "title": "Target Sound Path" },
+    { "path": "/parent", "title": "Parent Dashboard" },
+    { "path": "/pricing", "title": "Plans" },
+    { "path": "/donate/success", "title": "Donation Success" },
+    { "path": "/donations", "title": "Donations" },
+    { "path": "/exercises", "title": "Exercises" },
+    { "path": "/lessons", "title": "Lessons" },
+    { "path": "/stories", "title": "Story Mode" },
+    { "path": "/daily-practice", "title": "Daily Practice" },
+    { "path": "/word-paths", "title": "Word Paths" },
+    { "path": "/video-modeling", "title": "Video Modeling" },
+    { "path": "/privacy", "title": "Privacy Policy" },
+    { "path": "/delete-account", "title": "Delete Account" },
+    { "path": "/404", "title": "Not Found" }
+  ]
+}

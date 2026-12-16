@@ -892,3 +892,10 @@
 - [x] Backend: No schema or procedure changes; content remains static and local
 - [x] Analytics: Reuse existing picture-pack selection events without adding child data
 - [x] Vitest: Verify pack labels, content coverage, updated catalogue count, and daily filtering
+
+
+## 20 More Interactive Exercises
+- [x] Data: add five new rhyming rounds, five sentence-repetition prompts, five tongue twisters, and five picture-naming cards
+- [x] Frontend: keep the new items in the existing exercise flows, filters, interest packs, and daily practice rotation
+- [x] Analytics: reuse existing exercise-start and completion events without adding child audio or server persistence
+- [x] Vitest: update exact catalogue totals and preserve daily-set stability, uniqueness, and interest-pack coverage
