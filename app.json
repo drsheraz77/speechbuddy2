@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "BabblyBloom: Speech Friend",
+    "slug": "babblybloom",
+    "version": "1.7.0",
+    "orientation": "portrait",
+    "newArchEnabled": false,
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "scheme": "babblybloom",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.driris.babblybloom",
+      "versionCode": 9,
+      "permissions": [
+        "RECORD_AUDIO"
+      ],
+      "blockedPermissions": [
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#F4EEFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Allow BabblyBloom: Speech Friend to use the microphone only when a child chooses to practise a word.",
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
+      "./plugins/with-child-safe-android"
+    ],
+    "extra": {
+      "privacyPolicyUrl": "https://speechbuddy.org/privacy",
+      "accountDeletionUrl": "https://speechbuddy.org/delete-account"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

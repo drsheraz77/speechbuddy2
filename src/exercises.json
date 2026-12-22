@@ -1,0 +1,2872 @@
+{
+ "rhymes": [
+  {
+   "word": "cat",
+   "emoji": "🐱",
+   "answers": [
+    "hat",
+    "mat"
+   ],
+   "others": [
+    "dog",
+    "sun"
+   ]
+  },
+  {
+   "word": "ball",
+   "emoji": "⚽",
+   "answers": [
+    "wall",
+    "tall"
+   ],
+   "others": [
+    "fish",
+    "cup"
+   ]
+  },
+  {
+   "word": "bee",
+   "emoji": "🐝",
+   "answers": [
+    "tree",
+    "sea"
+   ],
+   "others": [
+    "cat",
+    "hat"
+   ]
+  },
+  {
+   "word": "cake",
+   "emoji": "🎂",
+   "answers": [
+    "lake",
+    "make"
+   ],
+   "others": [
+    "dog",
+    "bus"
+   ]
+  },
+  {
+   "word": "star",
+   "emoji": "⭐",
+   "answers": [
+    "car",
+    "jar"
+   ],
+   "others": [
+    "fish",
+    "sun"
+   ]
+  },
+  {
+   "word": "king",
+   "emoji": "👑",
+   "answers": [
+    "ring",
+    "sing"
+   ],
+   "others": [
+    "ball",
+    "cup"
+   ]
+  },
+  {
+   "word": "frog",
+   "emoji": "🐸",
+   "answers": [
+    "dog",
+    "log"
+   ],
+   "others": [
+    "bee",
+    "sun"
+   ]
+  },
+  {
+   "word": "boat",
+   "emoji": "⛵",
+   "answers": [
+    "goat",
+    "coat"
+   ],
+   "others": [
+    "fish",
+    "tree"
+   ]
+  },
+  {
+   "word": "moon",
+   "emoji": "🌙",
+   "answers": [
+    "spoon",
+    "balloon"
+   ],
+   "others": [
+    "cat",
+    "hat"
+   ]
+  },
+  {
+   "word": "duck",
+   "emoji": "🦆",
+   "answers": [
+    "truck",
+    "luck"
+   ],
+   "others": [
+    "star",
+    "bee"
+   ]
+  },
+  {
+   "word": "light",
+   "emoji": "💡",
+   "answers": [
+    "kite",
+    "night"
+   ],
+   "others": [
+    "frog",
+    "cup"
+   ]
+  },
+  {
+   "word": "pear",
+   "emoji": "🍐",
+   "answers": [
+    "bear",
+    "chair"
+   ],
+   "others": [
+    "sun",
+    "fish"
+   ]
+  },
+  {
+   "word": "tree",
+   "emoji": "🌳",
+   "answers": [
+    "bee",
+    "free"
+   ],
+   "others": [
+    "cat",
+    "moon"
+   ]
+  },
+  {
+   "word": "house",
+   "emoji": "🏠",
+   "answers": [
+    "mouse",
+    "blouse"
+   ],
+   "others": [
+    "car",
+    "fish"
+   ]
+  },
+  {
+   "word": "rain",
+   "emoji": "🌧️",
+   "answers": [
+    "train",
+    "chain"
+   ],
+   "others": [
+    "cake",
+    "sun"
+   ]
+  },
+  {
+   "word": "bed",
+   "emoji": "🛏️",
+   "answers": [
+    "red",
+    "bread"
+   ],
+   "others": [
+    "ball",
+    "goat"
+   ]
+  },
+  {
+   "word": "night",
+   "emoji": "🌃",
+   "answers": [
+    "right",
+    "kite"
+   ],
+   "others": [
+    "dog",
+    "cup"
+   ]
+  },
+  {
+   "word": "day",
+   "emoji": "🌞",
+   "answers": [
+    "play",
+    "say"
+   ],
+   "others": [
+    "night",
+    "tree"
+   ]
+  },
+  {
+   "word": "pig",
+   "emoji": "🐷",
+   "answers": [
+    "wig",
+    "fig"
+   ],
+   "others": [
+    "sun",
+    "cat"
+   ]
+  },
+  {
+   "word": "fox",
+   "emoji": "🦊",
+   "answers": [
+    "box",
+    "socks"
+   ],
+   "others": [
+    "moon",
+    "tree"
+   ]
+  },
+  {
+   "word": "goat",
+   "emoji": "🐐",
+   "answers": [
+    "boat",
+    "float"
+   ],
+   "others": [
+    "fish",
+    "cake"
+   ]
+  },
+  {
+   "word": "shoe",
+   "emoji": "👟",
+   "answers": [
+    "blue",
+    "glue"
+   ],
+   "others": [
+    "ball",
+    "rain"
+   ]
+  },
+  {
+   "word": "door",
+   "emoji": "🚪",
+   "answers": [
+    "floor",
+    "four"
+   ],
+   "others": [
+    "cat",
+    "sun"
+   ]
+  },
+  {
+   "word": "train",
+   "emoji": "🚂",
+   "answers": [
+    "brain",
+    "plane"
+   ],
+   "others": [
+    "cup",
+    "dog"
+   ]
+  },
+  {
+   "word": "chair",
+   "emoji": "🪑",
+   "answers": [
+    "bear",
+    "hair"
+   ],
+   "others": [
+    "boat",
+    "moon"
+   ]
+  },
+  {
+   "word": "bell",
+   "emoji": "🔔",
+   "answers": [
+    "shell",
+    "smell"
+   ],
+   "others": [
+    "star",
+    "fish"
+   ]
+  },
+  {
+   "word": "fox",
+   "emoji": "🦊",
+   "answers": [
+    "rocks",
+    "socks"
+   ],
+   "others": [
+    "bee",
+    "cake"
+   ]
+  },
+  {
+   "word": "rain",
+   "emoji": "🌧️",
+   "answers": [
+    "plane",
+    "main"
+   ],
+   "others": [
+    "tree",
+    "dog"
+   ]
+  },
+  {
+   "word": "cake",
+   "emoji": "🎂",
+   "answers": [
+    "snake",
+    "lake"
+   ],
+   "others": [
+    "moon",
+    "bus"
+   ]
+  },
+  {
+   "word": "sand",
+   "emoji": "🏖️",
+   "answers": [
+    "hand",
+    "band"
+   ],
+   "others": [
+    "fish",
+    "star"
+   ]
+  },
+  {
+   "word": "sock",
+   "emoji": "🧦",
+   "answers": [
+    "rock",
+    "clock"
+   ],
+   "others": [
+    "bee",
+    "rain"
+   ]
+  },
+  {
+   "word": "goose",
+   "emoji": "🪿",
+   "answers": [
+    "moose",
+    "juice"
+   ],
+   "others": [
+    "cat",
+    "ball"
+   ]
+  },
+  {
+   "word": "park",
+   "emoji": "🏞️",
+   "answers": [
+    "dark",
+    "shark"
+   ],
+   "others": [
+    "cake",
+    "tree"
+   ]
+  },
+  {
+   "word": "snail",
+   "emoji": "🐌",
+   "answers": [
+    "mail",
+    "tail"
+   ],
+   "others": [
+    "dog",
+    "sun"
+   ]
+  },
+  {
+   "word": "crown",
+   "emoji": "👑",
+   "answers": [
+    "down",
+    "town"
+   ],
+   "others": [
+    "fish",
+    "kite"
+   ]
+  },
+  {
+   "word": "fox",
+   "emoji": "🦊",
+   "answers": [
+    "blocks",
+    "locks"
+   ],
+   "others": [
+    "moon",
+    "cup"
+   ]
+  },
+  {
+   "word": "bell",
+   "emoji": "🔔",
+   "answers": [
+    "tell",
+    "well"
+   ],
+   "others": [
+    "boat",
+    "cat"
+   ]
+  },
+  {
+   "word": "mouse",
+   "emoji": "🐭",
+   "answers": [
+    "house",
+    "blouse"
+   ],
+   "others": [
+    "star",
+    "bee"
+   ]
+  },
+  {
+   "word": "ring",
+   "emoji": "💍",
+   "answers": [
+    "king",
+    "wing"
+   ],
+   "others": [
+    "cake",
+    "sun"
+   ]
+  },
+  {
+   "word": "goat",
+   "emoji": "🐐",
+   "answers": [
+    "float",
+    "coat"
+   ],
+   "others": [
+    "fish",
+    "tree"
+   ]
+  },
+  {
+   "word": "bed",
+   "emoji": "🛏️",
+   "answers": [
+    "sled",
+    "thread"
+   ],
+   "others": [
+    "ball",
+    "dog"
+   ]
+  },
+  {
+   "word": "light",
+   "emoji": "💡",
+   "answers": [
+    "bright",
+    "flight"
+   ],
+   "others": [
+    "cup",
+    "rain"
+   ]
+  },
+  {
+   "word": "star",
+   "emoji": "⭐",
+   "answers": [
+    "far",
+    "guitar"
+   ],
+   "others": [
+    "fish",
+    "cake"
+   ]
+  },
+  {
+   "word": "hill",
+   "emoji": "⛰️",
+   "answers": [
+    "mill",
+    "still"
+   ],
+   "others": [
+    "boat",
+    "bee"
+   ]
+  },
+  {
+   "word": "bell",
+   "emoji": "🔔",
+   "answers": [
+    "well",
+    "shell"
+   ],
+   "others": [
+    "kite",
+    "cake"
+   ]
+  },
+  {
+   "word": "book",
+   "emoji": "📖",
+   "answers": [
+    "look",
+    "hook"
+   ],
+   "others": [
+    "tree",
+    "ball"
+   ]
+  },
+  {
+   "word": "bee",
+   "emoji": "🐝",
+   "answers": [
+    "tree",
+    "knee"
+   ],
+   "others": [
+    "cup",
+    "rain"
+   ]
+  },
+  {
+   "word": "fish",
+   "emoji": "🐟",
+   "answers": [
+    "dish",
+    "wish"
+   ],
+   "others": [
+    "bear",
+    "bus"
+   ]
+  },
+  {
+   "word": "play",
+   "emoji": "🎮",
+   "answers": [
+    "day",
+    "gray"
+   ],
+   "others": [
+    "night",
+    "cup"
+   ]
+  },
+  {
+   "word": "rain",
+   "emoji": "🌧️",
+   "answers": [
+    "train",
+    "brain"
+   ],
+   "others": [
+    "sun",
+    "fish"
+   ]
+  },
+  {
+   "word": "cake",
+   "emoji": "🎂",
+   "answers": [
+    "snake",
+    "rake"
+   ],
+   "others": [
+    "moon",
+    "bus"
+   ]
+  },
+  {
+   "word": "log",
+   "emoji": "🌲",
+   "answers": [
+    "dog",
+    "frog"
+   ],
+   "others": [
+    "kite",
+    "cake"
+   ]
+  },
+  {
+   "word": "snow",
+   "emoji": "❄️",
+   "answers": [
+    "go",
+    "grow"
+   ],
+   "others": [
+    "rain",
+    "fish"
+   ]
+  },
+  {
+   "word": "map",
+   "emoji": "🗺️",
+   "answers": [
+    "cap",
+    "tap"
+   ],
+   "others": [
+    "moon",
+    "tree"
+   ]
+  },
+  {
+   "word": "train",
+   "emoji": "🚂",
+   "answers": [
+    "rain",
+    "chain"
+   ],
+   "others": [
+    "cup",
+    "dog"
+   ]
+  },
+  {
+   "word": "seed",
+   "emoji": "🌱",
+   "answers": [
+    "need",
+    "feed"
+   ],
+   "others": [
+    "ball",
+    "sun"
+   ]
+  },
+  {
+   "word": "cap",
+   "emoji": "🧢",
+   "answers": [
+    "map",
+    "nap"
+   ],
+   "others": [
+    "tree",
+    "fish"
+   ]
+  },
+  {
+   "word": "pan",
+   "emoji": "🍳",
+   "answers": [
+    "van",
+    "fan"
+   ],
+   "others": [
+    "moon",
+    "cake"
+   ]
+  },
+  {
+   "word": "can",
+   "emoji": "🥫",
+   "answers": [
+    "man",
+    "ran"
+   ],
+   "others": [
+    "shoe",
+    "bird"
+   ]
+  },
+  {
+   "word": "hen",
+   "emoji": "🐔",
+   "answers": [
+    "pen",
+    "ten"
+   ],
+   "others": [
+    "dog",
+    "star"
+   ]
+  },
+  {
+   "word": "pig",
+   "emoji": "🐷",
+   "answers": [
+    "wig",
+    "twig"
+   ],
+   "others": [
+    "sun",
+    "cup"
+   ]
+  },
+  {
+   "word": "ram",
+   "emoji": "🐏",
+   "answers": [
+    "jam",
+    "ham"
+   ],
+   "others": [
+    "kite",
+    "moon"
+   ]
+  },
+  {
+   "word": "bug",
+   "emoji": "🐞",
+   "answers": [
+    "hug",
+    "mug"
+   ],
+   "others": [
+    "ball",
+    "rain"
+   ]
+  },
+  {
+   "word": "jet",
+   "emoji": "✈️",
+   "answers": [
+    "pet",
+    "wet"
+   ],
+   "others": [
+    "fish",
+    "sun"
+   ]
+  },
+  {
+   "word": "fox",
+   "emoji": "🦊",
+   "answers": [
+    "box",
+    "ox"
+   ],
+   "others": [
+    "bee",
+    "moon"
+   ]
+  },
+  {
+   "word": "sled",
+   "emoji": "🛷",
+   "answers": [
+    "red",
+    "bread"
+   ],
+   "others": [
+    "goat",
+    "star"
+   ]
+  },
+  {
+   "word": "boat",
+   "emoji": "⛵",
+   "answers": [
+    "float",
+    "goat"
+   ],
+   "others": [
+    "cat",
+    "sun"
+   ]
+  },
+  {
+   "word": "bear",
+   "emoji": "🐻",
+   "answers": [
+    "chair",
+    "hair"
+   ],
+   "others": [
+    "fish",
+    "cup"
+   ]
+  },
+  {
+   "word": "park",
+   "emoji": "🏞️",
+   "answers": [
+    "shark",
+    "mark"
+   ],
+   "others": [
+    "bee",
+    "cake"
+   ]
+  },
+  {
+   "word": "hill",
+   "emoji": "⛰️",
+   "answers": [
+    "pill",
+    "chill"
+   ],
+   "others": [
+    "boat",
+    "sun"
+   ]
+  },
+  {
+   "word": "sheep",
+   "emoji": "🐑",
+   "answers": [
+    "jeep",
+    "sleep"
+   ],
+   "others": [
+    "star",
+    "fish"
+   ]
+  },
+  {
+   "word": "snail",
+   "emoji": "🐌",
+   "answers": [
+    "trail",
+    "tail"
+   ],
+   "others": [
+    "sun",
+    "dog"
+   ]
+  },
+  {
+   "word": "crown",
+   "emoji": "👑",
+   "answers": [
+    "town",
+    "brown"
+   ],
+   "others": [
+    "fish",
+    "kite"
+   ]
+  },
+  {
+   "word": "day",
+   "emoji": "🌞",
+   "answers": [
+    "play",
+    "way"
+   ],
+   "others": [
+    "night",
+    "tree"
+   ]
+  },
+  {
+   "word": "toy",
+   "emoji": "🧸",
+   "answers": [
+    "boy",
+    "joy"
+   ],
+   "others": [
+    "rain",
+    "cake"
+   ]
+  },
+  {
+   "word": "rain",
+   "emoji": "🌧️",
+   "answers": [
+    "train",
+    "plane"
+   ],
+   "others": [
+    "sun",
+    "bee"
+   ]
+  },
+  {
+   "word": "moon",
+   "emoji": "🌙",
+   "answers": [
+    "spoon",
+    "tune"
+   ],
+   "others": [
+    "cat",
+    "hat"
+   ]
+  },
+  {
+   "word": "star",
+   "emoji": "⭐",
+   "answers": [
+    "car",
+    "far"
+   ],
+   "others": [
+    "fish",
+    "cup"
+   ]
+  },
+  {
+   "word": "map",
+   "emoji": "🗺️",
+   "answers": [
+    "cap",
+    "nap"
+   ],
+   "others": [
+    "tree",
+    "fish"
+   ]
+  },
+  {
+   "word": "jam",
+   "emoji": "🍓",
+   "answers": [
+    "ham",
+    "lamb"
+   ],
+   "others": [
+    "book",
+    "sun"
+   ]
+  },
+  {
+   "word": "night",
+   "emoji": "🌙",
+   "answers": [
+    "kite",
+    "light"
+   ],
+   "others": [
+    "fish",
+    "cup"
+   ]
+  },
+  {
+   "word": "train",
+   "emoji": "🚆",
+   "answers": [
+    "plane",
+    "rain"
+   ],
+   "others": [
+    "tree",
+    "cake"
+   ]
+  },
+  {
+   "word": "goat",
+   "emoji": "🐐",
+   "answers": [
+    "boat",
+    "coat"
+   ],
+   "others": [
+    "moon",
+    "bee"
+   ]
+  }
+ ],
+ "pictures": [
+  {
+   "word": "dog",
+   "emoji": "🐶",
+   "category": "Animals",
+   "hint": "A friendly pet that says woof"
+  },
+  {
+   "word": "cat",
+   "emoji": "🐱",
+   "category": "Animals",
+   "hint": "A soft pet that says meow"
+  },
+  {
+   "word": "book",
+   "emoji": "📚",
+   "category": "School",
+   "hint": "You open it to read a story"
+  },
+  {
+   "word": "cup",
+   "emoji": "🥤",
+   "category": "Home",
+   "hint": "You drink from it"
+  },
+  {
+   "word": "hat",
+   "emoji": "🧢",
+   "category": "Clothes",
+   "hint": "You wear it on your head"
+  },
+  {
+   "word": "car",
+   "emoji": "🚗",
+   "category": "Transport",
+   "hint": "It has four wheels and drives on the road"
+  },
+  {
+   "word": "tree",
+   "emoji": "🌳",
+   "category": "Nature",
+   "hint": "It is tall and has leaves"
+  },
+  {
+   "word": "fish",
+   "emoji": "🐟",
+   "category": "Animals",
+   "hint": "It swims in water"
+  },
+  {
+   "word": "flower",
+   "emoji": "🌸",
+   "category": "Nature",
+   "hint": "It grows in the garden and smells nice"
+  },
+  {
+   "word": "nose",
+   "emoji": "👃",
+   "category": "Body",
+   "hint": "You smell with it"
+  },
+  {
+   "word": "elephant",
+   "emoji": "🐘",
+   "category": "Animals",
+   "hint": "A big grey animal with a long trunk"
+  },
+  {
+   "word": "butterfly",
+   "emoji": "🦋",
+   "category": "Animals",
+   "hint": "A colourful insect with beautiful wings"
+  },
+  {
+   "word": "strawberry",
+   "emoji": "🍓",
+   "category": "Food",
+   "hint": "A small red fruit with tiny seeds"
+  },
+  {
+   "word": "helicopter",
+   "emoji": "🚁",
+   "category": "Transport",
+   "hint": "A flying machine with spinning blades"
+  },
+  {
+   "word": "rainbow",
+   "emoji": "🌈",
+   "category": "Nature",
+   "hint": "Colourful arc in the sky after rain"
+  },
+  {
+   "word": "umbrella",
+   "emoji": "☂️",
+   "category": "Clothes",
+   "hint": "You open this when it rains"
+  },
+  {
+   "word": "caterpillar",
+   "emoji": "🐛",
+   "category": "Animals",
+   "hint": "A wriggly creature that becomes a butterfly"
+  },
+  {
+   "word": "watermelon",
+   "emoji": "🍉",
+   "category": "Food",
+   "hint": "A big green fruit that's red inside"
+  },
+  {
+   "word": "ambulance",
+   "emoji": "🚑",
+   "category": "Transport",
+   "hint": "A vehicle that helps sick people fast"
+  },
+  {
+   "word": "astronaut",
+   "emoji": "👨‍🚀",
+   "category": "People",
+   "hint": "A person who travels to outer space"
+  },
+  {
+   "word": "thermometer",
+   "emoji": "🌡️",
+   "category": "School",
+   "hint": "A tool that measures temperature"
+  },
+  {
+   "word": "giraffe",
+   "emoji": "🦒",
+   "category": "Animals",
+   "hint": "A tall animal with a very long neck"
+  },
+  {
+   "word": "penguin",
+   "emoji": "🐧",
+   "category": "Animals",
+   "hint": "A black and white bird that likes cold places"
+  },
+  {
+   "word": "broccoli",
+   "emoji": "🥦",
+   "category": "Food",
+   "hint": "A small green vegetable that looks like a tree"
+  },
+  {
+   "word": "avocado",
+   "emoji": "🥑",
+   "category": "Food",
+   "hint": "A green fruit with a big round stone"
+  },
+  {
+   "word": "sailboat",
+   "emoji": "⛵",
+   "category": "Transport",
+   "hint": "A boat that uses wind in a tall sail"
+  },
+  {
+   "word": "volcano",
+   "emoji": "🌋",
+   "category": "Nature",
+   "hint": "A mountain that can burst with hot lava"
+  },
+  {
+   "word": "snowflake",
+   "emoji": "❄️",
+   "category": "Nature",
+   "hint": "A tiny icy shape that falls in winter"
+  },
+  {
+   "word": "backpack",
+   "emoji": "🎒",
+   "category": "School",
+   "hint": "A bag you carry on your back for school"
+  },
+  {
+   "word": "turtle",
+   "emoji": "🐢",
+   "category": "Animals",
+   "hint": "A small animal with a shell that moves slowly"
+  },
+  {
+   "word": "rabbit",
+   "emoji": "🐰",
+   "category": "Animals",
+   "hint": "A hopping animal with long ears"
+  },
+  {
+   "word": "pancake",
+   "emoji": "🥞",
+   "category": "Food",
+   "hint": "A round breakfast food with syrup"
+  },
+  {
+   "word": "sandwich",
+   "emoji": "🥪",
+   "category": "Food",
+   "hint": "Food made with filling between two slices of bread"
+  },
+  {
+   "word": "bicycle",
+   "emoji": "🚲",
+   "category": "Transport",
+   "hint": "A two-wheeled vehicle you pedal"
+  },
+  {
+   "word": "castle",
+   "emoji": "🏰",
+   "category": "Places",
+   "hint": "A large building where a king or queen might live"
+  },
+  {
+   "word": "scissors",
+   "emoji": "✂️",
+   "category": "School",
+   "hint": "A tool used to cut paper"
+  },
+  {
+   "word": "lion",
+   "emoji": "🦁",
+   "category": "Animals",
+   "hint": "A big cat with a fluffy mane"
+  },
+  {
+   "word": "dolphin",
+   "emoji": "🐬",
+   "category": "Animals",
+   "hint": "A clever sea animal that jumps"
+  },
+  {
+   "word": "monkey",
+   "emoji": "🐒",
+   "category": "Animals",
+   "hint": "An animal that likes to swing and climb"
+  },
+  {
+   "word": "zebra",
+   "emoji": "🦓",
+   "category": "Animals",
+   "hint": "A horse-like animal with black and white stripes"
+  },
+  {
+   "word": "owl",
+   "emoji": "🦉",
+   "category": "Animals",
+   "hint": "A bird that is awake at night"
+  },
+  {
+   "word": "whale",
+   "emoji": "🐋",
+   "category": "Animals",
+   "hint": "A huge animal that lives in the ocean"
+  },
+  {
+   "word": "bus",
+   "emoji": "🚌",
+   "category": "Transport",
+   "hint": "A large vehicle that carries many people"
+  },
+  {
+   "word": "tractor",
+   "emoji": "🚜",
+   "category": "Transport",
+   "hint": "A strong farm vehicle with big wheels"
+  },
+  {
+   "word": "rocket",
+   "emoji": "🚀",
+   "category": "Transport",
+   "hint": "A vehicle that flies into space"
+  },
+  {
+   "word": "scooter",
+   "emoji": "🛴",
+   "category": "Transport",
+   "hint": "A small vehicle you push with one foot"
+  },
+  {
+   "word": "taxi",
+   "emoji": "🚕",
+   "category": "Transport",
+   "hint": "A car that takes people around town"
+  },
+  {
+   "word": "banana",
+   "emoji": "🍌",
+   "category": "Food",
+   "hint": "A long yellow fruit you peel"
+  },
+  {
+   "word": "carrot",
+   "emoji": "🥕",
+   "category": "Food",
+   "hint": "An orange vegetable that grows underground"
+  },
+  {
+   "word": "pizza",
+   "emoji": "🍕",
+   "category": "Food",
+   "hint": "A round meal with cheese and toppings"
+  },
+  {
+   "word": "orange",
+   "emoji": "🍊",
+   "category": "Food",
+   "hint": "A round fruit with a bright peel"
+  },
+  {
+   "word": "popcorn",
+   "emoji": "🍿",
+   "category": "Food",
+   "hint": "A crunchy snack that pops when heated"
+  },
+  {
+   "word": "ice cream",
+   "emoji": "🍦",
+   "category": "Food",
+   "hint": "A cold sweet treat in a cone"
+  },
+  {
+   "word": "spoon",
+   "emoji": "🥄",
+   "category": "Home",
+   "hint": "A tool used for eating soup"
+  },
+  {
+   "word": "glue",
+   "emoji": "🧴",
+   "category": "School",
+   "hint": "A sticky supply used to join things"
+  },
+  {
+   "word": "crayon",
+   "emoji": "🖍️",
+   "category": "School",
+   "hint": "A colorful stick used for drawing"
+  },
+  {
+   "word": "kite",
+   "emoji": "🪁",
+   "category": "Playground",
+   "hint": "A toy that flies on a string in the wind"
+  },
+  {
+   "word": "panda",
+   "emoji": "🐼",
+   "category": "Animals",
+   "hint": "A black and white animal that loves bamboo"
+  },
+  {
+   "word": "parrot",
+   "emoji": "🦜",
+   "category": "Animals",
+   "hint": "A colorful bird that can copy sounds"
+  },
+  {
+   "word": "train",
+   "emoji": "🚆",
+   "category": "Transport",
+   "hint": "A long vehicle that travels on rails"
+  },
+  {
+   "word": "muffin",
+   "emoji": "🧁",
+   "category": "Food",
+   "hint": "A small baked treat with a round top"
+  },
+  {
+   "word": "noodles",
+   "emoji": "🍜",
+   "category": "Food",
+   "hint": "Long soft strips served in a bowl"
+  },
+  {
+   "word": "notebook",
+   "emoji": "📓",
+   "category": "School",
+   "hint": "A book with pages for writing and drawing"
+  },
+  {
+   "word": "koala",
+   "emoji": "🐨",
+   "category": "Animals",
+   "hint": "A sleepy animal that climbs eucalyptus trees"
+  },
+  {
+   "word": "canoe",
+   "emoji": "🛶",
+   "category": "Transport",
+   "hint": "A small boat moved with a paddle"
+  },
+  {
+   "word": "cucumber",
+   "emoji": "🥒",
+   "category": "Food",
+   "hint": "A long, cool green vegetable"
+  },
+  {
+   "word": "globe",
+   "emoji": "🌍",
+   "category": "School",
+   "hint": "A round model that shows the world"
+  },
+  {
+   "word": "octopus",
+   "emoji": "🐙",
+   "category": "Animals",
+   "hint": "A sea animal with eight arms"
+  },
+  {
+   "word": "pineapple",
+   "emoji": "🍍",
+   "category": "Food",
+   "hint": "A spiky fruit with sweet yellow fruit inside"
+  },
+  {
+   "word": "paintbrush",
+   "emoji": "🖌️",
+   "category": "School",
+   "hint": "A tool used to spread paint"
+  },
+  {
+   "word": "tiger",
+   "emoji": "🐯",
+   "category": "Animals",
+   "hint": "A big striped cat"
+  },
+  {
+   "word": "bear",
+   "emoji": "🐻",
+   "category": "Animals",
+   "hint": "A large furry animal"
+  },
+  {
+   "word": "seal",
+   "emoji": "🦭",
+   "category": "Animals",
+   "hint": "A sea animal that claps and swims"
+  },
+  {
+   "word": "flamingo",
+   "emoji": "🦩",
+   "category": "Animals",
+   "hint": "A tall pink bird that stands on one leg"
+  },
+  {
+   "word": "squirrel",
+   "emoji": "🐿️",
+   "category": "Animals",
+   "hint": "A small animal that hides acorns"
+  },
+  {
+   "word": "dinosaur",
+   "emoji": "🦕",
+   "category": "Animals",
+   "hint": "An animal from long ago"
+  },
+  {
+   "word": "chicken",
+   "emoji": "🐔",
+   "category": "Animals",
+   "hint": "A farm bird that lays eggs"
+  },
+  {
+   "word": "van",
+   "emoji": "🚐",
+   "category": "Transport",
+   "hint": "A vehicle with room for many people"
+  },
+  {
+   "word": "motorcycle",
+   "emoji": "🏍️",
+   "category": "Transport",
+   "hint": "A two-wheeled vehicle with a motor"
+  },
+  {
+   "word": "skateboard",
+   "emoji": "🛹",
+   "category": "Transport",
+   "hint": "A board you ride with wheels"
+  },
+  {
+   "word": "sleigh",
+   "emoji": "🛷",
+   "category": "Transport",
+   "hint": "A vehicle that slides on snow"
+  },
+  {
+   "word": "ferry",
+   "emoji": "⛴️",
+   "category": "Transport",
+   "hint": "A boat that carries people across water"
+  },
+  {
+   "word": "tram",
+   "emoji": "🚋",
+   "category": "Transport",
+   "hint": "A city vehicle that runs on tracks"
+  },
+  {
+   "word": "fire truck",
+   "emoji": "🚒",
+   "category": "Transport",
+   "hint": "A red vehicle that helps firefighters"
+  },
+  {
+   "word": "grapes",
+   "emoji": "🍇",
+   "category": "Food",
+   "hint": "Small round fruit that grows in bunches"
+  },
+  {
+   "word": "peach",
+   "emoji": "🍑",
+   "category": "Food",
+   "hint": "A soft fuzzy fruit with a stone"
+  },
+  {
+   "word": "corn",
+   "emoji": "🌽",
+   "category": "Food",
+   "hint": "Yellow kernels grow on a cob"
+  },
+  {
+   "word": "cherries",
+   "emoji": "🍒",
+   "category": "Food",
+   "hint": "Small red fruit with a stem"
+  },
+  {
+   "word": "pretzel",
+   "emoji": "🥨",
+   "category": "Food",
+   "hint": "A salty twisted snack"
+  },
+  {
+   "word": "cheese",
+   "emoji": "🧀",
+   "category": "Food",
+   "hint": "A yellow food made from milk"
+  },
+  {
+   "word": "soup",
+   "emoji": "🍲",
+   "category": "Food",
+   "hint": "A warm meal in a bowl"
+  },
+  {
+   "word": "pasta",
+   "emoji": "🍝",
+   "category": "Food",
+   "hint": "Soft noodles served with sauce"
+  },
+  {
+   "word": "cookie",
+   "emoji": "🍪",
+   "category": "Food",
+   "hint": "A small sweet baked treat"
+  },
+  {
+   "word": "airplane",
+   "emoji": "✈️",
+   "category": "Transport",
+   "hint": "A vehicle that flies people through the sky"
+  },
+  {
+   "word": "pencil",
+   "emoji": "✏️",
+   "category": "School",
+   "hint": "A school tool used for writing and drawing"
+  },
+  {
+   "word": "ruler",
+   "emoji": "📏",
+   "category": "School",
+   "hint": "A school tool used to measure straight lines"
+  },
+  {
+   "word": "lunchbox",
+   "emoji": "🍱",
+   "category": "School",
+   "hint": "A box that carries food to school"
+  },
+  {
+   "word": "teddy bear",
+   "emoji": "🧸",
+   "category": "Bedtime",
+   "hint": "A cuddly friend for bedtime"
+  },
+  {
+   "word": "storybook",
+   "emoji": "📖",
+   "category": "Bedtime",
+   "hint": "A book a grown-up can read at bedtime"
+  },
+  {
+   "word": "pear",
+   "emoji": "🍐",
+   "category": "Food",
+   "hint": "A sweet fruit with a round bottom"
+  },
+  {
+   "word": "alarm clock",
+   "emoji": "⏰",
+   "category": "Bedtime",
+   "hint": "A clock that can wake you up in the morning"
+  }
+ ],
+ "sentences": [
+  {
+   "text": "The cat sat on the mat.",
+   "emoji": "🐱",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "I like to eat red apples.",
+   "emoji": "🍎",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "The big dog runs fast.",
+   "emoji": "🐶",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "She has a blue ball.",
+   "emoji": "⚽",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "The sun is hot today.",
+   "emoji": "☀️",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "My little fish swims in the bowl.",
+   "emoji": "🐟",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The yellow butterfly flew over the garden.",
+   "emoji": "🦋",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "We played in the park after school.",
+   "emoji": "🏫",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "She found a shiny purple shell on the beach.",
+   "emoji": "🐚",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The rabbit hopped quickly through the green grass.",
+   "emoji": "🐰",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The astronaut floated slowly through outer space.",
+   "emoji": "👨‍🚀",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "She carefully placed the chocolate strawberries on the tray.",
+   "emoji": "🍓",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The helicopter landed on the rooftop of the tall building.",
+   "emoji": "🚁",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "My little brother loves to eat spaghetti with meatballs.",
+   "emoji": "🍝",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The thunderstorm knocked down the old oak tree in the garden.",
+   "emoji": "⛈️",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "I can wash my hands before lunch.",
+   "emoji": "🧼",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "Please pass the blue cup.",
+   "emoji": "🥤",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "We see a bright star tonight.",
+   "emoji": "⭐",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "The friendly teacher reads a story to the class.",
+   "emoji": "👩‍🏫",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "My noisy train goes around the track.",
+   "emoji": "🚂",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "We packed a picnic for the sunny park.",
+   "emoji": "🧺",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The curious dinosaur carefully carried a purple umbrella.",
+   "emoji": "🦕",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "Our family planted strawberries beside the garden fence.",
+   "emoji": "🍓",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The cheerful firefighter drove the red engine quickly.",
+   "emoji": "🚒",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The puppy is sleeping in its cozy bed.",
+   "emoji": "🐕",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "I found three shells beside the water.",
+   "emoji": "🐚",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The little bird built a nest in the tree.",
+   "emoji": "🐣",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "Our family made a colorful picture together.",
+   "emoji": "🎨",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The adventurous children followed the map to the treasure.",
+   "emoji": "🗺️",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "After the rain, a bright rainbow appeared above the playground.",
+   "emoji": "🌈",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The happy puppy chased a yellow ball.",
+   "emoji": "🐶",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "I see a green frog by the pond.",
+   "emoji": "🐸",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "Dad opened the big blue door.",
+   "emoji": "🚪",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "The baby bird is in the nest.",
+   "emoji": "🐣",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "We made toast for breakfast.",
+   "emoji": "🍞",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "The red kite flies high in the sky.",
+   "emoji": "🪁",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "My friend brought a basket to the picnic.",
+   "emoji": "🧺",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The small boat sailed across the lake.",
+   "emoji": "⛵",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "We planted a sunflower beside the fence.",
+   "emoji": "🌻",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The friendly farmer fed the chickens.",
+   "emoji": "👩‍🌾",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The busy baker decorated a cake with strawberries.",
+   "emoji": "🎂",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "A family of penguins marched across the snowy beach.",
+   "emoji": "🐧",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The careful explorer packed a compass and a warm jacket.",
+   "emoji": "🧭",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The little robot carried the books back to the library.",
+   "emoji": "🤖",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "Our class worked together to build a cardboard castle.",
+   "emoji": "🏰",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The kitten curled up beside the warm blanket.",
+   "emoji": "🐱",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "I put my shoes beside the door.",
+   "emoji": "👟",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "The train stops at the yellow station.",
+   "emoji": "🚂",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "We shared a bowl of fresh fruit.",
+   "emoji": "🍇",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "My teacher drew a funny picture.",
+   "emoji": "👩‍🏫",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "The children carried lanterns through the garden.",
+   "emoji": "🏮",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The clever squirrel hid an acorn under the tree.",
+   "emoji": "🐿️",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "We listened to music while we cleaned the room.",
+   "emoji": "🎶",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The brave firefighter helped the kitten climb down safely.",
+   "emoji": "🚒",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "Before bedtime, we read a book about a magical moon voyage.",
+   "emoji": "📖",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The puppy waits by the front door.",
+   "emoji": "🐶",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "I can zip my red jacket.",
+   "emoji": "🧥",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "The blue bird sings in the tree.",
+   "emoji": "🐦",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "We found a shiny coin on the path.",
+   "emoji": "✨",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "Grandma baked warm cookies for everyone.",
+   "emoji": "🍪",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The yellow bus stopped beside the school.",
+   "emoji": "🚌",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The gentle dolphin leaped beside our little boat.",
+   "emoji": "🐬",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "Our team built a tall tower from colorful blocks.",
+   "emoji": "🧱",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The sleepy bear searched for honey near the river.",
+   "emoji": "🐻",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "After dinner, we washed the dishes and put them away.",
+   "emoji": "🍽️",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The small rabbit sits beside the garden.",
+   "emoji": "🐰",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "I hear music from the bright yellow drum.",
+   "emoji": "🥁",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "We carried warm soup carefully to the table.",
+   "emoji": "🍲",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The playful puppy brought a slipper from the hallway.",
+   "emoji": "🐕",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "Before the picnic, our family packed fruit and water.",
+   "emoji": "🧺",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The puppy found my blue sock.",
+   "emoji": "🐶",
+   "level": "Easy",
+   "tip": "Listen once, then repeat at your own pace."
+  },
+  {
+   "text": "I can help put the toys away.",
+   "emoji": "🧸",
+   "level": "Easy",
+   "tip": "Listen for the short pauses between the words."
+  },
+  {
+   "text": "The bright kite danced above the park.",
+   "emoji": "🪁",
+   "level": "Medium",
+   "tip": "Listen for the clear ending in bright and kite."
+  },
+  {
+   "text": "We made a cozy blanket fort together.",
+   "emoji": "🏕️",
+   "level": "Medium",
+   "tip": "Listen slowly for each word in blanket fort."
+  },
+  {
+   "text": "The curious fox followed footprints through the snowy forest.",
+   "emoji": "🦊",
+   "level": "Hard",
+   "tip": "Listen in small chunks, then join the sentence together."
+  },
+  {
+   "text": "The red fox ran past the log.",
+   "emoji": "🦊",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "I see a little bird.",
+   "emoji": "🐦",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "Put the cup on the table.",
+   "emoji": "☕",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "The green frog can jump.",
+   "emoji": "🐸",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "We play with a red car.",
+   "emoji": "🚗",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "The puppy likes its soft bed.",
+   "emoji": "🐶",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "I found a yellow leaf.",
+   "emoji": "🍂",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "The bird sings in the tree.",
+   "emoji": "🐦",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "Please bring me the blue book.",
+   "emoji": "📘",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "My socks are by the door.",
+   "emoji": "🧦",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "The little duck swims in the pond.",
+   "emoji": "🦆",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "We picked ripe apples from the tree.",
+   "emoji": "🍎",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The cheerful clown juggled three balls.",
+   "emoji": "🤡",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "A tiny snail crossed the garden path.",
+   "emoji": "🐌",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The blue train waited at the station.",
+   "emoji": "🚆",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "My sister built a tower with blocks.",
+   "emoji": "🧱",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The hungry bear found honey near the tree.",
+   "emoji": "🐻",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "We carried a basket to the picnic.",
+   "emoji": "🧺",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The bright moon shone over our house.",
+   "emoji": "🌙",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "Grandpa read a funny story after dinner.",
+   "emoji": "📖",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "The careful child watered every flower in the garden.",
+   "emoji": "🌷",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "Our friendly neighbor brought warm muffins for everyone.",
+   "emoji": "🧁",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The adventurous hikers followed a trail beside the river.",
+   "emoji": "🥾",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The colorful parrot copied the sound of the doorbell.",
+   "emoji": "🦜",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "Before school, I packed my notebook and crayons.",
+   "emoji": "🎒",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The busy farmer gathered carrots from the garden.",
+   "emoji": "🥕",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "A gentle dolphin jumped beside the sailing boat.",
+   "emoji": "🐬",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The children worked together to decorate the classroom.",
+   "emoji": "🎨",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "After the storm, sunlight sparkled on the wet sidewalk.",
+   "emoji": "🌦️",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The curious astronaut carefully examined a strange blue planet.",
+   "emoji": "👨‍🚀",
+   "level": "Hard",
+   "tip": ""
+  },
+  {
+   "text": "The bus is waiting at the stop.",
+   "emoji": "🚌",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "I put my book in the bag.",
+   "emoji": "🎒",
+   "level": "Easy",
+   "tip": ""
+  },
+  {
+   "text": "The yellow scooter rolled past the gate.",
+   "emoji": "🛴",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "We chose a warm bowl of soup for lunch.",
+   "emoji": "🍲",
+   "level": "Medium",
+   "tip": ""
+  },
+  {
+   "text": "At bedtime, the child listened quietly to a story about the moon.",
+   "emoji": "🌙",
+   "level": "Hard",
+   "tip": ""
+  }
+ ],
+ "twisters": [
+  {
+   "text": "She sells seashells by the seashore.",
+   "emoji": "🐚",
+   "level": "Easy",
+   "tip": "Focus on the 'sh' and 's' sounds."
+  },
+  {
+   "text": "Red lorry, yellow lorry.",
+   "emoji": "🚛",
+   "level": "Easy",
+   "tip": "Say it slowly first, then speed up!"
+  },
+  {
+   "text": "Big black bugs bleed blue blood.",
+   "emoji": "🐛",
+   "level": "Easy",
+   "tip": "Watch the 'bl' blend each time."
+  },
+  {
+   "text": "How much wood would a woodchuck chuck?",
+   "emoji": "🌲",
+   "level": "Medium",
+   "tip": "Stress the 'w' and 'ch' sounds."
+  },
+  {
+   "text": "Peter Piper picked a peck of pickled peppers.",
+   "emoji": "🌶️",
+   "level": "Medium",
+   "tip": "Keep the 'p' sounds crisp and clear."
+  },
+  {
+   "text": "Fuzzy Wuzzy was a bear. Fuzzy Wuzzy had no hair.",
+   "emoji": "🐻",
+   "level": "Medium",
+   "tip": "The 'w' and 'z' sounds are the tricky part."
+  },
+  {
+   "text": "Six slippery snails slid slowly seaward.",
+   "emoji": "🐌",
+   "level": "Hard",
+   "tip": "Slow down on every 's' sound."
+  },
+  {
+   "text": "Unique New York, unique New York, you know you need unique New York.",
+   "emoji": "🗽",
+   "level": "Hard",
+   "tip": "The 'ny' blend is the challenge here."
+  },
+  {
+   "text": "The thirty-three thieves thought that they thrilled the throne throughout Thursday.",
+   "emoji": "👑",
+   "level": "Hard",
+   "tip": "Practice the 'th' sound carefully."
+  },
+  {
+   "text": "Tiny turtles take turns.",
+   "emoji": "🐢",
+   "level": "Easy",
+   "tip": "Tap the /t/ sound at the start of each word."
+  },
+  {
+   "text": "Busy bees buzz by blue bells.",
+   "emoji": "🐝",
+   "level": "Easy",
+   "tip": "Keep your lips together for each /b/ sound."
+  },
+  {
+   "text": "Silly snakes slither slowly through the sand.",
+   "emoji": "🐍",
+   "level": "Medium",
+   "tip": "Let the /s/ sound flow slowly and smoothly."
+  },
+  {
+   "text": "Happy hippos hop home.",
+   "emoji": "🦛",
+   "level": "Medium",
+   "tip": "Use a soft puff of air for the /h/ sound."
+  },
+  {
+   "text": "Brave brown bears bring bright blue berries.",
+   "emoji": "🐻",
+   "level": "Hard",
+   "tip": "Make each /br/ blend clear before moving on."
+  },
+  {
+   "text": "Three friendly frogs threw tiny green threads.",
+   "emoji": "🐸",
+   "level": "Hard",
+   "tip": "Take your time with the /th/ and /fr/ sounds."
+  },
+  {
+   "text": "Mimi makes many muffins.",
+   "emoji": "🧁",
+   "level": "Easy",
+   "tip": "Keep the /m/ sound gentle and steady."
+  },
+  {
+   "text": "Ten tiny toes tap together.",
+   "emoji": "🦶",
+   "level": "Easy",
+   "tip": "Tap each /t/ sound slowly."
+  },
+  {
+   "text": "Clever clowns clap and climb.",
+   "emoji": "🤡",
+   "level": "Medium",
+   "tip": "Say the /cl/ blend one part at a time."
+  },
+  {
+   "text": "Seven silver stars shine softly.",
+   "emoji": "⭐",
+   "level": "Medium",
+   "tip": "Keep the /s/ sound smooth, not rushed."
+  },
+  {
+   "text": "Green grapes grow along the garden gate.",
+   "emoji": "🍇",
+   "level": "Hard",
+   "tip": "Practice the /gr/ blend slowly before speeding up."
+  },
+  {
+   "text": "Penny packs purple pencils.",
+   "emoji": "✏️",
+   "level": "Easy",
+   "tip": "Pop the /p/ sound gently at the start of each word."
+  },
+  {
+   "text": "Cory carries colorful cups.",
+   "emoji": "🥤",
+   "level": "Easy",
+   "tip": "Keep the /k/ sound crisp and clear."
+  },
+  {
+   "text": "Lily likes lemon lollipops.",
+   "emoji": "🍭",
+   "level": "Easy",
+   "tip": "Lift your tongue for the /l/ sound."
+  },
+  {
+   "text": "Molly makes many moon muffins.",
+   "emoji": "🧁",
+   "level": "Easy",
+   "tip": "Close your lips gently for every /m/ sound."
+  },
+  {
+   "text": "Tommy takes tiny trains.",
+   "emoji": "🚂",
+   "level": "Easy",
+   "tip": "Tap the /t/ sound without rushing."
+  },
+  {
+   "text": "Nina needs nine new notebooks.",
+   "emoji": "📓",
+   "level": "Easy",
+   "tip": "Keep the /n/ sound steady through the phrase."
+  },
+  {
+   "text": "Five funny fish flip and flop.",
+   "emoji": "🐟",
+   "level": "Medium",
+   "tip": "Use the /f/ sound with a soft stream of air."
+  },
+  {
+   "text": "Wendy washes white windows.",
+   "emoji": "🏠",
+   "level": "Medium",
+   "tip": "Round your lips for the /w/ sound."
+  },
+  {
+   "text": "Gary gives green grapes.",
+   "emoji": "🍇",
+   "level": "Medium",
+   "tip": "Blend /g/ smoothly into the next word."
+  },
+  {
+   "text": "Larry rides a little red rocket.",
+   "emoji": "🚀",
+   "level": "Medium",
+   "tip": "Stretch the /r/ sound gently and slowly."
+  },
+  {
+   "text": "Chloe chooses cherry cheese.",
+   "emoji": "🧀",
+   "level": "Medium",
+   "tip": "Start each /ch/ sound with a quiet stop."
+  },
+  {
+   "text": "Jessie jumps over juicy jellybeans.",
+   "emoji": "🍬",
+   "level": "Medium",
+   "tip": "Keep the /j/ sound light and bouncy."
+  },
+  {
+   "text": "Bright blue birds bring berries.",
+   "emoji": "🐦",
+   "level": "Hard",
+   "tip": "Say the /br/ and /bl/ blends in small parts."
+  },
+  {
+   "text": "Tricky trains travel through three tunnels.",
+   "emoji": "🚆",
+   "level": "Hard",
+   "tip": "Slow down for the /tr/ and /th/ sounds."
+  },
+  {
+   "text": "Grace grows green grass in the garden.",
+   "emoji": "🌱",
+   "level": "Hard",
+   "tip": "Hold the /gr/ blend together, then pause."
+  },
+  {
+   "text": "Seven shiny shells shimmer in the sun.",
+   "emoji": "🐚",
+   "level": "Hard",
+   "tip": "Keep the /sh/ sound smooth and quiet."
+  },
+  {
+   "text": "Chris carries crunchy carrots carefully.",
+   "emoji": "🥕",
+   "level": "Hard",
+   "tip": "Use a clear /cr/ blend at a comfortable pace."
+  },
+  {
+   "text": "Three thick threads twist together.",
+   "emoji": "🧵",
+   "level": "Hard",
+   "tip": "Place the /th/ sound gently between your teeth."
+  },
+  {
+   "text": "Brown bears bake blueberry bread.",
+   "emoji": "🐻",
+   "level": "Hard",
+   "tip": "Practice each /br/ blend before joining the words."
+  },
+  {
+   "text": "Quiet queens quickly question the quail.",
+   "emoji": "👑",
+   "level": "Hard",
+   "tip": "Say the /kw/ blend as one smooth start."
+  },
+  {
+   "text": "Fresh fruit freezes in the freezer.",
+   "emoji": "🍓",
+   "level": "Hard",
+   "tip": "Keep the /fr/ blend clear and relaxed."
+  },
+  {
+   "text": "Sandy sailors sing silly sea songs.",
+   "emoji": "⛵",
+   "level": "Medium",
+   "tip": "Alternate the /s/ sounds without speeding up."
+  },
+  {
+   "text": "Bobby bounces bright beach balls.",
+   "emoji": "🏖️",
+   "level": "Medium",
+   "tip": "Close your lips fully for each /b/ sound."
+  },
+  {
+   "text": "Tara takes two tiny turns.",
+   "emoji": "🔄",
+   "level": "Easy",
+   "tip": "Tap each /t/ sound and leave a little space."
+  },
+  {
+   "text": "Zoe zips a zigzag zipper.",
+   "emoji": "🤐",
+   "level": "Medium",
+   "tip": "Let the /z/ sound buzz gently."
+  },
+  {
+   "text": "Daisy dances down the driveway.",
+   "emoji": "💃",
+   "level": "Easy",
+   "tip": "Keep each /d/ sound light and clear."
+  },
+  {
+   "text": "Funny frogs find fresh flowers.",
+   "emoji": "🐸",
+   "level": "Easy",
+   "tip": "Begin each /f/ sound with a gentle stream of air."
+  },
+  {
+   "text": "Little lambs like leafy lettuce.",
+   "emoji": "🐑",
+   "level": "Easy",
+   "tip": "Lift your tongue gently for each /l/ sound."
+  },
+  {
+   "text": "Sam sings seven silly songs.",
+   "emoji": "🎵",
+   "level": "Medium",
+   "tip": "Keep the /s/ sound smooth and steady."
+  },
+  {
+   "text": "Wiggly worms wiggle with Wendy.",
+   "emoji": "🌱",
+   "level": "Medium",
+   "tip": "Round your lips for the /w/ sound."
+  },
+  {
+   "text": "Kind kittens carefully carry cotton.",
+   "emoji": "🐱",
+   "level": "Medium",
+   "tip": "Make the /k/ sound crisp at the start."
+  },
+  {
+   "text": "Three thirsty thunderclouds thunder together.",
+   "emoji": "⛈️",
+   "level": "Hard",
+   "tip": "Take your time with each /th/ sound."
+  },
+  {
+   "text": "Purple parrots practice perfect phrases.",
+   "emoji": "🦜",
+   "level": "Hard",
+   "tip": "Pause between the /pr/ blends, then join them."
+  },
+  {
+   "text": "Friendly foxes fix five floppy flags.",
+   "emoji": "🦊",
+   "level": "Hard",
+   "tip": "Keep the /fl/ blend clear and relaxed."
+  },
+  {
+   "text": "Rory races round red roads.",
+   "emoji": "🏎️",
+   "level": "Hard",
+   "tip": "Stretch the /r/ sound gently and keep a steady pace."
+  },
+  {
+   "text": "Bouncy blue balls bounce brightly.",
+   "emoji": "🔵",
+   "level": "Easy",
+   "tip": "Keep the /b/ sound crisp and let each word bounce."
+  },
+  {
+   "text": "Mia makes mango muffins.",
+   "emoji": "🧁",
+   "level": "Easy",
+   "tip": "Close your lips gently for each /m/ sound."
+  },
+  {
+   "text": "Nora notices nine noisy nests.",
+   "emoji": "🐣",
+   "level": "Medium",
+   "tip": "Keep the /n/ sound steady and unhurried."
+  },
+  {
+   "text": "Charlie chops cheerful cherry chips.",
+   "emoji": "🍒",
+   "level": "Medium",
+   "tip": "Start each /ch/ sound with a small, clear stop."
+  },
+  {
+   "text": "Great green dragons glide through glittering grass.",
+   "emoji": "🐉",
+   "level": "Hard",
+   "tip": "Take small pauses between the /gr/ blends."
+  },
+  {
+   "text": "Benny bakes big banana buns.",
+   "emoji": "🍌",
+   "level": "Easy",
+   "tip": "Keep each /b/ sound gentle and clear."
+  },
+  {
+   "text": "Tilly tells two tiny tales.",
+   "emoji": "📚",
+   "level": "Easy",
+   "tip": "Tap the /t/ sound and leave a little space."
+  },
+  {
+   "text": "Merry monkeys munch many mangoes.",
+   "emoji": "🐒",
+   "level": "Medium",
+   "tip": "Close your lips gently for each /m/ sound."
+  },
+  {
+   "text": "Sally sees seven sunny seashells.",
+   "emoji": "🐚",
+   "level": "Medium",
+   "tip": "Keep the /s/ sound smooth without rushing."
+  },
+  {
+   "text": "Crisp crackers crackle while clever crabs crawl.",
+   "emoji": "🦀",
+   "level": "Hard",
+   "tip": "Practise the /cr/ blend slowly before joining the words."
+  },
+  {
+   "text": "Silly seals sing six songs.",
+   "emoji": "🦭",
+   "level": "Easy",
+   "tip": "Keep each /s/ sound smooth and steady."
+  },
+  {
+   "text": "Blue birds bob by the barn.",
+   "emoji": "🐦",
+   "level": "Easy",
+   "tip": "Make the /b/ sound clear and gentle."
+  },
+  {
+   "text": "Little lions lick lollipops.",
+   "emoji": "🦁",
+   "level": "Easy",
+   "tip": "Lift your tongue for each /l/ sound."
+  },
+  {
+   "text": "Molly mixes mini muffins.",
+   "emoji": "🧁",
+   "level": "Easy",
+   "tip": "Close your lips gently for /m/."
+  },
+  {
+   "text": "Tiny tigers tap two tubs.",
+   "emoji": "🐯",
+   "level": "Easy",
+   "tip": "Tap each /t/ without rushing."
+  },
+  {
+   "text": "Happy hamsters hop home.",
+   "emoji": "🐹",
+   "level": "Easy",
+   "tip": "Use a soft puff of air for /h/."
+  },
+  {
+   "text": "Cathy carries colorful cups.",
+   "emoji": "🥤",
+   "level": "Easy",
+   "tip": "Keep the /k/ sound crisp."
+  },
+  {
+   "text": "Nina names nine new nests.",
+   "emoji": "🐣",
+   "level": "Easy",
+   "tip": "Keep the /n/ sound steady."
+  },
+  {
+   "text": "Daring dogs dig deep ditches.",
+   "emoji": "🐕",
+   "level": "Easy",
+   "tip": "Make each /d/ sound light and clear."
+  },
+  {
+   "text": "Wally wears warm wool.",
+   "emoji": "🧶",
+   "level": "Easy",
+   "tip": "Round your lips for /w/."
+  },
+  {
+   "text": "Sandy sings beside seven swans.",
+   "emoji": "🦢",
+   "level": "Medium",
+   "tip": "Flow through the /s/ sounds slowly."
+  },
+  {
+   "text": "Fuzzy ferrets find fresh food.",
+   "emoji": "🦦",
+   "level": "Medium",
+   "tip": "Use a gentle stream of air for /f/."
+  },
+  {
+   "text": "Kiki kicks colorful kites.",
+   "emoji": "🪁",
+   "level": "Medium",
+   "tip": "Keep the /k/ sound sharp and clear."
+  },
+  {
+   "text": "Lola loves lemon lollipops.",
+   "emoji": "🍭",
+   "level": "Medium",
+   "tip": "Lift your tongue for each /l/."
+  },
+  {
+   "text": "Merry mice munch many meals.",
+   "emoji": "🐭",
+   "level": "Medium",
+   "tip": "Keep the /m/ sound gentle."
+  },
+  {
+   "text": "Wendy whistles while walking west.",
+   "emoji": "🚶",
+   "level": "Medium",
+   "tip": "Round your lips for the /w/ sound."
+  },
+  {
+   "text": "Jolly jellyfish jog justly.",
+   "emoji": "🌊",
+   "level": "Medium",
+   "tip": "Keep the /j/ sound light."
+  },
+  {
+   "text": "Chubby chicks chase cheese.",
+   "emoji": "🐥",
+   "level": "Medium",
+   "tip": "Start each /ch/ with a clear stop."
+  },
+  {
+   "text": "Tara ties two tiny tags.",
+   "emoji": "🏷️",
+   "level": "Medium",
+   "tip": "Tap each /t/ and pause between words."
+  },
+  {
+   "text": "Zippy zebras zigzag zealously.",
+   "emoji": "🦓",
+   "level": "Medium",
+   "tip": "Let the /z/ sound buzz gently."
+  },
+  {
+   "text": "Grace grabs green garden gloves.",
+   "emoji": "🧤",
+   "level": "Hard",
+   "tip": "Hold the /gr/ blend together."
+  },
+  {
+   "text": "Tricky travelers trek through trees.",
+   "emoji": "🥾",
+   "level": "Hard",
+   "tip": "Slow down for the /tr/ blend."
+  },
+  {
+   "text": "Brave brothers bring bright brushes.",
+   "emoji": "🖌️",
+   "level": "Hard",
+   "tip": "Practise each /br/ blend in small parts."
+  },
+  {
+   "text": "Three thirsty thinkers thank Thursday.",
+   "emoji": "📅",
+   "level": "Hard",
+   "tip": "Take your time with each /th/ sound."
+  },
+  {
+   "text": "Crisp crackers crackle and crumble.",
+   "emoji": "🍘",
+   "level": "Hard",
+   "tip": "Keep the /cr/ blend clear."
+  },
+  {
+   "text": "Purple penguins pack perfect presents.",
+   "emoji": "🐧",
+   "level": "Hard",
+   "tip": "Pause between the /pr/ blends."
+  },
+  {
+   "text": "Friendly frogs fling fresh flowers.",
+   "emoji": "🐸",
+   "level": "Hard",
+   "tip": "Keep the /fr/ blend relaxed."
+  },
+  {
+   "text": "Rory rolls round red rocks.",
+   "emoji": "🏔️",
+   "level": "Hard",
+   "tip": "Stretch the /r/ sound gently."
+  },
+  {
+   "text": "Quiet queens quickly quilt squares.",
+   "emoji": "👑",
+   "level": "Hard",
+   "tip": "Say /kw/ as one smooth start."
+  },
+  {
+   "text": "Shiny shells shimmer beside the shore.",
+   "emoji": "🐚",
+   "level": "Hard",
+   "tip": "Keep the /sh/ sound smooth."
+  },
+  {
+   "text": "Bobby brings blue blocks.",
+   "emoji": "🧱",
+   "level": "Easy",
+   "tip": "Close your lips gently for each /b/ sound."
+  },
+  {
+   "text": "Lulu likes little lights.",
+   "emoji": "💡",
+   "level": "Easy",
+   "tip": "Lift your tongue gently for each /l/ sound."
+  },
+  {
+   "text": "Maya makes many merry meals.",
+   "emoji": "🍽️",
+   "level": "Medium",
+   "tip": "Keep the /m/ sound gentle and steady."
+  },
+  {
+   "text": "Terry turns the tiny train.",
+   "emoji": "🚂",
+   "level": "Medium",
+   "tip": "Tap each /t/ sound and leave a little space."
+  },
+  {
+   "text": "Three brave friends crossed the frosty bridge.",
+   "emoji": "🌉",
+   "level": "Hard",
+   "tip": "Take your time with the /th/ and /br/ blends."
+  }
+ ]
+}

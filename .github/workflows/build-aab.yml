@@ -1,0 +1,93 @@
+name: Build Android app
+
+on:
+  push:
+    branches: [android-app]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-aab-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install and check the app
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm run check
+          pnpm test
+
+      - name: Create the Android project
+        env:
+          CI: "1"
+        run: pnpm exec expo prebuild --platform android --clean --no-install
+
+      - name: Test build (no signing key yet)
+        if: env.HAS_KEY != 'true'
+        working-directory: android
+        run: |
+          ./gradlew bundleRelease --no-daemon
+          echo "### Test build passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "Add the signing secrets, then run this again to get the .aab for Google Play." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Signed build
+        if: env.HAS_KEY == 'true'
+        working-directory: android
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'babblybloom-upload' }}
+        run: |
+          KEYSTORE="$RUNNER_TEMP/upload.jks"
+          trap 'rm -f "$KEYSTORE"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode --ignore-garbage > "$KEYSTORE"
+          if ! keytool -list -keystore "$KEYSTORE" -storepass:env STORE_PASSWORD -alias "$KEY_ALIAS" > /dev/null; then
+            echo "::error::The keystore, its password or the key alias is not right."
+            exit 1
+          fi
+          ./gradlew bundleRelease --no-daemon \
+            "-Pandroid.injected.signing.store.file=$KEYSTORE" \
+            "-Pandroid.injected.signing.store.password=$STORE_PASSWORD" \
+            "-Pandroid.injected.signing.key.alias=$KEY_ALIAS" \
+            "-Pandroid.injected.signing.key.password=$KEY_PASSWORD"
+          fingerprint() { grep -m1 'SHA256:' | tr -d ' \t'; }
+          AAB=app/build/outputs/bundle/release/app-release.aab
+          WANT=$(keytool -list -v -keystore "$KEYSTORE" -storepass:env STORE_PASSWORD -alias "$KEY_ALIAS" | fingerprint)
+          GOT=$(keytool -printcert -jarfile "$AAB" | fingerprint)
+          if [ -z "$GOT" ] || [ "$WANT" != "$GOT" ]; then
+            echo "::error::The bundle was not signed with your upload key."
+            exit 1
+          fi
+          VERSION=$(node -p "const e=require('../app.json').expo; e.version+'-code'+e.android.versionCode")
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp "$AAB" "$GITHUB_WORKSPACE/out/BabblyBloom-$VERSION.aab"
+          echo "### Signed .aab is ready. Download it under Artifacts below." >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: env.HAS_KEY == 'true'
+        with:
+          name: BabblyBloom-aab
+          path: out/*.aab
+          if-no-files-found: error
+          retention-days: 14
