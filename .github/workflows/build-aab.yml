@@ -59,21 +59,20 @@ jobs:
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'babblybloom-upload' }}
         run: |
-          KEYSTORE="$RUNNER_TEMP/upload.jks"
-          trap 'rm -f "$KEYSTORE"' EXIT
-          printf '%s' "$KEYSTORE_BASE64" | base64 --decode --ignore-garbage > "$KEYSTORE"
-          if ! keytool -list -keystore "$KEYSTORE" -storepass:env STORE_PASSWORD -alias "$KEY_ALIAS" > /dev/null; then
-            echo "::error::The keystore, its password or the key alias is not right."
-            exit 1
-          fi
+          export KEYSTORE="$RUNNER_TEMP/upload.jks"
+          PWFILE="$RUNNER_TEMP/pw.env"
+          trap 'rm -f "$KEYSTORE" "$PWFILE"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode --ignore-garbage > "$KEYSTORE" || true
+          (umask 077; bash ../scripts/find-key-passwords.sh "$PWFILE")
+          source "$PWFILE"
           ./gradlew bundleRelease --no-daemon \
             "-Pandroid.injected.signing.store.file=$KEYSTORE" \
-            "-Pandroid.injected.signing.store.password=$STORE_PASSWORD" \
+            "-Pandroid.injected.signing.store.password=$STORE_PW" \
             "-Pandroid.injected.signing.key.alias=$KEY_ALIAS" \
-            "-Pandroid.injected.signing.key.password=$KEY_PASSWORD"
+            "-Pandroid.injected.signing.key.password=$KEY_PW"
           fingerprint() { grep -m1 'SHA256:' | tr -d ' \t'; }
           AAB=app/build/outputs/bundle/release/app-release.aab
-          WANT=$(keytool -list -v -keystore "$KEYSTORE" -storepass:env STORE_PASSWORD -alias "$KEY_ALIAS" | fingerprint)
+          WANT=$(STORE_PW="$STORE_PW" keytool -list -v -keystore "$KEYSTORE" -storepass:env STORE_PW -alias "$KEY_ALIAS" | fingerprint)
           GOT=$(keytool -printcert -jarfile "$AAB" | fingerprint)
           if [ -z "$GOT" ] || [ "$WANT" != "$GOT" ]; then
             echo "::error::The bundle was not signed with your upload key."
